@@ -3,7 +3,7 @@
   "title": ["Bán nhiều hơn", "có chắc <span style='color:#8a1c00'>LỜI</span> nhiều hơn?"],
   "voice": {"name": "vi-VN-HoaiMyNeural", "rate": "+5%",
     "text": "Bán nhiều hơn có chắc lời nhiều hơn? Quán đông khách nhưng tiền nguyên liệu và nhân công cũng tăng. Từ góc nhìn dự án, mình quan tâm đến cả doanh thu và những chi phí đi kèm. Bận rộn chưa chắc đồng nghĩa với hiệu quả. Bạn từng gặp chuyện tương tự chưa?"},
-  "nhan_vat": "Chị chủ quán bún ~35 tuổi, tạp dề vàng mù tạt, áo thun trắng, tóc búi (Canva media MAHc3rdbqpA)",
+  "nhan_vat": "Cô chủ quán bún ~27 tuổi, xinh, tạp dề vàng mù tạt, áo kem, tóc đuôi ngựa thấp (Canva media MAHc3oHTBWE)",
   "scenes": [
     {"img": "1.jpg", "at": 0},
     {"img": "2.jpg", "at": 8,  "chip": "Quán đông khách 🍜"},
@@ -13,5 +13,5 @@
     {"img": "1.jpg", "at": 38, "chip": "Bận rộn ≠ Hiệu quả"},
     {"img": "6.jpg", "at": 47}
   ],
-  "caption": "Bán nhiều hơn có chắc lời nhiều hơn? Một góc nhìn về doanh thu và lợi nhuận cho chủ tiệm nhỏ. #TiemNhoLoiTo #ChuyenNghe #KinhDoanhNho"
+  "caption": "Bán nhiều hơn có chắc lời nhiều hơn? Một góc nhìn về doanh thu và lợi nhuận cho chủ tiệm nhỏ. #ChuyenNhoYLon #ChuyenNghe #KinhDoanhNho"
 }

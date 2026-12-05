@@ -41,9 +41,18 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
 
-## Kênh faceless "Tiệm Nhỏ Lời To" (bộ 200 kịch bản) — `pipeline/faceless/build.py`
+## Kênh "Chuyện Nhỏ Ý Lớn" (@chuyennhoylon) (bộ 200 kịch bản) — `pipeline/faceless/build.py`
 - Màu thương hiệu **vàng `#FFD23F` + gold `#E8A400`**, chữ nâu đậm `#2A1A00`; font Be Vietnam Pro 800–900; style gần gũi.
 - Nhân vật AI tự tạo cho từng kịch bản (Canva generate-image, ảnh sau tham chiếu ảnh đầu để giữ đồng nhất), ánh sáng vàng ấm.
+  **Nhân vật phải xinh / điển trai, trẻ (~25–28), da sáng, trang phục gọn gàng, cười thân thiện** — chủ kênh chê bản đầu "hơi xấu".
+- **4 phong cách hình ảnh** (`style` trong video.json), luân phiên để kênh không nhàm; chủ kênh thích nhất 3D và tí hon:
+  - `3d` Hoạt hình ẩn dụ 3D: nhân vật hoạt hình kiểu phim 3D, ẩn dụ (hộp việc, dây rối, mảnh ghép).
+  - `mini` Thế giới tí hon: mô hình người tí hon trên đồ vật thật (đồng xu, máy tính, cân) — hợp chủ đề tiền, kinh doanh, quy trình.
+  - `photo` Chuyện đời thường: ảnh thật, nhân vật đẹp — học tập, công việc, áp lực.
+  - `line` Hoạt hình nét vẽ: mực đen trên giấy kem + điểm vàng — tư duy, tâm lý.
+  Với `3d`/`mini`/`line` khai báo `people` (vùng mặt/người, khung 1080×1920) cho mỗi cảnh vì máy nhận diện mặt không đọc được mặt hoạt hình.
+- Kịch bản viết cho mọi lứa tuổi (học sinh, sinh viên, nhân viên, chủ tiệm đều thấy mình trong đó), lõi kiến thức vẫn là quản lý dự án.
+- Canva có giới hạn lượt AI: khi `create-design` báo quota cooldown, dán ảnh vào trang 1080×1920 của một thiết kế nháp bằng `edit-design` (insert_fill) rồi export — không tốn lượt AI.
 - Tiêu đề trong thẻ vàng-gold hiện đủ từ 0s; 3s đầu luôn có người; cảnh ≤3,4s, xen kẽ zoom in/out; phụ đề 1–3 chữ, từ đang đọc tô vàng.
 - Chữ tự né mặt (YuNet); nếu không đủ chỗ thì thu nhỏ khối chữ. QA trong `work/<slug>/qa.json` phải `overlay_on_face = 0`.
 - Voice: edge-tts `vi-VN-HoaiMyNeural` (nữ) / `vi-VN-NamMinhNeural` (nam), tốc độ +5%. Nhạc Happy Home (Mixkit) nhỏ dưới voice.

@@ -76,10 +76,24 @@ for sc in V["scenes"]:
     cx = im.shape[1] / 2 if not fb else sum((b[0] + b[2]) / 2 for b in fb) / len(fb)
     x0 = int(min(max(cx - FW / 2, 0), im.shape[1] - FW)); y0 = (im.shape[0] - FH) // 2
     plate = np.ascontiguousarray(im[y0:y0 + FH, x0:x0 + FW])
-    PLATES[sc["img"]] = (plate, faces_of(plate))
+    fb = faces_of(plate)
+    # Ảnh hoạt hình / tí hon: máy nhận diện có thể bỏ sót mặt -> dùng vùng người khai báo trong video.json
+    # ("people": [[x0,y0,x1,y1], ...] theo khung 1080x1920) hoặc mặc định cả vùng giữa khung
+    if V.get("style", "photo") != "photo":
+        fb = sc["people"] if "people" in sc else fb + [[60, 560, 1020, 1270]]
+    PLATES[sc["img"]] = (plate, fb)
 
 # ---------- 3. dòng thời gian: cảnh <= 3.4s, xen kẽ zoom in / zoom out ----------
-starts = [0.0 if i == 0 else WORDS[sc["at"]][0] - 0.05 for i, sc in enumerate(V["scenes"])]
+norm = lambda x: re.sub(r"[^\w]", "", x.lower())
+def word_index(at):
+    """at = chỉ số từ, hoặc cụm từ trong voice mà cảnh bắt đầu"""
+    if isinstance(at, int): return at
+    ph = [norm(x) for x in at.split()]
+    ws = [norm(w[2]) for w in WORDS]
+    for k in range(len(ws) - len(ph) + 1):
+        if ws[k:k + len(ph)] == ph: return k
+    raise SystemExit(f"không tìm thấy cụm '{at}' trong voice")
+starts = [0.0 if i == 0 else WORDS[word_index(sc["at"])][0] - 0.05 for i, sc in enumerate(V["scenes"])]
 SHOTS = []
 for i, sc in enumerate(V["scenes"]):
     a = starts[i]; b = starts[i + 1] if i + 1 < len(starts) else DUR
@@ -109,20 +123,21 @@ def frame_faces(s, t):
     return [[(b[0] - cx) * z + cx, (b[1] - cy) * z + cy, (b[2] - cx) * z + cx, (b[3] - cy) * z + cy]
             for b in PLATES[s["img"]][1]]
 
+CHIPS = []  # (t0, t1, box) — nhãn từ khoá đã đặt, phụ đề phải tránh
 def faces_between(t0, t1):
-    out = []
+    out = [b for a, c, b in CHIPS if a < t1 and c > t0]
     for s in SHOTS:
         if s["t1"] <= t0 or s["t0"] >= t1: continue
         for t in np.arange(max(s["t0"], t0), min(s["t1"], t1) + 1 / FPS, 1 / FPS):
             out += [[b[0] - 12, b[1] - 12, b[2] + 12, b[3] + 12] for b in frame_faces(s, min(t, s["t1"]))]
     return out
 
-def place(t0, t1, h, prefer, w=(SAFE[0], SAFE[2])):
+def place(t0, t1, h, prefer, w=(SAFE[0], SAFE[2]), ymin=SAFE[1]):
     """chọn toạ độ y cho khối cao h, không đè mặt người trong [t0,t1]"""
     fb = faces_between(t0, t1)
-    cands = prefer + list(range(SAFE[1], SAFE[3] - h, 20))
+    cands = prefer + list(range(SAFE[1], SAFE[3] - h + 1, 20))
     for y in cands:
-        if y < SAFE[1] or y + h > SAFE[3]: continue
+        if y < ymin or y + h > SAFE[3]: continue
         if all(b[2] < w[0] or b[0] > w[1] or b[3] < y or b[1] > y + h for b in fb):
             return y
     return None
@@ -167,6 +182,7 @@ for i, sc in enumerate(V["scenes"]):
     a = starts[i]; b = starts[i + 1] if i + 1 < len(starts) else DUR
     y = place(a, b, 90, [170, 260])
     if y is not None:
+        CHIPS.append((a, b, [SAFE[0], y - 10, SAFE[2], y + 100]))
         STATES.append((a, b, f'<div class="chip" style="top:{y}px">{sc["chip"]}</div>'))
 # phụ đề: cụm 1–3 từ, ngắt ở dấu câu; từ đang đọc màu vàng
 groups, cur = [], []
@@ -181,7 +197,7 @@ for g in groups:
     g1 = max(g1, min(WORDS[nxt[0][0]][0], g1 + 0.4)) if nxt else DUR
     if g1 <= HOOK_END: continue  # trong hook chỉ hiện tiêu đề
     g0 = max(g0, HOOK_END)
-    y = place(g0, g1, 170, [1290, 1360, 1200, 1100, 980])
+    y = place(g0, g1, 170, [1290, 1360, 1200, 1100, 980])  # nhãn từ khoá đã là vật cản (CHIPS)
     if y is None: y = 1290  # QA sẽ báo nếu đè mặt
     for j, k in enumerate(g):
         a = max(WORDS[k][0], g0) if j else g0
@@ -222,7 +238,7 @@ for i, (a, b, bb, im) in enumerate(OVL):
     x0, y0, x1, y1 = bb
     fb = faces_between(a, b)
     if all(f[2] < x0 or f[0] > x1 or f[3] < y0 or f[1] > y1 for f in fb): continue
-    y = place(a, b, y1 - y0, [], w=(x0, x1))
+    y = place(a, b, y1 - y0, [], w=(x0, x1), ymin=SAFE[1] if i == 0 or y0 < 280 else 290)
     if y is not None:
         OVL[i] = (a, b, (x0, y, x1, y + y1 - y0), im); moved += 1
     else:  # không đủ chỗ: thu nhỏ khối chữ cho vừa khoảng trống phía trên mặt
@@ -260,12 +276,15 @@ for i in range(N):
     fr = cv2.warpAffine(PLATES[s["img"]][0], M, (FW, FH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     fr = fr.astype(np.float32)
     mask = np.zeros((FH, FW), np.uint8)
+    fb = frame_faces(s, t)
     for a, b, (x0, y0, x1, y1), im in OVL:
         if a <= t < b:
+            # chốt chặn cuối: khối chữ chạm mặt ở khung này thì không vẽ khung này
+            if any(not (f[2] < x0 or f[0] > x1 or f[3] < y0 or f[1] > y1) for f in fb):
+                qa["an_chu"] = qa.get("an_chu", 0) + 1; continue
             al = im[:, :, 3:4] / 255.0
             fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - al) + im[:, :, :3] * al
             mask[y0:y1, x0:x1] |= (im[:, :, 3] > 10)
-    fb = frame_faces(s, t)
     for b in fb:
         x0, y0, x1, y1 = [int(max(0, v)) for v in b]
         if mask[y0:min(y1, FH), x0:min(x1, FW)].any():

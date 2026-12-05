@@ -1,0 +1,16 @@
+{
+  "ma": "T101", "series": "Lãi lỗ", "style": "mini", "phong_cach": "Thế giới tí hon",
+  "title": ["Bán nhiều hơn", "có chắc <span style='color:#8a1c00'>LỜI</span> nhiều hơn?"],
+  "voice": {"name": "vi-VN-HoaiMyNeural", "rate": "+5%",
+    "text": "Bán nhiều hơn có chắc lời nhiều hơn? Quán đông khách nhưng tiền nguyên liệu và nhân công cũng tăng. Từ góc nhìn dự án, mình quan tâm đến cả doanh thu và những chi phí đi kèm. Bận rộn chưa chắc đồng nghĩa với hiệu quả. Bạn từng gặp chuyện tương tự chưa?"},
+  "nhan_vat": "Mô hình tí hon cô chủ quán, tạp dề vàng, trên đồng xu vàng (Canva media MAHc3rnmxi8)",
+  "scenes": [
+    {"img": "1.jpg", "at": 0, "people": [[380, 480, 640, 880]]},
+    {"img": "2.jpg", "at": "Quán đông khách", "chip": "Quán đông khách 🍜", "people": [[0, 450, 1080, 1400]]},
+    {"img": "3.jpg", "at": "và nhân công", "chip": "Nguyên liệu + nhân công ↑", "people": [[0, 1000, 1080, 1340]]},
+    {"img": "4.jpg", "at": "Từ góc nhìn", "chip": "Doanh thu ⚖ Chi phí", "people": [[420, 420, 640, 720]]},
+    {"img": "5.jpg", "at": "Bận rộn", "chip": "Bận rộn ≠ Hiệu quả", "people": [[420, 830, 720, 1140]]},
+    {"img": "6.jpg", "at": "Bạn từng gặp", "people": [[440, 850, 700, 1290]]}
+  ],
+  "caption": "Bán nhiều hơn có chắc lời nhiều hơn? Doanh thu tăng chưa chắc lợi nhuận tăng. #ChuyenNhoYLon #ChuyenNghe #KinhDoanhNho"
+}

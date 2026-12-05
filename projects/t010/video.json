@@ -1,0 +1,15 @@
+{
+  "ma": "T010", "series": "Thói quen", "style": "line", "phong_cach": "Hoạt hình nét vẽ",
+  "title": ["Tan làm rồi,", "sao đầu vẫn <span style='color:#8a1c00'>nghĩ đến việc?</span>"],
+  "voice": {"name": "vi-VN-HoaiMyNeural", "rate": "+0%",
+    "text": "Tan làm rồi, sao đầu vẫn nghĩ đến việc? Những việc chưa xong dễ theo mình về tận nhà. Rà lại việc đang chờ và việc cần ưu tiên ngày mai giúp giảm phụ thuộc vào trí nhớ. Một chuyện nhỏ, nhưng đáng để nhớ."},
+  "nhan_vat": "Cô gái nét vẽ tay, tóc đuôi ngựa, áo cardigan vàng (Canva media MAHc3q7yLfQ)",
+  "scenes": [
+    {"img": "1.jpg", "at": 0, "people": [[300, 700, 720, 1000]]},
+    {"img": "2.jpg", "at": "Những việc", "chip": "Việc chưa xong theo về nhà", "people": [[350, 700, 720, 1000]]},
+    {"img": "3.jpg", "at": "Rà lại", "chip": "Rà lại: việc đang chờ · ưu tiên mai", "people": [[300, 580, 720, 860]]},
+    {"img": "4.jpg", "at": "giúp giảm", "chip": "Ghi ra giấy, nhẹ đầu 💡", "people": [[200, 360, 900, 1200]]},
+    {"img": "3.jpg", "at": "Một chuyện nhỏ", "people": [[300, 580, 720, 860]]}
+  ],
+  "caption": "Tan làm rồi, sao đầu vẫn nghĩ đến việc? Thử rà lại việc đang chờ trước khi về. #ChuyenNhoYLon #ThoiQuen #ChuyenNghe"
+}
