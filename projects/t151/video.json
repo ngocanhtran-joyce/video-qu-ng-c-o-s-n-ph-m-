@@ -1,0 +1,17 @@
+{
+  "ma": "T151", "series": "Đa nhiệm",
+  "title": ["Một người làm việc", "của <span style='color:#8a1c00'>CẢ PHÒNG BAN?</span>"],
+  "voice": {"name": "vi-VN-NamMinhNeural", "rate": "+5%",
+    "text": "Một người làm việc của cả phòng ban? Một người vừa nhận khách, vừa đặt hàng, vừa theo dõi tiền. Kiêm nhiệm là cách tổ chức nguồn lực, không phải lý do để bỏ kiểm soát. Bạn từng gặp chuyện tương tự chưa?"},
+  "nhan_vat": "Anh chủ tiệm đồ gia dụng ~28 tuổi, áo polo vàng gold, tóc ngắn gọn (Canva media MAHc3pCm5ys)",
+  "scenes": [
+    {"img": "1.jpg", "at": 0},
+    {"img": "2.jpg", "at": 10, "chip": "① Nhận khách"},
+    {"img": "3.jpg", "at": 13, "chip": "② Đặt hàng"},
+    {"img": "4.jpg", "at": 16, "chip": "③ Theo dõi tiền"},
+    {"img": "5.jpg", "at": 20, "chip": "Kiêm nhiệm ≠ Bỏ kiểm soát"},
+    {"img": "1.jpg", "at": 28, "chip": "Vẫn cần kiểm soát ✔"},
+    {"img": "6.jpg", "at": 36}
+  ],
+  "caption": "Một người làm việc của cả phòng ban? Kiêm nhiệm là cách tổ chức nguồn lực, không phải lý do để bỏ kiểm soát. #TiemNhoLoiTo #ChuyenNghe #KinhDoanhNho"
+}

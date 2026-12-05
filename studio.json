@@ -1,0 +1,18 @@
+{
+  "ten_xuong": "Tiệm Nhỏ Lời To",
+  "linh_vuc": "Chuyện nghề, chuyện tiền, chuyện vận hành cho chủ tiệm, người bán online, nhân viên đa nhiệm và SME",
+  "language": "vi",
+  "kenh": {
+    "ten": "Tiệm Nhỏ Lời To",
+    "handle": "@tiemnholoito",
+    "bio": "Chuyện nghề • Chuyện tiền • Chuyện vận hành | Mỗi ngày một góc nhìn từ bàn làm việc.",
+    "mau": {"vang": "#FFD23F", "gold": "#E8A400", "chu": "#2A1A00"},
+    "nguon_kich_ban": "Chuyen_tu_ban_lam_viec_200_kich_ban_nang_cap.docx"
+  },
+  "chu_kenh": {"mo_ta": "Nền tảng quản lý dự án; kênh faceless dùng nhân vật AI minh hoạ", "xung_ho": "mình – bạn"},
+  "kenh_mau": [],
+  "video": {"khung": "1080x1920", "do_dai_giay": [13, 25], "y_chinh": "1"},
+  "caption": {"hashtag_mac_dinh": ["#TiemNhoLoiTo", "#ChuyenNghe", "#KinhDoanhNho"]},
+  "drive": {"goc": "", "ke_hoach": "", "final_video": ""},
+  "ban_do_url": ""
+}

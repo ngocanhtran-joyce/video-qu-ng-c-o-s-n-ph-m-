@@ -6,7 +6,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 # Nhận dạng giọng nói (Whisper) chạy bằng Python hệ thống
-python3 -m pip install -q faster-whisper
+python3 -m pip install -q faster-whisper edge-tts opencv-python-headless
 
 # Font hỗ trợ tiếng Việt cho đồ hoạ
 F="$ROOT/.cache/fonts"; mkdir -p "$F"

@@ -40,3 +40,10 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Ưu tiên pop / funk / dance-pop **giọng trưởng** (kiểm tra bằng chroma key), 110–145 BPM, không lời. Bỏ intro nhẹ để beat chính vào từ 0s.
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
+
+## Kênh faceless "Tiệm Nhỏ Lời To" (bộ 200 kịch bản) — `pipeline/faceless/build.py`
+- Màu thương hiệu **vàng `#FFD23F` + gold `#E8A400`**, chữ nâu đậm `#2A1A00`; font Be Vietnam Pro 800–900; style gần gũi.
+- Nhân vật AI tự tạo cho từng kịch bản (Canva generate-image, ảnh sau tham chiếu ảnh đầu để giữ đồng nhất), ánh sáng vàng ấm.
+- Tiêu đề trong thẻ vàng-gold hiện đủ từ 0s; 3s đầu luôn có người; cảnh ≤3,4s, xen kẽ zoom in/out; phụ đề 1–3 chữ, từ đang đọc tô vàng.
+- Chữ tự né mặt (YuNet); nếu không đủ chỗ thì thu nhỏ khối chữ. QA trong `work/<slug>/qa.json` phải `overlay_on_face = 0`.
+- Voice: edge-tts `vi-VN-HoaiMyNeural` (nữ) / `vi-VN-NamMinhNeural` (nam), tốc độ +5%. Nhạc Happy Home (Mixkit) nhỏ dưới voice.
