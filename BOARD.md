@@ -3,6 +3,7 @@
 ## Trạng thái video
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
+| cafe | Nghiệm thu — phần ít ai thấy (quán cà phê, không voice) | Final — chờ chủ kênh xem | projects/cafe/script.md | 36s, chữ + nhạc Marcus |
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
 
 ## Nhật ký việc
@@ -13,3 +14,4 @@
 | 23/11/2026 | dung-video | Thêm nhạc nền Daylight Robbery (Mixkit, miễn phí bản quyền) — beat hip-hop 117 BPM, tự giảm khi có giọng |
 | 23/11/2026 | dung-video | Đổi nhạc nền sang Happy Home (Mixkit, pop vui giọng trưởng 144 BPM) theo góp ý "nhạc rùng rợn" |
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
+| 05/12/2026 | dung-video | Dựng video "Nghiệm thu — phần ít ai thấy" (36s, không voice): 13 cảnh theo thứ tự quay mái công trình → quán cà phê → phòng họp, chữ scrapbook né mặt (0 khung che), nhạc Marcus −14 LUFS |

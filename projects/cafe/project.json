@@ -1,0 +1,32 @@
+{
+  "title": "Nghiệm thu — phần ít ai thấy (quán cà phê)",
+  "drive_folder": "1Z4NyLTM8KsdpjYBKuqs33Ne1PPrXKWbf",
+  "voice": {
+    "name": "silence.wav",
+    "drive_id": "",
+    "note": "Video không voice: chỉ chữ trên màn hình + nhạc nền; silence.wav = khung 36s cho pipeline"
+  },
+  "sources": {
+    "copy_30902A1F-831F-400D-99F6-E309E1037CCA.mov": "1LvkCTjuGiE2NEyHCMMXiVmcBHyZ4bEOm",
+    "copy_564537CC-8BDF-44D0-911B-F1F4618C12C2.mov": "1S3Wb5XIxG8unCXkK0CVBtfOJesmZ1zMc",
+    "copy_B0F72C39-DA30-4C62-888B-B7D07201DC63.mov": "1XXUc4Eznk9o5BCDKaB4-LTue0-HQTIbi",
+    "dji_mimo_20261117_132114_20261117131918_1794897378327_video.mp4": "1eP7QMzkk_TYMYaXEy1XNBKfSyzqIEKb0",
+    "dji_mimo_20261117_132316_20261117132144_1794897407721_video.mp4": "1SEvCer3SJUQMXKTHjbiXwulb94I-klZd",
+    "dji_mimo_20261117_132512_20261117132353_1794897460991_video.mp4": "1x5YxH4CAx8SDj8MkIEjwHfmGwbbU8zoh",
+    "dji_mimo_20261117_132748_20261117132622_1794897558136_video.mp4": "1rKUb12NOeBhlNo8IcZXL5QS5oiALfPhh",
+    "dji_mimo_20261117_133238_20261117132852_1794897677793_video.mp4": "1FvcNrVT2lvBKkb0ue_ZXg5MeJJnejMTd",
+    "dji_mimo_20261117_133454_20261117133441_1794897563357_video.mp4": "1xcD39OLRG9SummQ0LfDlL04iRHaeestM",
+    "dji_mimo_20261117_133510_20261117133457_1794897567418_video.mp4": "1QQobPzcMP2MYeslU-mhEO-hu6sTrLzYI",
+    "dji_mimo_20261117_133904_20261117133814_1794897691123_video.mp4": "1EoOxD2eHSrdBLd8HIhKBMFrQaeeZskh7",
+    "IMG_2337.mov": "1u1uZ6TKJNkFKZMO-uMImjvUJInVsKrF4",
+    "IMG_3080.MOV": "1WcIvNdyrKitcbxv-MOjn-vYZ4VqiyYLR",
+    "IMG_3081.MOV": "1sjVVwhOkTCbEMFVxZgEw3WuVW2Xt_BIw",
+    "IMG_3086.MOV": "1sMlVHEWxzgWC21Neqw9CM-QzYV5qPZOF",
+    "IMG_3123.MOV": "1ByzukRyCYkSdNqehSYHZ6PCBMTazRHCz"
+  },
+  "music": {
+    "name": "Marcus",
+    "source": "Mixkit (Stock Music Free License)",
+    "url": "https://assets.mixkit.co/music/850/850.mp3"
+  }
+}
