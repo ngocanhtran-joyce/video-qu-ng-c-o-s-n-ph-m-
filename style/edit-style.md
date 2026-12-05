@@ -4,7 +4,8 @@
 
 ## Yêu cầu của chủ kênh (ưu tiên cao nhất)
 - **Tiêu đề hấp dẫn hiện đủ ngay từ 0s** (t0 âm, không hiệu ứng chạy chữ).
-- **3 giây đầu phải có người** trong khung hình.
+- **3 giây đầu phải có người** trong khung hình. Cảnh mở bằng chủ kênh di chuyển: giữ đoạn đi tới đều, gọn, cắt **trước** lúc
+  ngồi xuống / cúi sát máy (chủ kênh chê "thô").
 - **Cắt cảnh nhanh: đổi hành động / cảnh khoảng mỗi 3s** (2–4s), xen kẽ **zoom in** (`zoom 2`) và **zoom out** (`zoom 3`) trong `edl.txt`.
 - **Không khung hình nào để đồ hoạ / phụ đề che mặt người**: chạy `python3 pipeline/faces.py work/<slug>/base.mp4 work/<slug>/faces.json`
   sau bước `seg`; trong `graphics.py` đặt danh sách cảnh có người thật (`PEOPLE`) và để code tự dời thẻ/phụ đề né vùng mặt

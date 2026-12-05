@@ -1,5 +1,5 @@
 # n source start dur zoom(2=in,3=out) — không voice, 36s, theo thứ tự quay: mái công trình 14/11 → quán cà phê 17/11 trưa → phòng họp 17/11 chiều
-01 IMG_3080.MOV 26.9 3.20 2
+01 IMG_3080.MOV 24.7 3.20 2
 02 IMG_3081.MOV 2.0 3.00 2
 03 IMG_3086.MOV 3.0 2.60 3
 04 IMG_3123.MOV 2.0 2.80 2
