@@ -15,3 +15,4 @@
 | 23/11/2026 | dung-video | Đổi nhạc nền sang Happy Home (Mixkit, pop vui giọng trưởng 144 BPM) theo góp ý "nhạc rùng rợn" |
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
 | 05/12/2026 | dung-video | Thêm chữ + chuyển động phong cách công trình cho video "Nạp lại năng lượng" (stencil, băng cảnh báo, mộc ĐÃ DUYỆT/HOÀN THÀNH, thanh tiến độ, pin sạc); 0 khung che mặt |
+| 05/12/2026 | dung-video | Làm lại chữ video "Nạp lại năng lượng" theo phong cách bảng trình bày kiến trúc (Montserrat + IBM Plex Mono, khung tên bản vẽ, thước tỷ lệ, đường ghi kích thước, nét mảnh tự vẽ, 1 màu nhấn đồng); 0 khung che mặt |

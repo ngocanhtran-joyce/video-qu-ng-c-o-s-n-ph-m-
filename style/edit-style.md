@@ -12,6 +12,12 @@
 - Video quảng cáo sản phẩm: được sắp cảnh theo nội dung lời nói (không bắt buộc theo thứ tự quay); chèn ảnh sản phẩm
   tách nền từ chính cảnh quay (không dùng ảnh trên mạng có watermark/hotline của bên khác).
 
+## Chữ cho video mảng công trình / kiến trúc
+- KHÔNG dùng kiểu "công trường" (chữ stencil sơn phun, băng cảnh báo vàng–đen, mộc đỏ, hiệu ứng đập/nảy) — chủ kênh chê "không chuyên nghiệp".
+- Dùng phong cách bảng trình bày của kiến trúc sư: Montserrat (sans hình học) giãn chữ rộng, đậm–mảnh tương phản;
+  IBM Plex Mono cho chú thích nhỏ; khung tên bản vẽ, thước tỷ lệ, đường ghi kích thước, nét kẻ mảnh tự vẽ, dấu góc khung;
+  trắng + 1 màu nhấn đồng `#e3b26b`; chuyển động chậm, êm (trồi lên / mờ dần / vẽ nét). Mẫu: `projects/nangluong/overlay.py`.
+
 ## Khung hình
 - 1080×1920, 30fps, dài đúng bằng voice.
 - **Cảnh theo thứ tự thời gian quay** (xem `creation_time` bằng ffprobe): chạy hết clip này rồi mới sang clip khác,
