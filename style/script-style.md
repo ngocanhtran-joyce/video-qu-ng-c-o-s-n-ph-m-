@@ -23,3 +23,9 @@
 2. **Script ghi âm** — lời để thu voice.
 3. **Caption đăng** — 2–4 câu tóm giá trị + 1 câu hỏi kéo bình luận + 4–6 hashtag.
 Sau đó: độ dài, nguồn rút gọn (link video gốc, đã bỏ gì), gợi ý cảnh quay, **Nguồn** (link nghiên cứu).
+
+## Khúc kết video ngắn (kênh Chuyện Nhỏ Ý Lớn) — góp ý 06/12/2026
+Chủ kênh thấy khúc cuối "bị cụt ý tưởng". Mỗi video phải kết đủ 3 nhịp:
+1. **Việc làm được ngay**: 1 hành động cụ thể, nói được trong 1 câu (vd "trước khi tắt máy, viết ra 3 việc quan trọng nhất cho mai"), kèm chip chữ trên màn hình.
+2. **Câu hỏi 2 lựa chọn** để người xem bình luận (vd "bạn là người ôm việc, hay người chờ việc?") — không hỏi chung chung kiểu "bạn nghĩ sao?".
+3. Giữ thêm ~0,8s sau câu cuối (`voice.tail`) để nhạc và end card kịp hiện, không cắt ngang.

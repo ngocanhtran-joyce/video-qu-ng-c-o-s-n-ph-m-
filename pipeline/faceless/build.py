@@ -40,6 +40,11 @@ if not os.path.exists(voice):
                 elif ch["type"] == "WordBoundary": sub.feed(ch)
         open(srt, "w").write(sub.get_srt())
     asyncio.run(tts())
+    # thêm khoảng lặng cuối để video không bị cắt cụt ngay khi giọng dừng (nhạc + thẻ kênh vẫn chạy)
+    tmp = voice + ".tmp.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-af", f"apad=pad_dur={V['voice'].get('tail', 0.8)}",
+                    "-b:a", "192k", tmp], check=True)
+    os.replace(tmp, voice)
 DUR = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice]))
 ts = lambda s: (lambda h, m, x: int(h) * 3600 + int(m) * 60 + float(x.replace(",", ".")))(*s.split(":"))
 WORDS = []

@@ -10,7 +10,7 @@
  "voice": {
   "name": "vi-VN-HoaiMyNeural",
   "rate": "+5%",
-  "text": "Có bao giờ bạn làm việc nhóm năm người, nhưng cảm giác như chỉ có mình đang làm? Đôi khi không phải mọi người đều lười. Mà vì ai cũng nghĩ phần việc đó sẽ có người khác xử lý. Từ công việc dự án, mình nhận ra một điều. Khi trách nhiệm chưa rõ ràng, ngay cả những người có thiện chí cũng có thể phối hợp không hiệu quả. Có lẽ một tập thể tốt không phải là nơi có một người làm được tất cả, mà là nơi mỗi người hiểu phần việc của mình. Bạn từng gặp chuyện tương tự chưa?"
+  "text": "Có bao giờ bạn làm việc nhóm năm người, nhưng cảm giác như chỉ có mình đang làm? Đôi khi không phải mọi người đều lười. Mà vì ai cũng nghĩ phần việc đó sẽ có người khác xử lý. Từ công việc dự án, mình nhận ra một điều. Khi trách nhiệm chưa rõ ràng, ngay cả những người có thiện chí cũng có thể phối hợp không hiệu quả. Có lẽ một tập thể tốt không phải là nơi có một người làm được tất cả, mà là nơi mỗi người hiểu phần việc của mình. Lần tới làm nhóm, thử chốt ngay từ đầu: việc này ai làm, ai chịu trách nhiệm, hạn khi nào. Còn bạn, trong nhóm bạn là người ôm việc, hay người chờ việc?"
  },
  "nhan_vat": "Nhóm 5 bạn trẻ hoạt hình 3D, nhân vật chính cô gái áo hoodie vàng tóc ngắn (Canva media MAHc3oNuWJQ)",
  "scenes": [
@@ -20,15 +20,16 @@
    "people": [
     [
      0,
-     480,
+     595,
      1080,
-     920
+     1141
     ]
    ]
   },
   {
    "img": "2.jpg",
    "at": "Đôi khi",
+   "chip": "Không phải ai cũng lười",
    "people": [
     [
      0,
@@ -36,25 +37,25 @@
      1080,
      1090
     ]
-   ],
-   "chip": "Không phải ai cũng lười"
+   ]
   },
   {
    "img": "1.jpg",
    "at": "Mà vì ai",
+   "chip": "Ai cũng tưởng người khác làm",
    "people": [
     [
      0,
-     480,
+     595,
      1080,
-     920
+     1141
     ]
-   ],
-   "chip": "Ai cũng tưởng người khác làm"
+   ]
   },
   {
    "img": "3.jpg",
    "at": "Từ công việc",
+   "chip": "Góc nhìn dự án",
    "people": [
     [
      0,
@@ -62,12 +63,12 @@
      1080,
      860
     ]
-   ],
-   "chip": "Góc nhìn dự án"
+   ]
   },
   {
    "img": "2.jpg",
    "at": "Khi trách nhiệm",
+   "chip": "Có người làm ≠ Có người chịu trách nhiệm",
    "people": [
     [
      0,
@@ -75,8 +76,7 @@
      1080,
      1090
     ]
-   ],
-   "chip": "Có người làm ≠ Có người chịu trách nhiệm"
+   ]
   },
   {
    "img": "3.jpg",
@@ -91,17 +91,17 @@
    ]
   },
   {
-   "img": "4.jpg",
+   "img": "5.jpg",
    "at": "Có lẽ",
+   "chip": "Cùng làm, nhưng cần rõ phần việc",
    "people": [
     [
      0,
-     500,
+     360,
      1080,
-     860
+     1080
     ]
-   ],
-   "chip": "Cùng làm, nhưng cần rõ phần việc"
+   ]
   },
   {
    "img": "6.jpg",
@@ -116,14 +116,27 @@
    ]
   },
   {
-   "img": "5.jpg",
-   "at": "Bạn từng gặp",
+   "img": "4.jpg",
+   "at": "Lần tới",
+   "chip": "Ai làm? · Ai chịu trách nhiệm? · Hạn khi nào?",
    "people": [
     [
      0,
-     360,
+     500,
      1080,
-     1080
+     860
+    ]
+   ]
+  },
+  {
+   "img": "1.jpg",
+   "at": "Còn bạn",
+   "people": [
+    [
+     0,
+     595,
+     1080,
+     1141
     ]
    ]
   }
