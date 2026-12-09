@@ -16,3 +16,4 @@
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
 | 05/12/2026 | dung-video | Thêm chữ + chuyển động phong cách công trình cho video "Nạp lại năng lượng" (stencil, băng cảnh báo, mộc ĐÃ DUYỆT/HOÀN THÀNH, thanh tiến độ, pin sạc); 0 khung che mặt |
 | 05/12/2026 | dung-video | Làm lại chữ video "Nạp lại năng lượng" theo phong cách bảng trình bày kiến trúc (Montserrat + IBM Plex Mono, khung tên bản vẽ, thước tỷ lệ, đường ghi kích thước, nét mảnh tự vẽ, 1 màu nhấn đồng); 0 khung che mặt |
+| 09/12/2026 | dung-video | Theo yêu cầu: video "Nạp lại năng lượng" chỉ còn chữ "Chạy dự án những ngày cuối năm" + thanh tiến độ 0→100% suốt video (giữ font kiến trúc); 0 khung che mặt |
