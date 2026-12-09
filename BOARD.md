@@ -16,3 +16,4 @@
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
 | 05/12/2026 | dung-video | Dựng video "Nghiệm thu — phần ít ai thấy" (36s, không voice): 13 cảnh theo thứ tự quay mái công trình → quán cà phê → phòng họp, chữ scrapbook né mặt (0 khung che), nhạc Marcus −14 LUFS |
 | 05/12/2026 | dung-video | Sửa video nghiệm thu: 3s đầu chỉ giữ đoạn đi về phía máy, bỏ đoạn ngồi xuống (chủ kênh góp ý "thô") |
+| 09/12/2026 | dung-video | Video nghiệm thu: đổi hook sang kiểu viral FB "POV: bạn là quản lý dự án — hôm nay NGHIỆM THU" (chữ đậm in hoa, ô vàng) |

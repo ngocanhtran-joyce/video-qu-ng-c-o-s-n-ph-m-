@@ -4,6 +4,9 @@
 
 ## Yêu cầu của chủ kênh (ưu tiên cao nhất)
 - **Tiêu đề hấp dẫn hiện đủ ngay từ 0s** (t0 âm, không hiệu ứng chạy chữ).
+- **Hook kiểu viral Facebook** (chủ kênh chê chữ viết tay/thanh lịch là "chưa đúng kiểu viral"): chữ Be Vietnam Pro 900 IN HOA,
+  trắng viền đen dày, từ khoá trong ô vàng `#ffd400` viền đen hơi nghiêng; công thức câu kiểu "POV: bạn là … — hôm nay …",
+  câu hỏi đảo định kiến, hoặc bỏ lửng gây tò mò. Mẫu: `projects/cafe/graphics.py` (biến `VIRAL`).
 - **3 giây đầu phải có người** trong khung hình. Cảnh mở bằng chủ kênh di chuyển: giữ đoạn đi tới đều, gọn, cắt **trước** lúc
   ngồi xuống / cúi sát máy (chủ kênh chê "thô").
 - **Cắt cảnh nhanh: đổi hành động / cảnh khoảng mỗi 3s** (2–4s), xen kẽ **zoom in** (`zoom 2`) và **zoom out** (`zoom 3`) trong `edl.txt`.

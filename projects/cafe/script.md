@@ -1,6 +1,6 @@
 # Nghiệm thu — phần ít ai thấy (không voice, 36s)
 
-**Hook (0–3.2s):** công trình xong rồi… / VIỆC CỦA MÌNH / mới bắt đầu
+**Hook (0–3.2s):** POV: bạn là quản lý dự án / HÔM NAY / [NGHIỆM THU] — kiểu viral FB, chữ đậm in hoa, ô vàng
 
 ## Chữ trên màn hình (thay cho voice)
 1. 3.4s — quản lý dự án · nghiệm thu: từng con số **đều rõ ràng**

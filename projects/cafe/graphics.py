@@ -7,15 +7,25 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "pipeline", "gfx"))
 from lib import *
+from lib import _ff
 
 TOTAL = 36.0
 E = []
-# 1 hook — hiện đủ ngay từ 0s, nửa dưới khung (nửa trên là mặt người)
-E.append(el(-1, 3.2, 0, 1170, '<div class="hook">'
-            + '<div class="script" style="margin-left:90px">công trình xong rồi…</div>'
-            + '<div class="title">việc của mình</div>'
-            + '<div class="script" style="text-align:right;margin-right:110px;margin-top:-20px">mới bắt đầu</div>'
-            + "</div>", w=1080))
+# 1 hook kiểu viral Facebook (chủ kênh chọn "POV"): chữ đậm in hoa, viền đen, ô vàng cho từ khoá.
+#   Hiện đủ ngay từ 0s, nửa dưới khung (nửa trên là mặt người).
+VIRAL = ("<style>" + "".join(_ff("BVP", f"be-vietnam-pro-{s}-900-normal.woff2", 900) for s in ("vietnamese", "latin")) + """
+.vr{width:1080px;text-align:center;font-family:BVP;font-weight:900;text-transform:uppercase;line-height:1.08}
+.vr .pov{display:inline-block;font-size:64px;color:#111;background:#fff;padding:4px 22px;border-radius:10px;transform:rotate(-3deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.vr .l1{font-size:70px;color:#fff;margin-top:22px;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+.vr .l2{font-size:104px;color:#fff;margin-top:6px;-webkit-text-stroke:14px #000;paint-order:stroke fill}
+.vr .box{display:inline-block;margin-top:14px;font-size:126px;color:#111;background:#ffd400;padding:4px 30px 10px;
+  border:7px solid #000;border-radius:14px;transform:rotate(-2deg);box-shadow:0 12px 0 #000}
+</style>""")
+E.append(el(-1, 3.2, 0, 1090, VIRAL + '<div class="vr"><div class="pov">POV:</div>'
+            + '<div class="l1">bạn là quản lý dự án</div>'
+            + '<div class="l2">hôm nay</div>'
+            + '<div class="box">nghiệm thu</div></div>', w=1080))
 # 2 nghiệm thu = từng con số rõ ràng (cảnh 2–3, trên trời)
 E.append(el(3.35, 8.7, 160, 130, paper('<div class="mono">quản lý dự án · nghiệm thu</div>'
             + '<div class="hand big">từng con số</div>'
