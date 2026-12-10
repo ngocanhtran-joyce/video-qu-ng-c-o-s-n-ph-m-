@@ -17,3 +17,4 @@
 | 10/12/2026 | dung-video | Video chibi KTS Lê Đăng Đại 30s (1080×1920): nhân vật chibi vẽ theo ảnh mẫu, 9 cảnh, hook "Năm 2027 xây mới hay sửa nhà?", nhạc Marcus |
 | 10/12/2026 | dung-video | Thêm khung Hotline 0971 111 315 vào cảnh cuối + caption |
 | 10/12/2026 | dung-video | Bản 3D theo kịch bản v2 của chủ kênh: 16 ảnh chibi 3D Canva (full-HD), 16 đoạn hiệu ứng, hiệu ứng âm thanh tự tổng hợp + nhạc Marcus → work/kts-dai/final_3d.mp4 |
+| 10/12/2026 | dung-video | Bản 3D: đổi Vingroup → Sun Group, hotline 0971 111 315 to rõ ở cuối (28,35–30s) |

@@ -140,11 +140,11 @@ const SC = [
    return { L: [['n4', 1.0 + .06 * lin(t, 17, 19), 0, 0]],
      S: popG(t, 17.05, 540, 290, shine(t, 17.9, 540, 425, `${n}`, 430, 'sh2'), .3)
        + popG(t, 17.6, 540, 570, pill(540, 570, 860, 120, NAVY, T(540, 594, 'NĂM KINH NGHIỆM', 64, GOLD, { stroke: 0, ls: 3 }), GOLD), .3) }; } ],
- // 19–21s: thành phố parallax, Vingroup (chỉ tên, không logo)
+ // 19–21s: thành phố parallax, Sun Group (chỉ tên, không logo)
  [19.0, 21.0, t => { const k = lin(t, 19, 21);
    return { L: [['07', 1.25 - .15 * k, 0, 80 - 120 * k]],
      S: shade(720, .65) + popG(t, 19.05, 540, 250, T(540, 270, 'TỪNG ĐỒNG HÀNH CÙNG', 66, '#fff', { stroke: 14 }), .3)
-       + popG(t, 19.4, 540, 420, `<g transform="rotate(-2 540 420)">${pill(540, 420, 660, 150, GOLD, T(540, 454, 'VINGROUP', 98, NAVY, { stroke: 0, ls: 4 }), '#fff')}</g>`, .3) }; } ],
+       + popG(t, 19.4, 540, 420, `<g transform="rotate(-2 540 420)">${pill(540, 420, 700, 150, GOLD, T(540, 454, 'SUN GROUP', 96, NAVY, { stroke: 0, ls: 4 }), '#fff')}</g>`, .3) }; } ],
  // 21–23s: zoom through về văn phòng, cặp vợ chồng
  [21.0, 23.0, t => { const z = lin(t, 21, 21.45);
    return { L: [['07', 1.1 + 2.2 * z * z, 0, 0, 1 - z], ['n5', 1.5 - .45 * eo(z) - .04 * lin(t, 21.45, 23), 0, 0, z]],
@@ -166,9 +166,9 @@ const SC = [
        + (r > 0 ? `<g opacity="${r}" transform="translate(540 300) scale(${.7 + .3 * r}) translate(-540 -300)">${rays(t, 540, 300, CHAMP, .12)}
            <rect x="150" y="190" width="780" height="200" rx="30" fill="${NAVY}" stroke="${CHAMP}" stroke-width="8"/>${shine(t, 28.5, 540, 335, 'KT GROUP', 140, 'sh3')}</g>` : '')
        + popG(t, 28.6, 540, 480, T(540, 495, 'Liên hệ tư vấn thiết kế 2027', 54, '#fff', { stroke: 12 }), .3)
-       + popG(t, 28.9, 540, 1790, `<rect x="110" y="1720" width="860" height="140" rx="30" fill="#fff" stroke="${RED}" stroke-width="8"/>`
-          + `<g transform="translate(200 1790) rotate(${Math.sin(t * 18) * 8})"><circle r="46" fill="${RED}"/><path d="M-18 -24 q-10 4 -6 18 q8 22 30 32 q14 4 18 -6 l-10 -12 q-6 -4 -12 2 q-12 -6 -18 -18 q6 -6 2 -12Z" fill="#fff"/></g>`
-          + T(275, 1778, 'HOTLINE', 36, RED, { stroke: 0, anchor: 'start', ls: 3 }) + T(275, 1835, '0971 111 315', 64, NAVY, { stroke: 0, anchor: 'start' }), .3) }; } ],
+       + popG(t, 28.35, 540, 1745, `<rect x="60" y="1610" width="960" height="270" rx="40" fill="${RED}" stroke="#fff" stroke-width="10"/>`
+          + `<g transform="translate(170 1745) rotate(${Math.sin(t * 18) * 10})"><circle r="72" fill="#fff"/><g transform="scale(1.5)"><path d="M-18 -24 q-10 4 -6 18 q8 22 30 32 q14 4 18 -6 l-10 -12 q-6 -4 -12 2 q-12 -6 -18 -18 q6 -6 2 -12Z" fill="${RED}"/></g></g>`
+          + T(270, 1712, 'HOTLINE', 44, '#ffe9a8', { stroke: 0, anchor: 'start', ls: 3 }) + T(266, 1822, '0971 111 315', 108, '#fff', { stroke: 0, anchor: 'start' }), .35) }; } ],
 ];
 const NAMES = ['01','02','03','04','05','06','07','n1','n2','n3','n4','n5','n6','n7','n8'];
 const POOL = {};

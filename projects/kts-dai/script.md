@@ -19,11 +19,11 @@ Hai bản:
 | 12–14s | Xoay người đổi sang đồ công trường | Không chỉ thiết kế... | KHÔNG CHỈ THIẾT KẾ |
 | 14–17s | Kiểm tra công trình, 3 dấu tick | Tôi còn trực tiếp giám sát dự án. | GIÁM SÁT DỰ ÁN · Thiết kế – Tiến độ – Chất lượng |
 | 17–19s | Giữa các mô hình, số 20 vàng | Với 20 năm kinh nghiệm... | 20 NĂM KINH NGHIỆM |
-| 19–21s | Thành phố, parallax | Từng đồng hành cùng Vingroup. | TỪNG ĐỒNG HÀNH CÙNG VINGROUP (chỉ tên, không logo) |
+| 19–21s | Thành phố, parallax | Từng đồng hành cùng Sun Group. | TỪNG ĐỒNG HÀNH CÙNG SUN GROUP (chỉ tên, không logo) |
 | 21–23s | Cặp vợ chồng mang phác thảo đến văn phòng (zoom through) | Năm 2027, dù xây mới... | XÂY MỚI 2027 |
 | 23–26s | Before & After nhà cũ → nhà cải tạo | Hay cải tạo, hãy bắt đầu cùng KT Group. | CẢI TẠO – NÂNG TẦM KHÔNG GIAN SỐNG |
 | 26–28s | Gia đình vào nhà mới, hoàng hôn | Cùng bạn xây nên... | TỪ Ý TƯỞNG ĐẾN TỔ ẤM |
-| 28–30s | Đưa tay về phía người xem, KT GROUP reveal | Điều khác biệt! | KT GROUP – Liên hệ tư vấn thiết kế 2027 · Hotline 0971 111 315 |
+| 28–30s | Đưa tay về phía người xem, KT GROUP reveal | Điều khác biệt! Gọi ngay 0971 111 315. | KT GROUP – Liên hệ tư vấn thiết kế 2027 · Hotline 0971 111 315 |
 
 ## Caption đăng
 Năm 2027 bạn định xây mới hay cải tạo tổ ấm? 🏡 KTS Lê Đăng Đại — Giám đốc KT Group, 20 năm thiết kế biệt thự, nhà hàng, khách sạn, nhà phố, resort và trực tiếp giám sát dự án.
@@ -32,7 +32,7 @@ Bạn đang tính xây hay sửa nhà năm nay? Comment cho mình biết nhé �
 #kientrucsu #thietkenha #xaynha2027 #caitaonha #bietthu #KTGroup
 
 ## Cần xác nhận
-- **[xác nhận]** "Từng đồng hành cùng Vingroup": chỉ dùng chữ, không logo; nên có dự án cụ thể để trả lời khách.
+- **[xác nhận]** "Từng đồng hành cùng Sun Group": chỉ dùng chữ, không logo; nên có dự án cụ thể để trả lời khách.
 - Voice-over: chủ kênh / anh Đại thu theo cột Voice-over, gửi file để ghép.
 
 ## Ghi chú dựng
