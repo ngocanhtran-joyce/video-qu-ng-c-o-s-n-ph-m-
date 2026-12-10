@@ -21,17 +21,17 @@ Nhân vật chibi vẽ theo ảnh mẫu: tóc nâu đen xoăn bồng, kính gọ
 | 17,2–21s | Không chỉ vẽ: mình kiêm giám sát, tận công trình, đúng bản vẽ, đúng tiến độ. | Mũ bảo hộ, áo phản quang, cẩu tháp |
 | 21–24,4s | Từng đồng hành cùng các tập đoàn lớn như Vingroup. | Thành phố về đêm |
 | 24,4–27s | Hiện là giám đốc KT Group. | Văn phòng cùng đội ngũ |
-| 27–30s | Xây mới, sửa nhà 2027 — inbox ngay để được tư vấn! | Nhà phố ngày Tết, pháo hoa, chibi vẫy tay cầm điện thoại |
+| 27–30s | Xây mới, sửa nhà 2027 — inbox ngay hoặc gọi 0971 111 315 để được tư vấn! | Nhà phố ngày Tết, pháo hoa, chibi vẫy tay cầm điện thoại, khung Hotline |
 
 ## Caption đăng
 Năm 2027 bạn định xây mới hay sửa lại tổ ấm? 🏡 KTS Lê Đăng Đại — 20 năm thiết kế biệt thự, nhà phố, nhà hàng, khách sạn, resort, kiêm giám sát tận công trình. Giám đốc KT Group.
 Bạn đang tính xây hay sửa nhà năm nay? Comment cho mình biết nhé 👇
+📞 Hotline: 0971 111 315
 #kientrucsu #thietkenha #xaynha2027 #bietthu #nhapho #KTGroup
 
 ## Cần xác nhận
 - **[xác nhận]** "Từng đồng hành cùng Vingroup": chỉ dùng chữ, không dùng logo; nên có dự án cụ thể để trả lời khách khi được hỏi.
 - **[xác nhận]** "Đúng bản vẽ, đúng tiến độ" là cam kết quảng cáo — anh Đại đồng ý dùng câu này không.
-- Số điện thoại / Zalo / tên fanpage để thêm vào khung cuối (hiện chỉ ghi "INBOX NGAY").
 
 ## Ghi chú dựng
 - Nhân vật & cảnh vẽ bằng SVG (`chibi.js`, `video.html`), render 900 khung bằng `pipeline/gfx/render.js`.
