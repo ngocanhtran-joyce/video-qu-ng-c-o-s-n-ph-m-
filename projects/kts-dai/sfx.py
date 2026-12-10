@@ -33,7 +33,17 @@ def shimmer(dur=1.0):
     n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
     for f in (1760, 2217, 2637, 3520): y += np.sin(2 * np.pi * f * t) * np.exp(-t * 3) * (1 + np.sin(2 * np.pi * 9 * t)) / 2
     return y * np.minimum(t / .02, 1) * .25
-if (sys.argv[2] if len(sys.argv) > 2 else 'v2') == 'v1':
+MODE = sys.argv[2] if len(sys.argv) > 2 else 'v2'
+if MODE == 'v3':
+    add(0.05, impact(), .9)                       # STOP
+    for tt in (3.0, 7.0, 11.0): add(tt, impact(.9, 95, 45), .6); add(tt + .45, snap(500), .7)   # SAI LẦM + dấu ✗
+    for tt in (5.0, 9.0, 13.0): add(tt - .1, whoosh(.4), .6); add(tt + .5, click(), .9); add(tt + .55, shimmer(.8), .4)   # dấu ✓
+    for i in range(5): add(13.6 + i * .3, snap(800 + 100 * i), .5)   # thẻ công trình bật lên
+    add(15.5, whoosh(.5), .7); add(15.9, shimmer(), .5)
+    add(19.0, whoosh(.5), .7); add(19.3, shimmer(1.2), .5)
+    add(23.0, whoosh(.5), .7); add(24.0, paper(), .7)
+    add(27.0, impact(2.0, 60, 28), .9)
+elif MODE == 'v1':
     add(0.05, impact(), .9)                       # hook
     add(3.0, impact(1.0, 90, 40), .6)             # cảnh báo
     add(5.4, whoosh(.5), .8); add(5.6, shimmer(), .5)   # giới thiệu

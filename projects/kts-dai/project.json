@@ -34,7 +34,19 @@
       "n6_nha_cai_tao": "MAHdURKt-ro",
       "n7_gia_dinh": "MAHdURyrKRk",
       "n8_cta": "MAHdUQatHx0"
+    },
+    "kich_ban_v3": {
+      "v3a": "MAHdVTlbZtY",
+      "v3b": "MAHdVbNiRRw",
+      "v3c": "MAHdVZ379Rg",
+      "v3d": "MAHdVR2kwUA",
+      "v3e": "MAHdVWjS0Kk",
+      "v3f": "MAHdVWlRtyM",
+      "v3g": "MAHdVaWMqmg",
+      "v3h": "MAHdVaCxRD0",
+      "v3i": "MAHdVYQxmiI"
     }
   },
-  "render_3d": "for i in 0 1 2 3; do node pipeline/gfx/render.js projects/kts-dai/video3d.html work/kts-dai/frames3d 30 $((i*225)) $(((i+1)*225)) & done; wait"
+  "render_3d": "for i in 0 1 2 3; do node pipeline/gfx/render.js projects/kts-dai/video3d.html work/kts-dai/frames3d 30 $((i*225)) $(((i+1)*225)) & done; wait",
+  "render_3d_v3": "for i in 0 1 2 3; do node pipeline/gfx/render.js projects/kts-dai/video3d_v3.html work/kts-dai/frames3d_v3 30 $((i*225)) $(((i+1)*225)) & done; wait; python3 projects/kts-dai/sfx.py work/kts-dai/sfx/sfx_v3.wav v3"
 }

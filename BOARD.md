@@ -3,7 +3,7 @@
 ## Trạng thái video
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
-| kts-dai | Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s) | Dựng video bản 3D (chờ voice) | projects/kts-dai/script.md | Bản nhạc nền, chưa voice; chờ xác nhận Vingroup; đã thêm hotline |
+| kts-dai | Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s) | Dựng video bản 3D (chờ voice) | projects/kts-dai/script.md | 3 bản 3D (v2, v1, v3 "3 sai lầm"), nhạc nền, chưa voice; chờ xác nhận Sun Group; có hotline |
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
 
 ## Nhật ký việc
@@ -20,3 +20,4 @@
 | 10/12/2026 | dung-video | Bản 3D: đổi Vingroup → Sun Group, hotline 0971 111 315 to rõ ở cuối (28,35–30s) |
 | 10/12/2026 | dung-video | Bản 3D nội dung v1 (final_3d_v1.mp4): như bản tự vẽ, hook XÂY MỚI hay CẢI TẠO?, ảnh 3D Canva, Sun Group, hotline lớn cuối video |
 | 10/12/2026 | dung-video | final_3d_v1: đổi câu cảnh báo thành "Sai 1 bản vẽ — tốn thời gian và ngân sách!" |
+| 10/12/2026 | viet-script + dung-video | Kịch bản mới v3 "3 sai lầm khi xây – sửa nhà 2027" (script_v3.md, 5 hook), 9 ảnh chibi 3D Canva mới → work/kts-dai/final_3d_v3.mp4 |
