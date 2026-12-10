@@ -20,3 +20,4 @@ Bạn làm việc ở quán cà phê lâu nhất bao lâu?
 - Chủ kênh là quản lý dự án; không nhắc chuyện gia đình / vợ chồng trong video.
 - Không dùng 3 clip copy_… (2 clip đã in sẵn chữ "Chưa có vốn? Làm…", 1 clip là bản dựng sẵn).
 - Nhạc: Marcus (Mixkit, Stock Music Free License).
+- Make up nhẹ + làm mịn quần áo: final ghép từ base_beauty.mp4 (pipeline/beauty.py).

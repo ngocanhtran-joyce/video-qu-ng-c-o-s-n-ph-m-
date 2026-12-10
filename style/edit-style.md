@@ -23,7 +23,10 @@
 - Mỗi clip zoom chậm 7% suốt đoạn cho đỡ tĩnh.
 
 ## Màu
-**Không làm đẹp mặt / chỉnh dáng tự động** (đã thử, kết quả không đẹp). Chủ kênh tự chỉnh source trước khi up nếu cần.
+**Không chỉnh dáng.** Make up chỉ làm **khi chủ kênh yêu cầu** và phải **nhẹ, tự nhiên** (bản làm đẹp mạnh trước đây bị chê):
+`python3 pipeline/beauty.py work/<slug>/base.mp4 work/<slug>/base_beauty.mp4` (mịn da giữ chi tiết, sáng da, son hồng đất,
+má hồng nhẹ, che quầng mắt, làm mịn nếp nhăn quần áo) rồi ghép final từ `base_beauty.mp4`. Gửi ảnh trước/sau trước:
+`python3 pipeline/beauty.py work/<slug>/base.mp4 <ảnh.jpg> 18.2,21.2`. Độ mạnh chỉnh ở `STRENGTH`.
 Toàn khung chỉ chỉnh nhẹ: brightness +0.015, saturation 1.06, contrast 1.03.
 
 ## Đồ hoạ (`pipeline/gfx/lib.py`)
