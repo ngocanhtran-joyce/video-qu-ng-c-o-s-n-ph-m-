@@ -40,3 +40,17 @@ Bạn đang tính xây hay sửa nhà năm nay? Comment cho mình biết nhé �
 - Ảnh 3D: Canva generate-image (tham chiếu nhân vật `MAHdUHMBVM8`), đưa vào design 9:16 rồi export PNG 1080×1920 → `work/kts-dai/img3d/`.
 - Hiệu ứng âm thanh tự tổng hợp (`sfx.py`): bass impact 0s & 28s, giấy + lắp ghép 1–2,5s, whoosh chuyển cảnh, click 3 dấu tick.
 - Nhạc: Marcus (Mixkit, Stock Music Free License). Khi có voice: voice −15 LUFS, nhạc −24 LUFS sidechain.
+
+## Voice nam cho bản 3D v1 (`final_3d_v1_voice.mp4`)
+Giọng đọc máy tiếng Việt (nam, giọng Nam Minh), mỗi câu canh đúng mốc cảnh; nhạc nền tự hạ khi có lời.
+| Giây | Lời đọc |
+|---|---|
+| 0,05 | Năm 2027, bạn xây mới hay cải tạo nhà? |
+| 3,1 | Khoan! Sai một bản vẽ là tốn thời gian và ngân sách. |
+| 5,7 | Mình là kiến trúc sư Lê Đăng Đại, Giám đốc KT Group. |
+| 8,5 | Hai mươi năm kinh nghiệm, chuyên thiết kế: |
+| 11,25–16,05 | Biệt thự, nhà phố, nhà hàng, khách sạn, và resort (mỗi chữ khớp một cảnh 1,2s) |
+| 17,35 | Mình còn trực tiếp giám sát: tận công trình, đúng bản vẽ, đúng tiến độ. |
+| 21,1 | Từng đồng hành cùng các tập đoàn lớn như Sun Group. |
+| 24,5 | KT Group: thiết kế và giám sát. |
+| 26,9 | Gọi ngay: 0971 111 315! |
