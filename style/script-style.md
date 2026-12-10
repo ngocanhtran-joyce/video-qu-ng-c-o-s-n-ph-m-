@@ -23,3 +23,5 @@
 2. **Script ghi âm** — lời để thu voice.
 3. **Caption đăng** — 2–4 câu tóm giá trị + 1 câu hỏi kéo bình luận + 4–6 hashtag.
 Sau đó: độ dài, nguồn rút gọn (link video gốc, đã bỏ gì), gợi ý cảnh quay, **Nguồn** (link nghiên cứu).
+
+- KTS Đại (10/12/2026): không ghi "tư vấn miễn phí"; không cam kết tuyệt đối kiểu "đúng ngân sách" — dùng "tối ưu ngân sách".

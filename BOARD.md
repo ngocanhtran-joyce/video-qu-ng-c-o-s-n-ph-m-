@@ -22,3 +22,4 @@
 | 10/12/2026 | dung-video | final_3d_v1: đổi câu cảnh báo thành "Sai 1 bản vẽ — tốn thời gian và ngân sách!" |
 | 10/12/2026 | viet-script + dung-video | Kịch bản mới v3 "3 sai lầm khi xây – sửa nhà 2027" (script_v3.md, 5 hook), 9 ảnh chibi 3D Canva mới → work/kts-dai/final_3d_v3.mp4 |
 | 10/12/2026 | dung-video | Lồng giọng nam (giọng đọc máy) cho bản 3D v1, nhạc tự hạ khi có lời → work/kts-dai/final_3d_v1_voice.mp4 |
+| 10/12/2026 | dung-video | Bản v3: đổi "Đúng ngân sách" → "Tối ưu ngân sách", lồng giọng nam → work/kts-dai/final_3d_v3_voice.mp4 |

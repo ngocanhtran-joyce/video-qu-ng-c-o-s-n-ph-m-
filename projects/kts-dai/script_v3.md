@@ -14,9 +14,9 @@ Khác hai bản trước: không kể theo danh sách hồ sơ mà theo dạng *
 ## Timeline
 | Thời gian | Hình chibi 3D | Voice-over | Chữ trên màn hình |
 |---|---|---|---|
-| 0–3s | KTS Đại giơ tay STOP trước thợ cầm búa tạ | Khoan! Xây hay sửa nhà năm 2027, đừng mắc 3 sai lầm này! | XÂY MỚI · CẢI TẠO 2027 / STOP! / 3 SAI LẦM tốn thời gian & ngân sách |
+| 0–3s | KTS Đại giơ tay STOP trước thợ cầm búa tạ | Khoan! Đừng mắc 3 sai lầm này khi xây nhà! | XÂY MỚI · CẢI TẠO 2027 / STOP! / 3 SAI LẦM tốn thời gian & ngân sách |
 | 3–5s | Nhà xây xiêu vẹo, Đại ôm mặt | Một: xây không có bản vẽ. | SAI LẦM 1 · Xây không có bản vẽ ✗ |
-| 5–7s | Mô hình nhà 3D phát sáng | Thiết kế bài bản từ đầu, đúng công năng, đúng ngân sách. | ✓ Thiết kế bài bản từ đầu |
+| 5–7s | Mô hình nhà 3D phát sáng | Thiết kế bài bản, tối ưu ngân sách. | ✓ Thiết kế bài bản từ đầu / Đúng công năng · Tối ưu ngân sách |
 | 7–9s | Công trường lộn xộn, thợ ngủ gật | Hai: không ai giám sát. | SAI LẦM 2 · Không ai giám sát ✗ |
 | 9–11s | Đại đội mũ bảo hộ cầm bảng kiểm tra | Kiến trúc sư trực tiếp giám sát tận công trình. | ✓ KTS trực tiếp giám sát |
 | 11–13s | Bức tường ảnh công trình | Ba: chọn người thiếu kinh nghiệm. | SAI LẦM 3 · Chọn người thiếu kinh nghiệm ✗ |
@@ -35,4 +35,20 @@ Bạn từng gặp sai lầm nào khi xây nhà? Comment chia sẻ nhé 👇
 
 ## Cần xác nhận
 - **[xác nhận]** "Từng đồng hành cùng Sun Group": chỉ dùng chữ, không logo.
-- **[xác nhận]** "đúng công năng, đúng ngân sách" (voice 5–7s) là cam kết quảng cáo, anh Đại có đồng ý không.
+- Chủ kênh (10/12): không ghi "miễn phí", không cam kết "đúng ngân sách" tuyệt đối → dùng "Tối ưu ngân sách".
+
+## Voice nam (`final_3d_v3_voice.mp4`)
+Giọng đọc máy tiếng Việt (nam), nhạc tự hạ khi có lời.
+| Giây | Lời đọc |
+|---|---|
+| 0,05 | Khoan! Đừng mắc 3 sai lầm này khi xây nhà! |
+| 3,1 | Một: xây không có bản vẽ. |
+| 5,1 | Thiết kế bài bản, tối ưu ngân sách. |
+| 7,1 | Hai: không ai giám sát. |
+| 9,1 | Kiến trúc sư trực tiếp giám sát. |
+| 11,1 | Ba: chọn người thiếu kinh nghiệm. |
+| 13,1 | Hai mươi năm thiết kế, từ nhà phố đến resort. |
+| 15,6 | Từng đồng hành cùng các tập đoàn lớn như Sun Group. |
+| 19,2 | Mình là kiến trúc sư Lê Đăng Đại, Giám đốc KT Group. |
+| 23,2 | Muốn khởi công đầu năm 2027, hãy đặt lịch tư vấn sớm! |
+| 26,95 | Gọi ngay: 0971 111 315! |
