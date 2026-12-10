@@ -24,6 +24,17 @@
       "07_thanh_pho_tap_doan": "MAHdUUsPaaU"
     },
     "con_lai": [],
-    "ghi_chu": "Canva quota cooldown: mỗi lượt chỉ tạo được ~1 ảnh; cần create-design + export để lấy ảnh full-res"
-  }
+    "ghi_chu": "Canva Kinh doanh: generate-image -> create-design (Instagram Story, chỉ ảnh) -> export PNG 1080x1920 -> work/kts-dai/img3d/",
+    "kich_ban_v2": {
+      "n1_dat_trong": "MAHdUQor84g",
+      "n2_khach_san": "MAHdUQDjFx0",
+      "n3_nha_pho": "MAHdUeRQUhU",
+      "n4_20_nam": "MAHdUbnRCnM",
+      "n5_cap_vo_chong": "MAHdUUezmdU",
+      "n6_nha_cai_tao": "MAHdURKt-ro",
+      "n7_gia_dinh": "MAHdURyrKRk",
+      "n8_cta": "MAHdUQatHx0"
+    }
+  },
+  "render_3d": "for i in 0 1 2 3; do node pipeline/gfx/render.js projects/kts-dai/video3d.html work/kts-dai/frames3d 30 $((i*225)) $(((i+1)*225)) & done; wait"
 }

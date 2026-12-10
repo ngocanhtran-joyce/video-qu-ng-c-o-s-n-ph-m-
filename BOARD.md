@@ -3,7 +3,7 @@
 ## Trạng thái video
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
-| kts-dai | Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s) | Dựng video (chờ voice) | projects/kts-dai/script.md | Bản nhạc nền, chưa voice; chờ xác nhận Vingroup; đã thêm hotline |
+| kts-dai | Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s) | Dựng video bản 3D (chờ voice) | projects/kts-dai/script.md | Bản nhạc nền, chưa voice; chờ xác nhận Vingroup; đã thêm hotline |
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
 
 ## Nhật ký việc
@@ -16,3 +16,4 @@
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
 | 10/12/2026 | dung-video | Video chibi KTS Lê Đăng Đại 30s (1080×1920): nhân vật chibi vẽ theo ảnh mẫu, 9 cảnh, hook "Năm 2027 xây mới hay sửa nhà?", nhạc Marcus |
 | 10/12/2026 | dung-video | Thêm khung Hotline 0971 111 315 vào cảnh cuối + caption |
+| 10/12/2026 | dung-video | Bản 3D theo kịch bản v2 của chủ kênh: 16 ảnh chibi 3D Canva (full-HD), 16 đoạn hiệu ứng, hiệu ứng âm thanh tự tổng hợp + nhạc Marcus → work/kts-dai/final_3d.mp4 |

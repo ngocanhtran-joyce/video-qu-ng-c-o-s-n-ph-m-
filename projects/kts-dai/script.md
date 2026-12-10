@@ -1,38 +1,41 @@
 # Video chibi — KTS Lê Đăng Đại (30s)
 
-Mục tiêu: gây ấn tượng với khách có nhu cầu **xây mới / sửa nhà năm 2027**.
-Nhân vật chibi vẽ theo ảnh mẫu: tóc nâu đen xoăn bồng, kính gọng đen tròng cam nhạt, cười lộ răng, vest than chì, sơ mi navy.
+Mục tiêu: gây ấn tượng với khách có nhu cầu **xây mới / cải tạo nhà năm 2027**.
+Hai bản:
+- **Bản 3D (chính)** — `video3d.html`, kịch bản v2 của chủ kênh (10/12/2026), ảnh chibi 3D tạo trên Canva.
+- Bản tự vẽ SVG — `video.html` + `chibi.js`, kịch bản v1 (dự phòng).
 
-## Gợi ý hook 3 giây đầu
-1. **"Năm 2027 xây mới hay sửa nhà? Đừng khởi công khi chưa xem!"** ← đang dùng trong video
-2. "Sai 1 bản vẽ — tốn tiền cả đời. Xây nhà 2027, nghe KTS 20 năm nói đã!"
-3. "Định xây nhà năm 2027? 3 giây này giúp bạn tiết kiệm cả trăm triệu." **[xác nhận]** (con số cần có cơ sở)
-4. "20 năm, biệt thự tới resort — giờ đến lượt nhà bạn."
-5. "Đừng đập nhà cũ vội! Xem KTS nói gì trước đã."
-
-## Script ghi âm (≈ 80 chữ, khớp mốc thời gian trong video)
-| Thời gian | Lời thoại | Hình chibi |
-|---|---|---|
-| 0–3s | Năm 2027 xây mới hay sửa nhà? Khoan, đừng khởi công vội! | Nhà cũ nứt dột, chibi hốt hoảng chỉ tay |
-| 3–5,4s | Sai một bản vẽ là tốn tiền cả đời. | Tiền bay khỏi căn nhà, nhãn CẢNH BÁO |
-| 5,4–8,2s | Xin chào, mình là kiến trúc sư Lê Đăng Đại. | Nền navy tia sáng, chibi giơ ngón cái, cầm bản vẽ |
-| 8,2–11,2s | Hai mươi năm trong nghề thiết kế. | Bàn vẽ, mô hình biệt thự, số 20 chạy |
-| 11,2–17,2s | Biệt thự, nhà phố, nhà hàng, khách sạn, resort — mình đều đã làm. | 5 công trình lướt qua, mỗi loại 1,2s |
-| 17,2–21s | Không chỉ vẽ: mình kiêm giám sát, tận công trình, đúng bản vẽ, đúng tiến độ. | Mũ bảo hộ, áo phản quang, cẩu tháp |
-| 21–24,4s | Từng đồng hành cùng các tập đoàn lớn như Vingroup. | Thành phố về đêm |
-| 24,4–27s | Hiện là giám đốc KT Group. | Văn phòng cùng đội ngũ |
-| 27–30s | Xây mới, sửa nhà 2027 — inbox ngay hoặc gọi 0971 111 315 để được tư vấn! | Nhà phố ngày Tết, pháo hoa, chibi vẫy tay cầm điện thoại, khung Hotline |
+## Kịch bản v2 (chủ kênh gửi)
+| Thời gian | Hình ảnh | Voice-over | Text màn hình |
+|---|---|---|---|
+| 0–1s | Chibi Đại bước vào, cầm cuộn bản vẽ, trước mảnh đất trống | Năm 2027... | 2027 |
+| 1–3s | Tung bản vẽ, móng–cột–tường–mái lắp thành biệt thự (nét sáng xanh) | Bạn đã có ý tưởng xây nhà? | XÂY MỚI HAY CẢI TẠO? |
+| 3–6s | Camera orbit quanh nhân vật | Tôi là Lê Đăng Đại, kiến trúc sư, Giám đốc KT Group. | KTS LÊ ĐĂNG ĐẠI – Giám đốc KT Group |
+| 6–7s | Biệt thự pop-up | Chuyên thiết kế biệt thự... | BIỆT THỰ |
+| 7–8s | Nhà hàng ánh đèn ấm | Nhà hàng... | NHÀ HÀNG |
+| 8–9s | Khách sạn cao tầng, tilt up | Khách sạn... | KHÁCH SẠN |
+| 9–10s | Dãy nhà phố, tracking | Nhà phố... | NHÀ PHỐ |
+| 10–12s | Resort, flycam mở rộng | Và resort. | RESORT |
+| 12–14s | Xoay người đổi sang đồ công trường | Không chỉ thiết kế... | KHÔNG CHỈ THIẾT KẾ |
+| 14–17s | Kiểm tra công trình, 3 dấu tick | Tôi còn trực tiếp giám sát dự án. | GIÁM SÁT DỰ ÁN · Thiết kế – Tiến độ – Chất lượng |
+| 17–19s | Giữa các mô hình, số 20 vàng | Với 20 năm kinh nghiệm... | 20 NĂM KINH NGHIỆM |
+| 19–21s | Thành phố, parallax | Từng đồng hành cùng Vingroup. | TỪNG ĐỒNG HÀNH CÙNG VINGROUP (chỉ tên, không logo) |
+| 21–23s | Cặp vợ chồng mang phác thảo đến văn phòng (zoom through) | Năm 2027, dù xây mới... | XÂY MỚI 2027 |
+| 23–26s | Before & After nhà cũ → nhà cải tạo | Hay cải tạo, hãy bắt đầu cùng KT Group. | CẢI TẠO – NÂNG TẦM KHÔNG GIAN SỐNG |
+| 26–28s | Gia đình vào nhà mới, hoàng hôn | Cùng bạn xây nên... | TỪ Ý TƯỞNG ĐẾN TỔ ẤM |
+| 28–30s | Đưa tay về phía người xem, KT GROUP reveal | Điều khác biệt! | KT GROUP – Liên hệ tư vấn thiết kế 2027 · Hotline 0971 111 315 |
 
 ## Caption đăng
-Năm 2027 bạn định xây mới hay sửa lại tổ ấm? 🏡 KTS Lê Đăng Đại — 20 năm thiết kế biệt thự, nhà phố, nhà hàng, khách sạn, resort, kiêm giám sát tận công trình. Giám đốc KT Group.
+Năm 2027 bạn định xây mới hay cải tạo tổ ấm? 🏡 KTS Lê Đăng Đại — Giám đốc KT Group, 20 năm thiết kế biệt thự, nhà hàng, khách sạn, nhà phố, resort và trực tiếp giám sát dự án.
 Bạn đang tính xây hay sửa nhà năm nay? Comment cho mình biết nhé 👇
 📞 Hotline: 0971 111 315
-#kientrucsu #thietkenha #xaynha2027 #bietthu #nhapho #KTGroup
+#kientrucsu #thietkenha #xaynha2027 #caitaonha #bietthu #KTGroup
 
 ## Cần xác nhận
-- **[xác nhận]** "Từng đồng hành cùng Vingroup": chỉ dùng chữ, không dùng logo; nên có dự án cụ thể để trả lời khách khi được hỏi.
-- **[xác nhận]** "Đúng bản vẽ, đúng tiến độ" là cam kết quảng cáo — anh Đại đồng ý dùng câu này không.
+- **[xác nhận]** "Từng đồng hành cùng Vingroup": chỉ dùng chữ, không logo; nên có dự án cụ thể để trả lời khách.
+- Voice-over: chủ kênh / anh Đại thu theo cột Voice-over, gửi file để ghép.
 
 ## Ghi chú dựng
-- Nhân vật & cảnh vẽ bằng SVG (`chibi.js`, `video.html`), render 900 khung bằng `pipeline/gfx/render.js`.
-- Nhạc: Marcus (Mixkit, Stock Music Free License) −16 LUFS, fade out 1,8s cuối. Khi có voice: trộn voice −15 LUFS, nhạc −24 LUFS sidechain.
+- Ảnh 3D: Canva generate-image (tham chiếu nhân vật `MAHdUHMBVM8`), đưa vào design 9:16 rồi export PNG 1080×1920 → `work/kts-dai/img3d/`.
+- Hiệu ứng âm thanh tự tổng hợp (`sfx.py`): bass impact 0s & 28s, giấy + lắp ghép 1–2,5s, whoosh chuyển cảnh, click 3 dấu tick.
+- Nhạc: Marcus (Mixkit, Stock Music Free License). Khi có voice: voice −15 LUFS, nhạc −24 LUFS sidechain.

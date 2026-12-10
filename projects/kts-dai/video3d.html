@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BVP;font-weight:800;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-latin-800-normal.woff2)}
+@font-face{font-family:BVP;font-weight:800;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-vietnamese-800-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:BVP;font-weight:600;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-latin-600-normal.woff2)}
+@font-face{font-family:BVP;font-weight:600;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-vietnamese-600-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:DS;font-weight:700;src:url(../../.cache/fonts/_fontsource_dancing-script/package/files/dancing-script-latin-700-normal.woff2)}
+@font-face{font-family:DS;font-weight:700;src:url(../../.cache/fonts/_fontsource_dancing-script/package/files/dancing-script-vietnamese-700-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+html,body{margin:0;background:#000}
+svg{display:block}
+text{font-family:BVP;font-weight:800}
+</style>
+</head><body>
+<div id="L" style="z-index:0;position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b4a9a,#0b1533)"></div>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" style="z-index:1;position:absolute;left:0;top:0"></svg>
+<script>
+// ---------- tiện ích ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.9; x = cl(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .35) => back(lin(t, t0, t0 + d));
+const blinkAt = (t) => { const p = t % 2.7; return p < .12 ? Math.sin(p / .12 * Math.PI) : 0; };
+const GOLD = '#ffc94a', NAVY = '#14224d', CREAM = '#fff6dc', RED = '#e8392f';
+
+function T(x, y, str, size, fill = '#fff', o = {}) {
+  const sw = o.stroke === undefined ? size * .16 : o.stroke;
+  return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${o.anchor || 'middle'}" fill="${fill}"
+    ${o.family ? `style="font-family:${o.family};font-weight:${o.weight || 700}"` : ''}
+    stroke="${o.sc || NAVY}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"
+    ${o.ls ? `letter-spacing="${o.ls}"` : ''} opacity="${o.op === undefined ? 1 : o.op}">${str}</text>`;
+}
+// Khối chữ bật lên (scale từ tâm)
+function popG(t, t0, cx, cy, inner, d = .35) {
+  const k = pop(t, t0, d);
+  if (k <= 0) return '';
+  return `<g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})">${inner}</g>`;
+}
+function pill(x, y, w, h, fill, inner = '', stroke = NAVY) {
+  return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="7"/>${inner}`;
+}
+function rays(t, cx, cy, col, op = .18) {
+  let r = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i * 22.5 + t * 12;
+    r += `<path d="M${cx} ${cy} L${cx + 1600 * Math.cos((a - 5) * Math.PI / 180)} ${cy + 1600 * Math.sin((a - 5) * Math.PI / 180)} L${cx + 1600 * Math.cos((a + 5) * Math.PI / 180)} ${cy + 1600 * Math.sin((a + 5) * Math.PI / 180)}Z" fill="${col}" opacity="${op}"/>`;
+  }
+  return r;
+}
+function firework(x, y, t, t0, col) {
+  const k = ((t - t0) % 1.6) / 1.6; if (t < t0) return '';
+  const r = 30 + 150 * eo(k), op = 1 - k;
+  let s = '';
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; s += `<path d="M${x + Math.cos(a) * r * .55} ${y + Math.sin(a) * r * .55} L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity="${op}"/>`; }
+  return s;
+}
+function bill(x, y, r) {
+  return `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-60" y="-30" width="120" height="60" rx="6" fill="#7fc87a" stroke="#3f8a3c" stroke-width="5"/><circle r="16" fill="#3f8a3c"/><text y="9" font-size="24" text-anchor="middle" fill="#bff0b8" stroke="none">₫</text></g>`;
+}
+function check(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#1ca34a" stroke="#fff" stroke-width="6"/><path d="M-14 0 l10 11 l18 -22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+
+
+
+// Kịch bản v2 (chủ kênh gửi 10/12): 16 đoạn, ảnh 3D Canva trong work/kts-dai/img3d
+const IMG = n => `../../work/kts-dai/img3d/${n}.png`;
+const CHAMP = '#f3dca0';
+const shade = (h = 760, op = .55, id = 'sh') => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1533" stop-opacity="${op}"/><stop offset="1" stop-color="#0b1533" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="${h}" fill="url(#${id})"/>`;
+const shadeB = (y = 1500, op = .6) => `<defs><linearGradient id="shb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1533" stop-opacity="0"/><stop offset="1" stop-color="#0b1533" stop-opacity="${op}"/></linearGradient></defs><rect y="${y}" width="1080" height="${1920 - y}" fill="url(#shb)"/>`;
+// Nhãn lớn bật lên (loại công trình)
+const big = (t, t0, txt, y = 300, col = GOLD) => popG(t, t0, 540, y, T(540, y + 40, txt, 120, col, { stroke: 24, ls: 4 }), .3);
+const sub = (t, t0, txt, y = 470, size = 58) => popG(t, t0, 540, y, T(540, y + 20, txt, size, '#fff', { stroke: 14 }), .3);
+// Chữ vàng champagne có vệt sáng quét qua
+function shine(t, t0, x, y, txt, size, id) {
+  const k = lin(t, t0, t0 + 1.2);
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="${k - .15}" stop-color="${CHAMP}"/><stop offset="${k}" stop-color="#fffbe9"/><stop offset="${k + .15}" stop-color="${CHAMP}"/></linearGradient></defs>`
+    + `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="url(#${id})" stroke="#0b1533" stroke-width="${size * .16}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+}
+// Khung nhà dựng bằng nét sáng xanh (móng → cột → tường → mái), p = 0..1
+function blueprintBuild(p, cx = 540, gy = 1560) {
+  const seg = (a, b) => cl((p - a) / (b - a));
+  const glow = 'stroke="#7fe3ff" stroke-width="10" fill="none" stroke-linecap="round" filter="url(#gl)"';
+  const line = (x1, y1, x2, y2, k) => k > 0 ? `<path d="M${x1} ${y1} L${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k}" ${glow}/>` : '';
+  const W = 440, H1 = 300, H2 = 260;
+  let g = `<defs><filter id="gl" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const f = seg(0, .2), c = seg(.2, .45), w = seg(.45, .7), r = seg(.7, .95);
+  g += line(cx - W, gy, cx + W, gy, f) + line(cx - W, gy + 20, cx + W, gy + 20, f);
+  [-W, -W / 3, W / 3, W].forEach(x => { g += line(cx + x, gy, cx + x, gy - H1 - H2 * .9, c); });
+  g += line(cx - W, gy - H1, cx + W, gy - H1, w) + line(cx - W, gy - H1 - H2 * .9, cx + W * .4, gy - H1 - H2 * .9, w);
+  for (let i = 0; i < 3; i++) g += line(cx - W + 40 + i * 240, gy - 60, cx - W + 40 + i * 240 + 160, gy - 60, w) + line(cx - W + 40 + i * 240, gy - 180, cx - W + 40 + i * 240 + 160, gy - 180, w);
+  g += line(cx - W - 60, gy - H1 - H2 * .9, cx + W * .4 + 80, gy - H1 - H2 * .9 - 0, r) + line(cx - W - 60, gy - H1 - H2 * .9 - 30, cx + W * .4 + 80, gy - H1 - H2 * .9 - 30, r);
+  g += line(cx + W * .4, gy - H1, cx + W + 60, gy - H1, r);
+  // tia sáng chạy theo nét
+  if (p < 1) g += `<circle cx="${cx - W + 2 * W * ((p * 4) % 1)}" cy="${gy - H1 * (Math.floor(p * 4) / 3)}" r="14" fill="#e8fbff" filter="url(#gl)"/>`;
+  return g;
+}
+// layer: [ảnh, scale, tx, ty, opacity, rotate, clipLeft%(0-100) , scaleX]
+const SC = [
+ // 0–1s: bước vào, đất trống, zoom nhanh, số 2027 + bass impact
+ [0, 1.0, t => ({ L: [['n1', 1.0 + .22 * eo(lin(t, 0, .6)), 0, 40 * eo(lin(t, 0, .6))]],
+   S: shade(700, .5) + popG(t, .12, 540, 380, T(540, 460, '2027', 260, GOLD, { stroke: 30, ls: 8 }), .3) }) ],
+ // 1–3s: tung bản vẽ → nhà lắp ghép bằng nét sáng xanh → biệt thự
+ [1.0, 3.0, t => { const p = lin(t, 1.05, 2.55), x = lin(t, 2.45, 2.85);
+   return { L: [['n1', 1.22 - .22 * eo(lin(t, 1, 1.6)), 0, 40 - 40 * eo(lin(t, 1, 1.6)), 1 - x], ['03', 1.06 - .04 * x, 0, 0, x]],
+     S: (x < 1 ? `<rect width="1080" height="1920" fill="#06122e" opacity="${.35 * (1 - x)}"/>` + `<g opacity="${1 - x}">${blueprintBuild(p)}</g>` : '')
+       + (t < 1.6 ? `<g transform="translate(${540} ${1300 - 900 * eo(lin(t, 1.0, 1.5))}) rotate(${t * 400})" opacity="${1 - lin(t, 1.45, 1.6)}">` + `<rect x="-90" y="-20" width="180" height="40" rx="20" fill="#cfe3f7" stroke="#7fa6cf" stroke-width="4"/></g>` : '')
+       + shade(640, .55) + T(540, 300, '2027', 120, GOLD, { stroke: 20, ls: 6 })
+       + popG(t, 1.15, 540, 450, pill(540, 450, 960, 140, '#fff', T(540, 475, 'XÂY MỚI HAY CẢI TẠO?', 66, NAVY, { stroke: 0 }), GOLD), .3) }; } ],
+ // 3–6s: orbit quanh nhân vật, tên vàng champagne
+ [3.0, 6.0, t => { const k = lin(t, 3, 6);
+   return { L: [['02', 1.18 - .1 * k, -60 + 120 * k, 20, 1, -2 + 4 * k]],
+     S: shade(760, .7) + shadeB(1500, .5)
+       + popG(t, 3.2, 540, 300, shine(t, 3.3, 540, 320, 'KTS LÊ ĐĂNG ĐẠI', 104, 'sh1'), .35)
+       + popG(t, 3.8, 540, 470, `<rect x="190" y="420" width="700" height="2" fill="${CHAMP}"/>` + T(540, 500, 'Giám đốc KT Group', 64, CHAMP, { stroke: 12 }), .35) }; } ],
+ // 6–7s: biệt thự pop-up
+ [6.0, 7.0, t => ({ L: [['03', .85 + .2 * back(lin(t, 6, 6.35)), 0, 0]], S: shade(600, .55) + sub(t, 6.0, 'Chuyên thiết kế', 200, 60) + big(t, 6.05, 'BIỆT THỰ', 330) }) ],
+ // 7–8s: match cut nhà hàng
+ [7.0, 8.0, t => ({ L: [['04', 1.12 - .06 * lin(t, 7, 8), 0, 0]], S: shade(600, .55) + big(t, 7.02, 'NHÀ HÀNG', 330) }) ],
+ // 8–9s: tilt up khách sạn
+ [8.0, 9.0, t => ({ L: [['n2', 1.3, 0, 220 - 440 * eo(lin(t, 8, 9))]], S: shade(600, .55) + big(t, 8.05, 'KHÁCH SẠN', 330) }) ],
+ // 9–10s: tracking nhà phố
+ [9.0, 10.0, t => ({ L: [['n3', 1.25, 110 - 220 * lin(t, 9, 10), 0]], S: shade(600, .55) + big(t, 9.05, 'NHÀ PHỐ', 330) }) ],
+ // 10–12s: flycam mở rộng resort
+ [10.0, 12.0, t => ({ L: [['05', 1.45 - .45 * eo(lin(t, 10, 12)), 0, 120 - 120 * eo(lin(t, 10, 12))]], S: shade(600, .55) + big(t, 10.05, 'RESORT', 330) }) ],
+ // 12–14s: xoay người đổi trang phục (whoosh)
+ [12.0, 14.0, t => { const sp = lin(t, 12, 12.5), sx = Math.abs(Math.cos(sp * Math.PI));
+   const img = sp < .5 ? '05' : '06';
+   return { L: [[img, sp < .5 ? 1.0 : 1.04 + .04 * lin(t, 12.5, 14), 0, 0, 1, 0, null, Math.max(.3, sx)]],
+     S: (sp > 0 && sp < 1 ? `<g opacity="${Math.sin(sp * Math.PI)}">${Array.from({ length: 10 }, (_, i) => `<path d="M${-200 + sp * 1500 - i * 40} ${300 + i * 140} h${400 + i * 20}" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>`).join('')}</g>` : '')
+       + shade(600, .6) + popG(t, 12.5, 540, 300, pill(540, 300, 960, 150, NAVY, T(540, 330, 'KHÔNG CHỈ THIẾT KẾ', 72, GOLD, { stroke: 0 }), GOLD), .3) }; } ],
+ // 14–17s: giám sát dự án + 3 tick
+ [14.0, 17.0, t => ({ L: [['06', 1.12 - .08 * lin(t, 14, 17), 0, -30]],
+   S: shade(640, .6) + popG(t, 14.05, 540, 190, pill(540, 190, 900, 140, NAVY, T(540, 218, 'GIÁM SÁT DỰ ÁN', 72, GOLD, { stroke: 0 }), GOLD), .3)
+     + ['Thiết kế', 'Tiến độ', 'Chất lượng'].map((s, j) => popG(t, 14.6 + j * .7, 220 + j * 320, 370,
+        `<rect x="${80 + j * 320}" y="320" width="290" height="100" rx="24" fill="#fff" stroke="${NAVY}" stroke-width="6"/>` + check(130 + j * 320, 370, .95) + T(168 + j * 320, 387, s, 40, NAVY, { stroke: 0, anchor: 'start' }), .25)).join('') }) ],
+ // 17–19s: 20 năm kinh nghiệm
+ [17.0, 19.0, t => { const n = Math.round(20 * eo(lin(t, 17.1, 18.0)));
+   return { L: [['n4', 1.0 + .06 * lin(t, 17, 19), 0, 0]],
+     S: popG(t, 17.05, 540, 290, shine(t, 17.9, 540, 425, `${n}`, 430, 'sh2'), .3)
+       + popG(t, 17.6, 540, 570, pill(540, 570, 860, 120, NAVY, T(540, 594, 'NĂM KINH NGHIỆM', 64, GOLD, { stroke: 0, ls: 3 }), GOLD), .3) }; } ],
+ // 19–21s: thành phố parallax, Vingroup (chỉ tên, không logo)
+ [19.0, 21.0, t => { const k = lin(t, 19, 21);
+   return { L: [['07', 1.25 - .15 * k, 0, 80 - 120 * k]],
+     S: shade(720, .65) + popG(t, 19.05, 540, 250, T(540, 270, 'TỪNG ĐỒNG HÀNH CÙNG', 66, '#fff', { stroke: 14 }), .3)
+       + popG(t, 19.4, 540, 420, `<g transform="rotate(-2 540 420)">${pill(540, 420, 660, 150, GOLD, T(540, 454, 'VINGROUP', 98, NAVY, { stroke: 0, ls: 4 }), '#fff')}</g>`, .3) }; } ],
+ // 21–23s: zoom through về văn phòng, cặp vợ chồng
+ [21.0, 23.0, t => { const z = lin(t, 21, 21.45);
+   return { L: [['07', 1.1 + 2.2 * z * z, 0, 0, 1 - z], ['n5', 1.5 - .45 * eo(z) - .04 * lin(t, 21.45, 23), 0, 0, z]],
+     S: shade(600, .6) + popG(t, 21.4, 540, 300, T(540, 270, 'Năm 2027', 70, '#fff', { family: 'DS', stroke: 14 }) + pill(540, 380, 720, 140, RED, T(540, 408, 'XÂY MỚI 2027', 78, '#fff', { stroke: 0 }), '#fff'), .3) }; } ],
+ // 23–26s: before & after, ánh sáng quét trái → phải
+ [23.0, 26.0, t => { const w = eo(lin(t, 23.5, 25.0)) * 100;
+   return { L: [['01', 1.04, 0, 0], ['n6', 1.04, 0, 0, 1, 0, w]],
+     S: (w > 0 && w < 100 ? `<rect x="${w * 10.8 - 30}" y="0" width="60" height="1920" fill="#fff" opacity=".85" filter="blur(6px)"/>` : '')
+       + shade(640, .65) + popG(t, 23.05, 540, 300, T(540, 260, 'CẢI TẠO', 104, GOLD, { stroke: 20, ls: 4 }) + T(540, 370, 'NÂNG TẦM KHÔNG GIAN SỐNG', 56, '#fff', { stroke: 12 }), .3)
+       + (t < 24.6 ? pill(170, 1760, 220, 86, '#333', T(170, 1778, 'TRƯỚC', 42, '#fff', { stroke: 0 }), '#fff') : '')
+       + (t > 24.2 ? popG(t, 24.2, 910, 1760, pill(910, 1760, 200, 86, GOLD, T(910, 1778, 'SAU', 46, NAVY, { stroke: 0 }), '#fff'), .3) : '') }; } ],
+ // 26–28s: gia đình vào nhà, hoàng hôn, chuyển động chậm
+ [26.0, 28.0, t => ({ L: [['n7', 1.0 + .05 * lin(t, 26, 28), 0, 0]],
+   S: shade(560, .55) + popG(t, 26.1, 540, 260, T(540, 240, 'TỪ Ý TƯỞNG', 88, CHAMP, { stroke: 18 }) + T(540, 350, 'ĐẾN TỔ ẤM', 96, '#fff', { stroke: 18 }), .5) }) ],
+ // 28–30s: đưa tay về phía người xem, KT GROUP reveal + liên hệ
+ [28.0, 30.01, t => { const r = eo(lin(t, 28.1, 28.8));
+   return { L: [['n8', 1.08 - .06 * lin(t, 28, 30), 0, 0]],
+     S: shade(760, .7) + shadeB(1500, .8)
+       + (r > 0 ? `<g opacity="${r}" transform="translate(540 300) scale(${.7 + .3 * r}) translate(-540 -300)">${rays(t, 540, 300, CHAMP, .12)}
+           <rect x="150" y="190" width="780" height="200" rx="30" fill="${NAVY}" stroke="${CHAMP}" stroke-width="8"/>${shine(t, 28.5, 540, 335, 'KT GROUP', 140, 'sh3')}</g>` : '')
+       + popG(t, 28.6, 540, 480, T(540, 495, 'Liên hệ tư vấn thiết kế 2027', 54, '#fff', { stroke: 12 }), .3)
+       + popG(t, 28.9, 540, 1790, `<rect x="110" y="1720" width="860" height="140" rx="30" fill="#fff" stroke="${RED}" stroke-width="8"/>`
+          + `<g transform="translate(200 1790) rotate(${Math.sin(t * 18) * 8})"><circle r="46" fill="${RED}"/><path d="M-18 -24 q-10 4 -6 18 q8 22 30 32 q14 4 18 -6 l-10 -12 q-6 -4 -12 2 q-12 -6 -18 -18 q6 -6 2 -12Z" fill="#fff"/></g>`
+          + T(275, 1778, 'HOTLINE', 36, RED, { stroke: 0, anchor: 'start', ls: 3 }) + T(275, 1835, '0971 111 315', 64, NAVY, { stroke: 0, anchor: 'start' }), .3) }; } ],
+];
+const NAMES = ['01','02','03','04','05','06','07','n1','n2','n3','n4','n5','n6','n7','n8'];
+const POOL = {};
+window.ready = Promise.all(NAMES.map(n => new Promise(res => {
+  const im = document.createElement('img'); im.src = IMG(n);
+  im.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 45%;display:none';
+  im.onload = res; im.onerror = res; document.getElementById('L').appendChild(im); POOL[n] = im;
+})));
+function draw(t) {
+  t = Math.min(t, 29.999);
+  const [a, b, f] = SC.find(([a, b]) => t >= a && t < b);
+  const { L, S } = f(t);
+  for (const n of NAMES) POOL[n].style.display = 'none';
+  L.forEach(([n, sc = 1, tx = 0, ty = 0, op = 1, rot = 0, clip = null, sx = 1], i) => {
+    const im = POOL[n]; im.style.display = 'block'; im.style.opacity = op; im.style.zIndex = i;
+    im.style.transform = `translate(${tx}px,${ty}px) rotate(${rot}deg) scale(${sc * sx},${sc})`;
+    im.style.clipPath = clip !== null ? `inset(0 ${100 - clip}% 0 0)` : 'none';
+  });
+  let out = S;
+  // chớp sáng ở các mốc cắt theo nhịp
+  let fl = 0;
+  for (const s0 of [1.0, 3.0, 6.0, 7.0, 8.0, 9.0, 10.0, 14.0, 17.0, 19.0, 26.0, 28.0]) fl = Math.max(fl, 1 - Math.abs(t - s0) / .1);
+  if (t < .12) fl = Math.max(fl, 1 - t / .12);
+  if (fl > 0) out += `<rect width="1080" height="1920" fill="#fff" opacity="${fl * .6}"/>`;
+  document.getElementById('s').innerHTML = out;
+}
+window.setT = async t => { await window.ready; draw(t); };
+</script>
+</body></html>
