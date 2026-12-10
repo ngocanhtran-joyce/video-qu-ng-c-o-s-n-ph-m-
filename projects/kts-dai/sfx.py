@@ -33,17 +33,28 @@ def shimmer(dur=1.0):
     n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
     for f in (1760, 2217, 2637, 3520): y += np.sin(2 * np.pi * f * t) * np.exp(-t * 3) * (1 + np.sin(2 * np.pi * 9 * t)) / 2
     return y * np.minimum(t / .02, 1) * .25
-add(0.12, impact(), .9)                      # 2027 bass impact
-add(1.0, paper(), .8)                        # mở giấy
-for i, tt in enumerate(np.linspace(1.15, 2.5, 7)): add(tt, snap(700 + 90 * i), .55)   # lắp ghép mô hình
-add(3.2, shimmer(), .6)                      # tên vàng champagne
-for tt in (6.0, 7.0, 8.0, 9.0, 10.0): add(tt - .12, whoosh(.3), .45)   # chuyển cảnh theo nhịp
-add(12.0, whoosh(.6), .9)                    # xoay người đổi trang phục
-for tt in (14.6, 15.3, 16.0): add(tt, click(), .8)   # 3 dấu tick
-add(17.9, shimmer(1.2), .6)                  # ánh sáng chạy qua số 20
-add(21.0, whoosh(.5), .8)                    # zoom through
-add(23.5, whoosh(1.4), .35)                  # ánh sáng quét before/after
-add(28.1, impact(2.0, 60, 28), 1.0)          # cinematic impact cuối
+if (sys.argv[2] if len(sys.argv) > 2 else 'v2') == 'v1':
+    add(0.05, impact(), .9)                       # hook
+    add(3.0, impact(1.0, 90, 40), .6)             # cảnh báo
+    add(5.4, whoosh(.5), .8); add(5.6, shimmer(), .5)   # giới thiệu
+    add(8.2, whoosh(.4), .6); add(9.6, shimmer(), .5)   # số 20
+    for tt in (11.2, 12.4, 13.6, 14.8, 16.0): add(tt - .1, whoosh(.3), .45)
+    add(17.2, whoosh(.5), .7)
+    for tt in (17.8, 18.4, 19.0): add(tt, click(), .8)
+    add(21.0, whoosh(.5), .7); add(24.4, whoosh(.5), .7)
+    add(27.0, impact(2.0, 60, 28), .9)
+else:
+    add(0.12, impact(), .9)                      # 2027 bass impact
+    add(1.0, paper(), .8)                        # mở giấy
+    for i, tt in enumerate(np.linspace(1.15, 2.5, 7)): add(tt, snap(700 + 90 * i), .55)   # lắp ghép mô hình
+    add(3.2, shimmer(), .6)                      # tên vàng champagne
+    for tt in (6.0, 7.0, 8.0, 9.0, 10.0): add(tt - .12, whoosh(.3), .45)   # chuyển cảnh theo nhịp
+    add(12.0, whoosh(.6), .9)                    # xoay người đổi trang phục
+    for tt in (14.6, 15.3, 16.0): add(tt, click(), .8)   # 3 dấu tick
+    add(17.9, shimmer(1.2), .6)                  # ánh sáng chạy qua số 20
+    add(21.0, whoosh(.5), .8)                    # zoom through
+    add(23.5, whoosh(1.4), .35)                  # ánh sáng quét before/after
+    add(28.1, impact(2.0, 60, 28), 1.0)          # cinematic impact cuối
 out = out / max(1e-9, np.abs(out).max()) * .9
 with wave.open(sys.argv[1], 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

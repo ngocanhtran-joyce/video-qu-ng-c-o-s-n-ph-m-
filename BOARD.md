@@ -18,3 +18,4 @@
 | 10/12/2026 | dung-video | Thêm khung Hotline 0971 111 315 vào cảnh cuối + caption |
 | 10/12/2026 | dung-video | Bản 3D theo kịch bản v2 của chủ kênh: 16 ảnh chibi 3D Canva (full-HD), 16 đoạn hiệu ứng, hiệu ứng âm thanh tự tổng hợp + nhạc Marcus → work/kts-dai/final_3d.mp4 |
 | 10/12/2026 | dung-video | Bản 3D: đổi Vingroup → Sun Group, hotline 0971 111 315 to rõ ở cuối (28,35–30s) |
+| 10/12/2026 | dung-video | Bản 3D nội dung v1 (final_3d_v1.mp4): như bản tự vẽ, hook XÂY MỚI hay CẢI TẠO?, ảnh 3D Canva, Sun Group, hotline lớn cuối video |

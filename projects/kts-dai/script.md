@@ -1,7 +1,8 @@
 # Video chibi — KTS Lê Đăng Đại (30s)
 
 Mục tiêu: gây ấn tượng với khách có nhu cầu **xây mới / cải tạo nhà năm 2027**.
-Hai bản:
+Ba bản:
+- **Bản 3D nội dung v1** — `video3d_v1.html` → `work/kts-dai/final_3d_v1.mp4`: y nội dung bản tự vẽ, hook "XÂY MỚI hay CẢI TẠO?", Sun Group, CTA "Xây mới · Cải tạo 2027" + hotline lớn.
 - **Bản 3D (chính)** — `video3d.html`, kịch bản v2 của chủ kênh (10/12/2026), ảnh chibi 3D tạo trên Canva.
 - Bản tự vẽ SVG — `video.html` + `chibi.js`, kịch bản v1 (dự phòng).
 
