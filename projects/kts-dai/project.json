@@ -8,5 +8,23 @@
     "url": "https://assets.mixkit.co/music/850/850.mp3",
     "mix": "chưa có voice: nhạc -16 LUFS, fade out 1.8s cuối"
   },
-  "voice": null
+  "voice": null,
+  "canva_3d": {
+    "nhan_vat": "MAHdUHMBVM8",
+    "anh_mau_upload": "MAHdUKl0ST0",
+    "canh": {
+      "01_hook_nha_cu": "MAHdUKg-o5I"
+    },
+    "con_lai": [
+      "02 bàn vẽ",
+      "03 biệt thự",
+      "04 nhà hàng/khách sạn",
+      "05 resort",
+      "06 giám sát công trình",
+      "07 thành phố/tập đoàn",
+      "08 giám đốc + đội ngũ",
+      "09 Tết + hotline"
+    ],
+    "ghi_chu": "Canva quota cooldown: mỗi lượt chỉ tạo được ~1 ảnh; cần create-design + export để lấy ảnh full-res"
+  }
 }
