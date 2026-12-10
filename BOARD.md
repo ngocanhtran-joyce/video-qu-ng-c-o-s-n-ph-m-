@@ -3,6 +3,7 @@
 ## Trạng thái video
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
+| kts-dai | Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s) | Dựng video (chờ voice) | projects/kts-dai/script.md | Bản nhạc nền, chưa voice; chờ xác nhận Vingroup + SĐT khung cuối |
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
 
 ## Nhật ký việc
@@ -13,3 +14,4 @@
 | 23/11/2026 | dung-video | Thêm nhạc nền Daylight Robbery (Mixkit, miễn phí bản quyền) — beat hip-hop 117 BPM, tự giảm khi có giọng |
 | 23/11/2026 | dung-video | Đổi nhạc nền sang Happy Home (Mixkit, pop vui giọng trưởng 144 BPM) theo góp ý "nhạc rùng rợn" |
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
+| 10/12/2026 | dung-video | Video chibi KTS Lê Đăng Đại 30s (1080×1920): nhân vật chibi vẽ theo ảnh mẫu, 9 cảnh, hook "Năm 2027 xây mới hay sửa nhà?", nhạc Marcus |

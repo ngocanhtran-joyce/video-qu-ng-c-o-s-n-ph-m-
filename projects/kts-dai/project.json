@@ -1,0 +1,12 @@
+{
+  "slug": "kts-dai",
+  "title": "Chibi KTS Lê Đăng Đại — xây/sửa nhà 2027 (30s)",
+  "render": "for i in 0 1 2 3; do node pipeline/gfx/render.js projects/kts-dai/video.html work/kts-dai/frames 30 $((i*225)) $(((i+1)*225)) & done; wait",
+  "music": {
+    "name": "Marcus",
+    "source": "Mixkit (Stock Music Free License)",
+    "url": "https://assets.mixkit.co/music/850/850.mp3",
+    "mix": "chưa có voice: nhạc -16 LUFS, fade out 1.8s cuối"
+  },
+  "voice": null
+}

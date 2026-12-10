@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BVP;font-weight:800;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-latin-800-normal.woff2)}
+@font-face{font-family:BVP;font-weight:800;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-vietnamese-800-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:BVP;font-weight:600;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-latin-600-normal.woff2)}
+@font-face{font-family:BVP;font-weight:600;src:url(../../.cache/fonts/_fontsource_be-vietnam-pro/package/files/be-vietnam-pro-vietnamese-600-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:DS;font-weight:700;src:url(../../.cache/fonts/_fontsource_dancing-script/package/files/dancing-script-latin-700-normal.woff2)}
+@font-face{font-family:DS;font-weight:700;src:url(../../.cache/fonts/_fontsource_dancing-script/package/files/dancing-script-vietnamese-700-normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+html,body{margin:0;background:#000}
+svg{display:block}
+text{font-family:BVP;font-weight:800}
+</style>
+<script src="chibi.js"></script>
+</head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// ---------- tiện ích ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.9; x = cl(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .35) => back(lin(t, t0, t0 + d));
+const blinkAt = (t) => { const p = t % 2.7; return p < .12 ? Math.sin(p / .12 * Math.PI) : 0; };
+const GOLD = '#ffc94a', NAVY = '#14224d', CREAM = '#fff6dc', RED = '#e8392f';
+
+function T(x, y, str, size, fill = '#fff', o = {}) {
+  const sw = o.stroke === undefined ? size * .16 : o.stroke;
+  return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${o.anchor || 'middle'}" fill="${fill}"
+    ${o.family ? `style="font-family:${o.family};font-weight:${o.weight || 700}"` : ''}
+    stroke="${o.sc || NAVY}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"
+    ${o.ls ? `letter-spacing="${o.ls}"` : ''} opacity="${o.op === undefined ? 1 : o.op}">${str}</text>`;
+}
+// Khối chữ bật lên (scale từ tâm)
+function popG(t, t0, cx, cy, inner, d = .35) {
+  const k = pop(t, t0, d);
+  if (k <= 0) return '';
+  return `<g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})">${inner}</g>`;
+}
+function pill(x, y, w, h, fill, inner = '', stroke = NAVY) {
+  return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="7"/>${inner}`;
+}
+function guy(t, x, y, s, o = {}) {
+  const bob = Math.sin(t * 5.2) * 6;
+  return `<g transform="translate(${x} ${y + bob}) scale(${s}) translate(-200 -610)">${chibi({ blink: blinkAt(t), ...o })}</g>`;
+}
+function rays(t, cx, cy, col, op = .18) {
+  let r = '';
+  for (let i = 0; i < 16; i++) {
+    const a = i * 22.5 + t * 12;
+    r += `<path d="M${cx} ${cy} L${cx + 1600 * Math.cos((a - 5) * Math.PI / 180)} ${cy + 1600 * Math.sin((a - 5) * Math.PI / 180)} L${cx + 1600 * Math.cos((a + 5) * Math.PI / 180)} ${cy + 1600 * Math.sin((a + 5) * Math.PI / 180)}Z" fill="${col}" opacity="${op}"/>`;
+  }
+  return r;
+}
+function sky(top, bot, id) {
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${id})"/>`;
+}
+function cloud(x, y, s, op = .9) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${op}"><circle cx="0" cy="0" r="40"/><circle cx="45" cy="-18" r="52"/><circle cx="100" cy="0" r="40"/><rect x="0" y="0" width="100" height="40"/></g>`;
+}
+function ground(y, c1, c2) {
+  return `<rect x="0" y="${y}" width="1080" height="${1920 - y}" fill="${c1}"/><rect x="0" y="${y}" width="1080" height="18" fill="${c2}"/>`;
+}
+function tree(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-80" width="20" height="80" fill="#8a5a36"/><circle cx="0" cy="-120" r="62" fill="#3fae5a"/><circle cx="-34" cy="-96" r="40" fill="#38a052"/><circle cx="30" cy="-150" r="36" fill="#58c46e"/></g>`;
+}
+function palm(x, y, s = 1) {
+  const leaf = a => `<path d="M0 -260 q${90 * Math.cos(a)} ${-40 + 60 * Math.sin(a)} ${150 * Math.cos(a)} ${60 * Math.sin(a) + 30} q${-70 * Math.cos(a)} ${-10} ${-150 * Math.cos(a)} ${-60 * Math.sin(a) - 30}Z" fill="#2e9e58"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0 Q10 -140 -4 -262 L8 -262 Q26 -140 10 0Z" fill="#9a6a3c"/>${[0.3, 1.2, 2.0, 2.9, -0.5].map(leaf).join('')}</g>`;
+}
+
+// ---------- công trình ----------
+function oldHouse(t) {
+  const sh = t < 3 ? Math.sin(t * 40) * 3 * lin(t, .4, .6) : 0;
+  return `<g transform="translate(${540 + sh} 1180)">
+    <path d="M-330 -20 L0 -300 L330 -20Z" fill="#8c5b45"/><path d="M-330 -20 L0 -300 L-10 -250 L-300 -10Z" fill="#6f4535"/>
+    <rect x="-290" y="-30" width="580" height="420" fill="#c9bba2"/>
+    <rect x="-290" y="-30" width="580" height="30" fill="#a8977c"/>
+    <path d="M-120 -30 L-90 60 L-130 130 L-100 220" fill="none" stroke="#5c4a3a" stroke-width="7"/>
+    <path d="M150 40 L180 120 L150 170 L190 260 M180 120 L230 140" fill="none" stroke="#5c4a3a" stroke-width="7"/>
+    <rect x="-230" y="60" width="140" height="120" fill="#6fa3c8" stroke="#7a6650" stroke-width="12"/>
+    <path d="M-230 60 L-90 180 M-160 60 L-200 180" stroke="#fff" stroke-width="4" opacity=".6"/>
+    <rect x="80" y="60" width="140" height="120" fill="#6fa3c8" stroke="#7a6650" stroke-width="12"/>
+    <rect x="-60" y="200" width="120" height="190" fill="#7a5238"/>
+    <ellipse cx="-160" cy="10" rx="70" ry="26" fill="#8f8a6a" opacity=".55"/>
+    <path d="M200 -10 q-6 30 0 40 q6 -10 0 -40" fill="#5aa9e6" transform="translate(0 ${(t * 260) % 260})"/>
+    <path d="M-40 -230 L-20 -200 L-60 -170" fill="none" stroke="#3e2a20" stroke-width="6"/>
+  </g>`;
+}
+function villa() {
+  return `<g>
+    <rect x="-300" y="-260" width="600" height="260" fill="#f7f4ee"/>
+    <rect x="-340" y="-290" width="420" height="34" fill="#e3ddd2"/>
+    <rect x="-40" y="-420" width="380" height="34" fill="#e3ddd2"/>
+    <rect x="-20" y="-390" width="320" height="130" fill="#f7f4ee"/>
+    <rect x="0" y="-372" width="280" height="96" fill="#7fc1e8"/><path d="M90 -372 V-276 M190 -372 V-276" stroke="#e8f4fb" stroke-width="6"/>
+    <rect x="-270" y="-230" width="230" height="200" fill="#7fc1e8"/><path d="M-195 -230 V-30 M-120 -230 V-30" stroke="#e8f4fb" stroke-width="6"/>
+    <rect x="20" y="-220" width="110" height="220" fill="#8b6a4e"/>
+    <rect x="160" y="-230" width="120" height="140" fill="#7fc1e8"/>
+    <rect x="-300" y="-12" width="600" height="12" fill="#cfc6b6"/>
+    <rect x="-380" y="10" width="300" height="50" rx="10" fill="#4fc3e8"/><path d="M-360 30 q20 -8 40 0 t40 0 t40 0" stroke="#bdf0ff" stroke-width="5" fill="none"/>
+  </g>`;
+}
+function townhouse(c = '#f2efe7', acc = '#2f6fb0') {
+  return `<g>
+    <rect x="-150" y="-620" width="300" height="620" fill="${c}"/>
+    ${[0, 1, 2, 3].map(i => `<rect x="-120" y="${-590 + i * 140}" width="240" height="96" fill="#7fc1e8"/><rect x="-130" y="${-494 + i * 140}" width="260" height="14" fill="${acc}"/><path d="M-120 ${-542 + i * 140} H120" stroke="#e8f4fb" stroke-width="5"/>`).join('')}
+    <rect x="-60" y="-110" width="120" height="110" fill="#8b6a4e"/>
+    <rect x="-170" y="-640" width="340" height="26" fill="#d8d2c6"/>
+  </g>`;
+}
+function restaurant() {
+  return `<g>
+    <rect x="-320" y="-330" width="640" height="330" fill="#7a3b2e"/>
+    <rect x="-340" y="-360" width="680" height="40" fill="#5c2b22"/>
+    ${[-260, -130, 0, 130, 260].map(x => `<path d="M${x - 60} -320 H${x + 60} L${x + 50} -270 H${x - 50}Z" fill="${x % 260 ? '#ffffff' : RED}"/>`).join('')}
+    <rect x="-280" y="-250" width="560" height="200" fill="#ffd58a"/>
+    ${[-200, -60, 80, 210].map(x => `<g transform="translate(${x} -150)"><circle r="12" cy="-50" fill="#fff8c8"/><path d="M0 -60 V-90" stroke="#333" stroke-width="3"/><rect x="-40" y="0" width="80" height="10" fill="#8b5a36"/><rect x="-4" y="10" width="8" height="80" fill="#8b5a36"/></g>`).join('')}
+    <rect x="-60" y="-120" width="120" height="120" fill="#4a2018"/>
+  </g>`;
+}
+function hotel() {
+  let w = '';
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) w += `<rect x="${-170 + c * 70}" y="${-860 + r * 82}" width="46" height="56" fill="${(r + c) % 3 ? '#9fd3f2' : '#ffe9a6'}"/>`;
+  return `<g><rect x="-200" y="-900" width="400" height="900" fill="#2f4f7f"/><rect x="-220" y="-920" width="440" height="30" fill="#233c63"/>${w}
+    <rect x="-230" y="-120" width="460" height="120" fill="#1f3354"/><rect x="-80" y="-110" width="160" height="110" fill="#ffe08a"/>
+    <path d="M-240 -130 H240 L220 -100 H-220Z" fill="${GOLD}"/><text x="0" y="-860" font-size="44" text-anchor="middle" fill="${GOLD}">★★★★★</text></g>`;
+}
+function resort() {
+  return `<g>
+    <rect x="-500" y="-40" width="1000" height="140" fill="#2ec4d6"/>
+    <path d="M-500 -10 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bff6ff" stroke-width="6" fill="none"/>
+    ${[-260, 20, 280].map((x, i) => `<g transform="translate(${x} -40)"><rect x="-90" y="-150" width="180" height="150" fill="#e9d2a8"/><path d="M-130 -140 L0 -280 L130 -140Z" fill="#b5873d"/><path d="M-130 -140 L0 -280 L-6 -250 L-110 -142Z" fill="#9a6f2e"/><rect x="-40" y="-100" width="80" height="100" fill="#8b6a4e"/></g>`).join('')}
+  </g>`;
+}
+function site(t) {
+  const crane = `<g transform="translate(820 1240)"><rect x="-14" y="-900" width="28" height="900" fill="#ffb21a"/>${Array.from({ length: 18 }, (_, i) => `<path d="M-14 ${-i * 50} L14 ${-i * 50 - 50}" stroke="#d88a00" stroke-width="5"/>`).join('')}
+    <rect x="-520" y="-920" width="700" height="26" fill="#ffb21a"/><rect x="100" y="-960" width="80" height="60" fill="#555"/>
+    <path d="M${-380 + Math.sin(t * 1.5) * 60} -894 V-600" stroke="#333" stroke-width="4"/><rect x="${-420 + Math.sin(t * 1.5) * 60}" y="-600" width="80" height="40" fill="#8a8a8a"/></g>`;
+  let frame = '';
+  for (let f = 0; f < 4; f++) frame += `<rect x="60" y="${1240 - (f + 1) * 150}" width="560" height="18" fill="#a9a9a9"/>`;
+  for (let c = 0; c < 4; c++) frame += `<rect x="${70 + c * 170}" y="640" width="28" height="600" fill="#bdbdbd"/>`;
+  const scaf = Array.from({ length: 6 }, (_, i) => `<path d="M40 ${1240 - i * 100} H640" stroke="#6b6b6b" stroke-width="4"/>`).join('') + `<path d="M40 640 V1240 M640 640 V1240" stroke="#6b6b6b" stroke-width="5"/>`;
+  return frame + scaf + crane;
+}
+function skyline(t) {
+  const b = [[40, 640, 120], [170, 520, 140], [320, 780, 110], [440, 450, 170], [620, 700, 120], [750, 560, 150], [910, 820, 140]];
+  let s = '';
+  b.forEach(([x, h, w], i) => {
+    s += `<rect x="${x}" y="${1300 - h}" width="${w}" height="${h}" fill="${['#2b3b6e', '#34478a', '#263463'][i % 3]}"/>`;
+    for (let yy = 1300 - h + 30; yy < 1280; yy += 48) for (let xx = x + 16; xx < x + w - 20; xx += 34)
+      s += `<rect x="${xx}" y="${yy}" width="16" height="24" fill="#ffd77a" opacity="${((xx * 7 + yy * 3 + i) % 5) < 3 ? .9 : .2}"/>`;
+  });
+  return s;
+}
+function office() {
+  return `<rect width="1080" height="1920" fill="#f4efe6"/><rect x="0" y="1250" width="1080" height="670" fill="#c9a77d"/><rect x="0" y="1250" width="1080" height="14" fill="#a9865c"/>
+    <rect x="80" y="380" width="920" height="560" rx="16" fill="#e6ddcf"/>
+    <rect x="130" y="430" width="380" height="250" fill="#fff" stroke="#c9b9a0" stroke-width="10"/><path d="M160 640 L240 520 L300 580 L360 480 L470 640Z" fill="#9fc6e6"/>
+    <rect x="570" y="430" width="380" height="250" fill="#fff" stroke="#c9b9a0" stroke-width="10"/>
+    <g transform="translate(760 660) scale(.42)">${townhouse('#f2efe7')}</g><g transform="translate(860 660) scale(.3)">${townhouse('#dfe8f2')}</g>
+    <path d="M90 1060 q30 -120 60 0" fill="#3fae5a"/><rect x="100" y="1060" width="40" height="60" fill="#b87a4b"/>`;
+}
+function miniPerson(x, y, s, hair, shirt, t, ph) {
+  const bob = Math.sin(t * 5.2 + ph) * 5;
+  return `<g transform="translate(${x} ${y + bob}) scale(${s})">
+    <rect x="-46" y="-150" width="92" height="120" rx="30" fill="${shirt}"/><rect x="-34" y="-40" width="28" height="40" fill="#333"/><rect x="6" y="-40" width="28" height="40" fill="#333"/>
+    <circle cx="0" cy="-220" r="78" fill="#f4cba8"/><path d="M-80 -224 C-84 -300 84 -310 80 -224 C60 -270 -40 -276 -80 -224Z" fill="${hair}"/>
+    <path d="M-30 -214 q8 -10 16 0 M14 -214 q8 -10 16 0" stroke="#2a1c16" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-20 -186 q20 22 40 0" stroke="#7a2c26" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-40" cy="-194" rx="12" ry="7" fill="#f19b8a" opacity=".4"/><ellipse cx="40" cy="-194" rx="12" ry="7" fill="#f19b8a" opacity=".4"/></g>`;
+}
+function lantern(x, y, t, ph) {
+  const sw = Math.sin(t * 2 + ph) * 6;
+  return `<g transform="translate(${x} ${y}) rotate(${sw})"><path d="M0 -80 V0" stroke="#7a1f14" stroke-width="4"/><ellipse cx="0" cy="40" rx="46" ry="52" fill="${RED}"/><path d="M-20 -6 Q-36 40 -20 86 M20 -6 Q36 40 20 86" stroke="#b81f17" stroke-width="4" fill="none"/><rect x="-22" y="-14" width="44" height="14" fill="${GOLD}"/><rect x="-22" y="84" width="44" height="12" fill="${GOLD}"/><path d="M-8 96 V140 M0 96 V146 M8 96 V140" stroke="${GOLD}" stroke-width="4"/></g>`;
+}
+function blossom(x, y, s) {
+  let p = `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-30 -80 -10 -160 M-14 -110 Q-70 -140 -90 -190 M-6 -70 Q50 -110 70 -170" stroke="#6b4226" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  [[-10, -160], [-90, -190], [70, -170], [-50, -150], [40, -130], [-30, -100], [20, -200], [-70, -120]].forEach(([a, b]) => {
+    p += `<g transform="translate(${a} ${b})">${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-13" rx="9" ry="14" fill="#ffd21f" transform="rotate(${r})"/>`).join('')}<circle r="6" fill="#f08a00"/></g>`;
+  });
+  return p + '</g>';
+}
+function firework(x, y, t, t0, col) {
+  const k = ((t - t0) % 1.6) / 1.6; if (t < t0) return '';
+  const r = 30 + 150 * eo(k), op = 1 - k;
+  let s = '';
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; s += `<path d="M${x + Math.cos(a) * r * .55} ${y + Math.sin(a) * r * .55} L${x + Math.cos(a) * r} ${y + Math.sin(a) * r}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity="${op}"/>`; }
+  return s;
+}
+function bill(x, y, r) {
+  return `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-60" y="-30" width="120" height="60" rx="6" fill="#7fc87a" stroke="#3f8a3c" stroke-width="5"/><circle r="16" fill="#3f8a3c"/><text y="9" font-size="24" text-anchor="middle" fill="#bff0b8" stroke="none">₫</text></g>`;
+}
+function check(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#1ca34a" stroke="#fff" stroke-width="6"/><path d="M-14 0 l10 11 l18 -22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+
+// ---------- cảnh ----------
+const SC = [];
+// 1. HOOK 0–3s: nhà cũ nứt dột, chibi hốt hoảng chỉ vào người xem. Tiêu đề hiện đủ từ 0s.
+SC.push([0, 3.0, t => sky('#7cc4ef', '#d8f0ff', 'g1') + cloud(120, 820, 1.2) + cloud(760, 760, 1) + ground(1560, '#8bc96b', '#76b45a') + oldHouse(t)
+  + guy(t, 540, 1830, 1.15, { pose: 'point', mouth: 'shock', brow: 8, tilt: Math.sin(t * 9) * 2 })
+  + `<rect x="0" y="0" width="1080" height="700" fill="${NAVY}" opacity=".0"/>`
+  + `<g transform="rotate(-3 540 300)">${pill(540, 240, 700, 150, RED, T(540, 292, 'NĂM 2027', 112, '#fff', { stroke: 0 }), '#fff')}</g>`
+  + T(540, 470, 'XÂY MỚI hay SỬA NHÀ?', 82, GOLD, { stroke: 18 })
+  + T(540, 580, 'Đừng khởi công khi chưa xem!', 58, '#fff', { stroke: 14 })]);
+// 2. 3–5.4s: sai một lần — tiền bay
+SC.push([3.0, 5.4, t => { const u = t - 3; let b = ''; for (let i = 0; i < 9; i++) { const k = (u * .9 + i / 9) % 1; b += bill(120 + i * 105 + Math.sin(i * 3 + u * 3) * 40, 1100 - k * 900, (i * 47 + u * 200) % 360); }
+  return sky('#5f6f8a', '#b9c3d4', 'g2') + ground(1560, '#7a9a62', '#668550') + oldHouse(t) + b
+    + guy(t, 540, 1830, 1.15, { pose: 'idle', mouth: 'talk', brow: 4 })
+    + popG(t, 3.0, 540, 330, pill(540, 330, 900, 230, '#fff', T(540, 310, 'Sai 1 bản vẽ', 84, RED, { stroke: 0 }) + T(540, 400, 'tốn tiền cả đời!', 76, NAVY, { stroke: 0 })))
+    + popG(t, 3.6, 880, 160, `<g transform="rotate(14 880 160)">${pill(880, 160, 250, 100, RED, T(880, 188, 'CẢNH BÁO', 44, '#fff', { stroke: 0 }), '#fff')}</g>`); }]);
+// 3. 5.4–8.2s: giới thiệu KTS Lê Đăng Đại
+SC.push([5.4, 8.2, t => `<rect width="1080" height="1920" fill="${NAVY}"/>` + rays(t, 540, 1150, GOLD, .12)
+  + `<circle cx="540" cy="1250" r="430" fill="#1f3570"/>`
+  + guy(t, 540, 1700, 1.5, { pose: 'thumb', itemL: 'blueprint' })
+  + popG(t, 5.5, 540, 330, T(540, 260, 'Xin chào, mình là', 62, '#fff', { family: 'DS', stroke: 0 }) + T(540, 380, 'KTS LÊ ĐĂNG ĐẠI', 98, GOLD, { stroke: 20, sc: '#0b1533' }))
+  + popG(t, 6.2, 540, 1800, pill(540, 1800, 860, 120, GOLD, T(540, 1822, 'Giám đốc KT Group', 60, NAVY, { stroke: 0 })))]);
+// 4. 8.2–11.2s: 20 năm thiết kế
+SC.push([8.2, 11.2, t => { const n = Math.round(20 * eo(lin(t, 8.3, 9.6)));
+  return `<rect width="1080" height="1920" fill="#f6efe2"/><rect x="0" y="1380" width="1080" height="540" fill="#d9c3a0"/>`
+    + `<g opacity=".35">${Array.from({ length: 22 }, (_, i) => `<path d="M0 ${i * 70} H1080" stroke="#9fb6d8" stroke-width="2"/><path d="M${i * 70} 0 V1380" stroke="#9fb6d8" stroke-width="2"/>`).join('')}</g>`
+    + `<g transform="translate(540 1500)"><path d="M-420 -90 H420 L380 0 H-380Z" fill="#8b5e3c"/><rect x="-360" y="-160" width="420" height="80" fill="#dbeeff" stroke="#7fa6cf" stroke-width="4" transform="rotate(-4)"/><g transform="translate(250 -90) scale(.32)">${villa()}</g></g>`
+    + guy(t, 470, 1520, 1.25, { pose: 'present', itemR: 'pencil', mouth: 'grin' })
+    + popG(t, 8.25, 540, 420, T(540, 520, `${n}`, 300, RED, { stroke: 26, sc: '#fff' }) + T(810, 470, 'NĂM', 90, NAVY, { stroke: 16, sc: '#fff', anchor: 'start' }))
+    + popG(t, 8.9, 540, 640, pill(540, 640, 820, 110, NAVY, T(540, 662, 'kinh nghiệm thiết kế', 58, GOLD, { stroke: 0 }), GOLD)); }]);
+// 5. 11.2–17.2s: các loại công trình (mỗi loại ~1.2s)
+const KINDS = [['BIỆT THỰ', villa, 1.0], ['NHÀ PHỐ', () => townhouse(), .9], ['NHÀ HÀNG', restaurant, .9], ['KHÁCH SẠN', hotel, .72], ['RESORT', resort, .85]];
+SC.push([11.2, 17.2, t => { const u = t - 11.2, i = Math.min(4, Math.floor(u / 1.2)), k = (u - i * 1.2) / 1.2;
+  const [name, fn, sc] = KINDS[i]; const slide = (1 - eo(cl(k / .25))) * 900;
+  const bgc = ['#bfe6ff', '#ffe3c2', '#ffd6cf', '#d9e4ff', '#c8f3ec'][i];
+  let list = '';
+  KINDS.forEach(([nm], j) => { if (j <= i) list += popG(t, 11.2 + j * 1.2, 540, 220 + j * 0, '') ; });
+  const chips = KINDS.slice(0, i + 1).map(([nm], j) => { const x = 75 + (j % 3) * 320, y = 300 + Math.floor(j / 3) * 120;
+    return popG(t, 11.2 + j * 1.2, x + 145, y, pill(x + 145, y, 300, 92, j === i ? GOLD : '#fff', T(x + 145, y + 16, nm, 42, NAVY, { stroke: 0 }))); }).join('');
+  return `<rect width="1080" height="1920" fill="${bgc}"/>` + rays(t, 540, 1100, '#fff', .25) + cloud(80, 720, .9) + cloud(820, 640, .8)
+    + ground(1500, '#8bc96b', '#76b45a')
+    + `<g transform="translate(${660 + slide} 1500) scale(${sc * 1.15})">${fn()}</g>`
+    + (i === 4 ? palm(140, 1500, 1.1) + palm(980, 1500, .9) : tree(1000, 1500, .9))
+    + guy(t, 270, 1860, 1.2, { pose: 'present', mouth: 'talk' })
+    + T(540, 180, 'Chuyên thiết kế', 70, '#fff', { stroke: 16 }) + chips; }]);
+// 6. 17.2–21.0s: kiêm giám sát công trình
+SC.push([17.2, 21.0, t => sky('#8fd0ff', '#e6f6ff', 'g6') + cloud(600, 300, 1) + ground(1240, '#c9a46e', '#b08a55') + site(t)
+  + guy(t, 330, 1800, 1.3, { pose: 'clip', hat: 1, vest: 1, itemL: 'clipboard' })
+  + popG(t, 17.25, 540, 170, pill(540, 170, 940, 150, NAVY, T(540, 200, 'KIÊM GIÁM SÁT DỰ ÁN', 64, GOLD, { stroke: 0 }), GOLD))
+  + ['Tận công trình', 'Đúng bản vẽ', 'Đúng tiến độ'].map((s, j) => popG(t, 17.8 + j * .6, 800, 1360 + j * 140,
+      `<rect x="560" y="${1300 + j * 140}" width="500" height="116" rx="24" fill="#fff" stroke="${NAVY}" stroke-width="7"/>` + check(620, 1358 + j * 140, 1.1) + T(665, 1376 + j * 140, s, 48, NAVY, { stroke: 0, anchor: 'start' }))).join('')]);
+// 7. 21.0–24.4s: đồng hành tập đoàn lớn
+SC.push([21.0, 24.4, t => sky('#1b2350', '#6a4f8f', 'g7') + `<circle cx="900" cy="760" r="80" fill="#ffe6a8" opacity=".9"/>` + skyline(t) + ground(1300, '#2c2f45', '#3c4060')
+  + guy(t, 540, 1830, 1.35, { pose: 'hips' })
+  + popG(t, 21.05, 540, 260, T(540, 220, 'Từng đồng hành cùng', 70, '#fff', { stroke: 14 }) + T(540, 320, 'các tập đoàn lớn', 70, '#fff', { stroke: 14 }))
+  + popG(t, 21.6, 540, 470, `<g transform="rotate(-2 540 470)">${pill(540, 470, 640, 150, GOLD, T(540, 504, 'VINGROUP', 96, NAVY, { stroke: 0, ls: 4 }), '#fff')}</g>`)
+  + popG(t, 22.3, 540, 610, T(540, 630, '... và nhiều chủ đầu tư khác', 48, '#fff', { stroke: 12 }))]);
+// 8. 24.4–27.0s: Giám đốc KT Group cùng đội ngũ
+SC.push([24.4, 27.0, t => office()
+  + miniPerson(180, 1560, .95, '#3b2a22', '#2f6fb0', t, 1) + miniPerson(900, 1560, .95, '#1d1d1d', '#e07a2e', t, 2)
+  + miniPerson(330, 1500, .8, '#5a3a2a', '#3fae5a', t, 3) + miniPerson(760, 1500, .8, '#222', '#9b59b6', t, 4)
+  + guy(t, 540, 1860, 1.35, { pose: 'open' })
+  + popG(t, 24.45, 540, 230, T(540, 200, 'Giám đốc', 76, NAVY, { family: 'DS', stroke: 0 }) + `<rect x="170" y="230" width="740" height="150" rx="26" fill="${NAVY}"/>` + T(540, 335, 'KT GROUP', 110, GOLD, { stroke: 0, ls: 6 }))
+  + popG(t, 25.0, 540, 1840, pill(540, 1840, 900, 104, '#fff', T(540, 1860, 'Thiết kế + Giám sát', 50, NAVY, { stroke: 0 })))]);
+// 9. 27.0–30.0s: CTA năm mới 2027
+SC.push([27.0, 30.0, t => sky('#16204a', '#b5402e', 'g9')
+  + firework(220, 380, t, 27.0, GOLD) + firework(860, 300, t, 27.5, '#ff6b5a') + firework(560, 200, t, 28.1, '#fff2a8')
+  + ground(1560, '#a9322a', '#8a2620') + `<g transform="translate(800 1560) scale(.95)">${townhouse('#fff3e0', RED)}</g>`
+  + lantern(640, 900, t, 0) + lantern(960, 940, t, 1) + blossom(150, 1560, 1.3)
+  + guy(t, 430, 1830, 1.3, { pose: 'phone', itemL: 'phone', armR: [125, 35 + Math.sin(t * 10) * 18, 'open'] })
+  + popG(t, 27.05, 540, 300, T(540, 260, 'Xây mới · Sửa nhà 2027', 70, GOLD, { stroke: 16 }) + T(540, 380, 'INBOX NGAY', 120, '#fff', { stroke: 22, sc: RED }))
+  + popG(t, 27.5, 540, 520, pill(540, 520, 900, 120, GOLD, T(540, 543, 'để được KTS Đại tư vấn', 54, NAVY, { stroke: 0 })))]);
+
+function setT(t) {
+  let out = '';
+  for (const [a, b, f] of SC) if (t >= a && t < b) out = f(t);
+  if (t >= 30) out = SC[SC.length - 1][2](29.99);
+  // chớp trắng chuyển cảnh
+  let fl = 0;
+  for (const [a] of SC.slice(1)) fl = Math.max(fl, 1 - Math.abs(t - a) / .12);
+  if (fl > 0) out += `<rect width="1080" height="1920" fill="#fff" opacity="${fl * .85}"/>`;
+  document.getElementById('s').innerHTML = out;
+}
+window.setT = setT;
+setT(0);
+</script>
+</body></html>
