@@ -208,7 +208,7 @@ SC.push([0, 3.0, t => sky('#7cc4ef', '#d8f0ff', 'g1') + cloud(120, 820, 1.2) + c
 SC.push([3.0, 5.4, t => { const u = t - 3; let b = ''; for (let i = 0; i < 9; i++) { const k = (u * .9 + i / 9) % 1; b += bill(120 + i * 105 + Math.sin(i * 3 + u * 3) * 40, 1100 - k * 900, (i * 47 + u * 200) % 360); }
   return sky('#5f6f8a', '#b9c3d4', 'g2') + ground(1560, '#7a9a62', '#668550') + oldHouse(t) + b
     + guy(t, 540, 1830, 1.15, { pose: 'idle', mouth: 'talk', brow: 4 })
-    + popG(t, 3.0, 540, 330, pill(540, 330, 900, 230, '#fff', T(540, 310, 'Sai 1 bản vẽ', 84, RED, { stroke: 0 }) + T(540, 400, 'tốn tiền cả đời!', 76, NAVY, { stroke: 0 })))
+    + popG(t, 3.0, 540, 330, pill(540, 330, 980, 230, '#fff', T(540, 310, 'Sai 1 bản vẽ', 84, RED, { stroke: 0 }) + T(540, 398, 'tốn thời gian và ngân sách!', 62, NAVY, { stroke: 0 })))
     + popG(t, 3.6, 880, 160, `<g transform="rotate(14 880 160)">${pill(880, 160, 250, 100, RED, T(880, 188, 'CẢNH BÁO', 44, '#fff', { stroke: 0 }), '#fff')}</g>`); }]);
 // 3. 5.4–8.2s: giới thiệu KTS Lê Đăng Đại
 SC.push([5.4, 8.2, t => `<rect width="1080" height="1920" fill="${NAVY}"/>` + rays(t, 540, 1150, GOLD, .12)
