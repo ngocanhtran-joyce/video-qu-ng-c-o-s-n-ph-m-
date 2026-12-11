@@ -18,3 +18,4 @@
 | 05/12/2026 | dung-video | Sửa video nghiệm thu: 3s đầu chỉ giữ đoạn đi về phía máy, bỏ đoạn ngồi xuống (chủ kênh góp ý "thô") |
 | 09/12/2026 | dung-video | Video nghiệm thu: đổi hook sang kiểu viral FB "POV: bạn là quản lý dự án — hôm nay NGHIỆM THU" (chữ đậm in hoa, ô vàng) |
 | 10/12/2026 | dung-video | Video nghiệm thu: make up nhẹ (mịn da, sáng da, son, má hồng, che quầng mắt) + làm mịn nếp nhăn quần áo theo yêu cầu chủ kênh — pipeline/beauty.py |
+| 11/12/2026 | dung-video | Video nghiệm thu: hook bỏ lửng "Công trình xong rồi, nhưng chưa ký tờ này thì… CHƯA XONG", speed ramp + punch zoom + ô vàng nảy; caption thêm "bạn đoán mất bao lâu?" |

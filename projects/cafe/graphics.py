@@ -11,8 +11,10 @@ from lib import _ff
 
 TOTAL = 36.0
 E = []
-# 1 hook kiểu viral Facebook (chủ kênh chọn "POV"): chữ đậm in hoa, viền đen, ô vàng cho từ khoá.
-#   Hiện đủ ngay từ 0s, nửa dưới khung (nửa trên là mặt người).
+# 1 hook kiểu viral Facebook — câu bỏ lửng (chủ kênh chọn): chữ đậm in hoa, viền đen, ô vàng cho từ khoá.
+#   Hiện đủ ngay từ 0s, nửa dưới khung (nửa trên là mặt người). Cảnh 1 tua nhanh rồi chậm lại ở 2.0s
+#   (work/cafe/hook01.mp4) → ô vàng nảy lên đúng lúc đó (PULSE).
+PULSE = 2.0
 VIRAL = ("<style>" + "".join(_ff("BVP", f"be-vietnam-pro-{s}-900-normal.woff2", 900) for s in ("vietnamese", "latin")) + """
 .vr{width:1080px;text-align:center;font-family:BVP;font-weight:900;text-transform:uppercase;line-height:1.08}
 .vr .pov{display:inline-block;font-size:64px;color:#111;background:#fff;padding:4px 22px;border-radius:10px;transform:rotate(-3deg);
@@ -21,11 +23,15 @@ VIRAL = ("<style>" + "".join(_ff("BVP", f"be-vietnam-pro-{s}-900-normal.woff2", 
 .vr .l2{font-size:104px;color:#fff;margin-top:6px;-webkit-text-stroke:14px #000;paint-order:stroke fill}
 .vr .box{display:inline-block;margin-top:14px;font-size:126px;color:#111;background:#ffd400;padding:4px 30px 10px;
   border:7px solid #000;border-radius:14px;transform:rotate(-2deg);box-shadow:0 12px 0 #000}
-</style>""")
-E.append(el(-1, 3.2, 0, 1090, VIRAL + '<div class="vr"><div class="pov">POV:</div>'
-            + '<div class="l1">bạn là quản lý dự án</div>'
-            + '<div class="l2">hôm nay</div>'
-            + '<div class="box">nghiệm thu</div></div>', w=1080))
+</style><script>
+(()=>{let f;Object.defineProperty(window,'setT',{configurable:true,get:()=>f,set:g=>{f=t=>{g(t);
+  const p=Math.max(0,Math.min(1,(t-%s)/0.35)),s=1+0.2*Math.sin(Math.PI*p);
+  for(const b of document.querySelectorAll('.vr .box'))b.style.transform=`rotate(-2deg) scale(${s})`;}}});})();
+</script>""" % PULSE)
+E.append(el(-1, 3.2, 0, 1090, VIRAL + '<div class="vr">'
+            + '<div class="l1">công trình xong rồi,</div>'
+            + '<div class="l2" style="font-size:62px;white-space:nowrap">nhưng chưa ký tờ này thì…</div>'
+            + '<div class="box">chưa xong</div></div>', w=1080))
 # 2 nghiệm thu = từng con số rõ ràng (cảnh 2–3, trên trời)
 E.append(el(3.35, 8.7, 160, 130, paper('<div class="mono">quản lý dự án · nghiệm thu</div>'
             + '<div class="hand big">từng con số</div>'

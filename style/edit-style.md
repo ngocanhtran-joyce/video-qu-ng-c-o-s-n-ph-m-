@@ -6,7 +6,10 @@
 - **Tiêu đề hấp dẫn hiện đủ ngay từ 0s** (t0 âm, không hiệu ứng chạy chữ).
 - **Hook kiểu viral Facebook** (chủ kênh chê chữ viết tay/thanh lịch là "chưa đúng kiểu viral"): chữ Be Vietnam Pro 900 IN HOA,
   trắng viền đen dày, từ khoá trong ô vàng `#ffd400` viền đen hơi nghiêng; công thức câu kiểu "POV: bạn là … — hôm nay …",
-  câu hỏi đảo định kiến, hoặc bỏ lửng gây tò mò. Mẫu: `projects/cafe/graphics.py` (biến `VIRAL`).
+  câu hỏi đảo định kiến, hoặc **bỏ lửng gây tò mò** (chủ kênh thích nhất: "Công trình xong rồi, nhưng chưa ký tờ này thì… CHƯA XONG").
+  Hình 3s đầu: **speed ramp** (tua nhanh ~x2 rồi về tốc độ thường) + punch zoom lúc chậm lại; ô vàng nảy đúng nhịp đó.
+  Mỗi dòng chữ hook phải nằm gọn 1 dòng trong khung (kiểm tra ảnh trước khi render).
+  Caption kèm câu hỏi kéo bình luận (vd "bạn đoán mất bao lâu?"). Mẫu: `projects/cafe/graphics.py` (biến `VIRAL`).
 - **3 giây đầu phải có người** trong khung hình. Cảnh mở bằng chủ kênh di chuyển: giữ đoạn đi tới đều, gọn, cắt **trước** lúc
   ngồi xuống / cúi sát máy (chủ kênh chê "thô").
 - **Cắt cảnh nhanh: đổi hành động / cảnh khoảng mỗi 3s** (2–4s), xen kẽ **zoom in** (`zoom 2`) và **zoom out** (`zoom 3`) trong `edl.txt`.
