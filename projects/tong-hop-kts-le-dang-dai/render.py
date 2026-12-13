@@ -39,7 +39,7 @@ CHIBI = CHIBI[_ys.min():_ys.max() + 1, _xs.min():_xs.max() + 1]
 def chibi_img(h):
     w = int(CHIBI.shape[1] * h / CHIBI.shape[0])
     return cv2.resize(CHIBI, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-CH_S = chibi_img(640); CH_L = chibi_img(760)
+CH_S = chibi_img(380); CH_L = chibi_img(760)
 def put(base, im, cx, by, alpha, scale=1.0):
     if alpha <= 0: return base
     if scale != 1.0:
@@ -61,7 +61,31 @@ def load(n):
 def rgba(n):
     return np.asarray(Image.open(f"{TXT}/{n}.png").convert("RGBA")).astype(np.float32) / 255
 
+CY = 1010  # tâm dọc của ảnh trong khung
+_BG = {}
+def background(img):
+    """Nền: chính ảnh đó phóng kín khung, làm mờ và tối."""
+    k = id(img)
+    if k not in _BG:
+        ih, iw = img.shape[:2]; sc = max(W / iw, H / ih) / 4
+        sm = cv2.resize(img, (int(iw * sc) + 1, int(ih * sc) + 1), interpolation=cv2.INTER_AREA)
+        sm = cv2.GaussianBlur(sm, (0, 0), 9)
+        y0 = (sm.shape[0] - H // 4) // 2; x0 = (sm.shape[1] - W // 4) // 2
+        sm = sm[y0:y0 + H // 4, x0:x0 + W // 4]
+        _BG[k] = (cv2.resize(sm, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) * 0.42).astype(np.uint8)
+    return _BG[k]
+
 def crop(img, p, z):
+    """Hiện TRỌN ảnh theo bề ngang (không cắt thiết kế), zoom nhẹ z, nền mờ."""
+    ih, iw = img.shape[:2]
+    z = 1 + (z - 1) * 0.5  # zoom rất nhẹ để gần như không mất mép ảnh
+    s = W / iw * z; nw, nh = iw * s, ih * s
+    x = (W - nw) * p; y = CY - nh / 2
+    M = np.float32([[s, 0, x], [0, s, y]])
+    return cv2.warpAffine(img, M, (W, H), dst=background(img).copy(), flags=cv2.INTER_AREA,
+                          borderMode=cv2.BORDER_TRANSPARENT)
+
+def crop_full(img, p, z):
     ih, iw = img.shape[:2]
     ch = ih / z; cw = ch * 9 / 16
     if cw > iw: cw = iw; ch = cw * 16 / 9
@@ -180,7 +204,7 @@ for si, (name, nb, (p0, p1), (z0, z1), kind) in enumerate(SHOTS):
             if a <= g < b and kind != "end":
                 al = min(ease((g - a) / 0.2), ease((b - g) / 0.2))
                 slide = 260 * (1 - ease((g - a) / 0.35))
-                fr = put(fr, CH_S, 230 - slide, H - 170, al, pop((g - a) / 0.6))
+                fr = put(fr, CH_S, 170 - slide, H - 20, al, pop((g - a) / 0.6))
         ff.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
     t0 += dur
     print(f"cảnh {si + 1}/{len(SHOTS)}", flush=True)

@@ -45,5 +45,6 @@ Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra đ�
 - Concept "Từ bản vẽ thành công trình thật": mỗi cảnh hiện nét bản vẽ xanh trước, ảnh thật "mọc" từ dưới lên kèm vệt sáng; cắt đúng nhịp nhạc.
 - **Hook: cho thấy kết quả đẹp nhất ngay khung đầu** (biệt thự đêm, zoom giật) → tua ngược thành bản vẽ → chibi KTS vẽ, bút chạm bản vẽ loé sáng → công trình mọc lên.
 - Dùng chibi 3D có sẵn trên Canva (project `kts-dai`: nhân vật `MAHdUHMBVM8`, cảnh ngồi vẽ `MAHdUPvK-Yo`) để giữ đồng nhất series.
+- **Hiện trọn ảnh thiết kế** (ảnh ngang/vuông đặt vừa bề ngang, nền là chính ảnh làm mờ + tối) — chủ kênh không muốn ảnh bị cắt mất thiết kế. Chibi nhỏ đứng ở khoảng trống dưới ảnh, không che thiết kế.
 - **Dài ~30s** (bớt cảnh trùng góc), nhạc giọng trưởng sáng sủa, phần bùng nổ rơi đúng lúc công trình mọc lên.
 - Hiệu ứng âm thanh tự tạo (không bản quyền): whoosh khi tua ngược, ting khi bút chạm, shimmer khi công trình hiện ra.
