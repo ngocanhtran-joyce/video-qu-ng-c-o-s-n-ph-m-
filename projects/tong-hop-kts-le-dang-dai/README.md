@@ -9,3 +9,8 @@ Thư mục ảnh: ảnh Thúy Đương ở gốc (`1.jpg`–`3.jpg` mặt tiền
 3. Âm thanh: `python3 -I sfx.py sfx.wav 29.63 0.85:0 2.70:1 5.0:2 15.6:3 16.6:2 26.2:2`
    (0 whoosh tua ngược · 1 ting · 2 shimmer · 3 whoosh lên)
 4. Nhạc: Mixkit #837 (Stock Music Free License), cắt từ 3.04s để đoạn bùng nổ rơi lúc biệt thự mọc lên; loudnorm −16, sfx ×2.2, limiter.
+
+## Bản 60s (chốt)
+`python3 -I render_60s.py <ảnh> <txt> silent.mp4 <chibi_tach_nen.png> <chibi_ngoi_ve.png> 0.5108`
+Âm thanh: `python3 -I sfx.py sfx.wav 59.77 0.85:0 2.70:1 5.0:2 23.75:3 24.8:2 48.3:3 55.8:2`; nhạc #837 từ 3.04s, fade out 2s cuối.
+Cấu trúc: hook tua ngược + chibi (0–6,6s) · Villa Thúy Đương 11 cảnh · Rustic Neo-Classic 15 cảnh · tổng kết lướt nhanh "TỔNG KẾT 2026" · cảnh kết chibi + tên KTS.
