@@ -28,7 +28,7 @@ SHOTS = [
 _st = np.cumsum([0] + [x[1] for x in SHOTS])
 S0 = lambda i: _st[i] * BEAT  # thời điểm bắt đầu cảnh i
 # (file chữ, t0, t1, y tâm)
-TEXTS = [("hookB", 0.0, S0(2), 300), ("villa", S0(3), S0(5), 360),
+TEXTS = [("hookB", 0.0, S0(2), 330), ("villa", S0(3), S0(5), 360),
          ("inter", S0(5), S0(7), 350), ("rustic", S0(9), S0(10) + 1.0, 360), ("rustic2", S0(11), S0(13), 340)]
 PX, PY = 351, 1431  # đầu bút chạm bản vẽ
 CHIBI_ON = [(S0(3), S0(5)), (S0(9), S0(10) + 1.0)]
