@@ -40,3 +40,10 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Ưu tiên pop / funk / dance-pop **giọng trưởng** (kiểm tra bằng chroma key), 110–145 BPM, không lời. Bỏ intro nhẹ để beat chính vào từ 0s.
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
+
+## Video tổng hợp công trình (ảnh render kiến trúc) — KTS Lê Đăng Đại
+- Concept "Từ bản vẽ thành công trình thật": mỗi cảnh hiện nét bản vẽ xanh trước, ảnh thật "mọc" từ dưới lên kèm vệt sáng; cắt đúng nhịp nhạc.
+- **Hook: cho thấy kết quả đẹp nhất ngay khung đầu** (biệt thự đêm, zoom giật) → tua ngược thành bản vẽ → chibi KTS vẽ, bút chạm bản vẽ loé sáng → công trình mọc lên.
+- Dùng chibi 3D có sẵn trên Canva (project `kts-dai`: nhân vật `MAHdUHMBVM8`, cảnh ngồi vẽ `MAHdUPvK-Yo`) để giữ đồng nhất series.
+- **Dài ~30s** (bớt cảnh trùng góc), nhạc giọng trưởng sáng sủa, phần bùng nổ rơi đúng lúc công trình mọc lên.
+- Hiệu ứng âm thanh tự tạo (không bản quyền): whoosh khi tua ngược, ting khi bút chạm, shimmer khi công trình hiện ra.

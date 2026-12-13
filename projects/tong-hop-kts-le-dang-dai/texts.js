@@ -1,0 +1,19 @@
+const {chromium}=require('playwright');
+const F=process.argv[2], OUT=process.argv[3];
+const ff=(fam,pkg,file,w,st)=>['latin','vietnamese'].map(s=>`@font-face{font-family:'${fam}';font-weight:${w};font-style:${st};src:url(data:font/woff2;base64,${require('fs').readFileSync(F+'/_fontsource_'+pkg+'/package/files/'+file.replace('SUB',s)).toString('base64')})}`).join('\n');
+const css=ff('Fr','fraunces','fraunces-SUB-800-normal.woff2',800,'normal')+ff('Fr','fraunces','fraunces-SUB-700-italic.woff2',700,'italic')+ff('Fr','fraunces','fraunces-SUB-700-normal.woff2',700,'normal')+ff('BV','be-vietnam-pro','be-vietnam-pro-SUB-700-normal.woff2',700,'normal')+ff('BV','be-vietnam-pro','be-vietnam-pro-SUB-500-normal.woff2',500,'normal');
+const sh='text-shadow:0 4px 24px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6);';
+const T={
+ hook:`<div style="text-align:center;width:1000px;${sh}"><div style="font:italic 700 72px Fr;color:#fff">Từ một bản vẽ…</div><div style="font:800 112px/1.02 Fr;color:#f6d58e;margin-top:6px">thành biệt thự<br>thật 100%</div></div>`,
+ hookB:`<div style="text-align:center;width:1000px;${sh}"><div style="font:800 96px/1.0 Fr;color:#fff;white-space:nowrap">Căn biệt thự này…</div><div style="font:italic 700 66px Fr;color:#f6d58e;margin-top:10px">bắt đầu từ 1 nét bút</div></div>`,
+ villa:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 34px BV;letter-spacing:10px;color:#f6d58e">CÔNG TRÌNH 01</div><div style="font:800 104px/1.05 Fr;color:#fff">Villa<br>Thúy Đương</div><div style="font:italic 700 50px Fr;color:#fff;margin-top:10px">Tân cổ điển đương đại</div></div>`,
+ garden:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 34px BV;letter-spacing:10px;color:#f6d58e">SÂN VƯỜN</div><div style="font:italic 700 66px Fr;color:#fff">Tĩnh tại kiểu phương Đông</div></div>`,
+ rustic:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 34px BV;letter-spacing:10px;color:#f6d58e">CÔNG TRÌNH 02</div><div style="font:800 100px/1.05 Fr;color:#fff">Rustic<br>Neo-Classic</div><div style="font:italic 700 50px Fr;color:#fff;margin-top:10px">Tân cổ điển mộc mạc</div></div>`,
+ rustic2:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 34px BV;letter-spacing:10px;color:#f6d58e">HƠI THỞ ĐỒNG QUÊ CHÂU ÂU</div><div style="font:italic 700 62px/1.15 Fr;color:#fff">Vòm cong · tường đá · gỗ trầm</div></div>`,
+ inter:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 34px BV;letter-spacing:10px;color:#f6d58e">NỘI THẤT</div><div style="font:italic 700 62px/1.15 Fr;color:#fff">Tân cổ điển nhẹ nhàng<br>× <span style="font-family:'DejaVu Serif';font-size:.9em">Á</span> Đông hiện đại</div></div>`,
+ end:`<div style="width:1000px;text-align:center;${sh}"><div style="font:700 36px BV;letter-spacing:12px;color:#f6d58e">KIẾN TRÚC SƯ</div><div style="font:800 118px/1.0 Fr;color:#fff">Lê Đăng Đại</div><div style="width:220px;height:3px;background:#f6d58e;margin:30px auto"></div><div style="font:500 46px BV;color:#fff">Bạn thích không gian nào nhất?</div><div style="font:700 46px BV;color:#f6d58e;margin-top:8px">Bình luận cho mình biết ↓</div></div>`,
+};
+for(let i=1;i<=30;i++) T['bp'+i]=`<div style="font:700 30px BV;letter-spacing:6px;color:#bfe3ff;padding:10px 22px;border:2px solid #bfe3ff">BẢN VẼ · ${String(i).padStart(2,'0')}</div>`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:900}});
+for(const [k,h] of Object.entries(T)){await p.setContent((`<style>${css}body{margin:0;background:transparent}#w{display:inline-block;padding:30px 40px}</style><div id=w>${h}</div>`).normalize('NFC'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);await (await p.$('#w')).screenshot({path:`${OUT}/${k}.png`,omitBackground:true});}
+await b.close();})();
