@@ -209,7 +209,7 @@ for si, (name, nb, (p0, p1), (z0, z1), kind) in enumerate(SHOTS):
         if kind == "end":
             d = ease(t / 0.5) * 0.55
             fr = fr * (1 - d)
-            fr = over(fr, TX["end"], 760, ease((t - 0.25) / 0.35))
+            fr = over(fr, TX["end"], 720, ease((t - 0.25) / 0.35))
             fr = put(fr, CH_L, W / 2, H - 60, ease((t - 0.1) / 0.3), pop((t - 0.1) / 0.6))
             back = (t - (dur - 0.6)) / 0.6  # vòng lặp: quay về bản vẽ như khung đầu
             if back > 0:
