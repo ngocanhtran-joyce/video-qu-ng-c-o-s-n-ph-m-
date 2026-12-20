@@ -15,3 +15,9 @@ Thư mục ảnh: ảnh Thúy Đương ở gốc (`1.jpg`–`3.jpg` mặt tiền
 Âm thanh: `python3 -I sfx.py sfx.wav 59.77 0.85:0 2.70:1 5.0:2 23.75:3 24.8:2 48.3:3 55.8:2`; nhạc #837 từ 3.04s, fade out 2s cuối.
 Cấu trúc: hook tua ngược + chibi (0–6,6s) · Villa Thúy Đương 11 cảnh · La Cerise Dalat Villas 15 cảnh · tổng kết lướt nhanh "TỔNG KẾT 2026" · cảnh kết chibi + tên KTS.
 Cảnh kết có hotline 0971 111 315.
+
+## Bản 60s, 5 công trình (theo cấu trúc chủ kênh)
+0–10s hook 2026/2027 · 10–40s: Villa Thúy Đương, Ms.Trinh – La Cerise Dalat Villas, Amy House, Ốm Sữa, Nha khoa Tâm Saigon Đức Trọng · 40–52s chào đón 2027 + chibi Tết (Canva MAHdVaCxRD0) · 52–60s KTS Lê Đăng Đại – Công ty KTGroup – Hotline 0971.11.13.15 (chibi văn phòng MAHdVaWMqmg).
+Ảnh: thư mục thuyduong/ rustic/ amy/ omsua/ nhakhoa/ (đã loại 3 ảnh Amy lẫn trong file Thúy Đương).
+`python3 -I render_60s_5ct.py <ảnh> <txt> silent.mp4 cut.png scene.png 0.5108 tet.png office.png`
+Âm thanh: `python3 -I sfx.py sfx.wav 59.77 0.85:0 2.70:1 5.0:2 9.97:3 16.61:3 22.74:3 28.35:3 33.97:3 40.4:2 51.2:2`
