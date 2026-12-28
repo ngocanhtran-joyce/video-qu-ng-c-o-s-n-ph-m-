@@ -4,6 +4,7 @@
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
+| keo-cuoi-nam | Keo hoá chất cuối năm — bảng 25 ô nỗi lo của chủ doanh nghiệp | Chờ chủ kênh duyệt bản 1 | projects/keo-cuoi-nam/script.md | Chữ + nhạc, không voice; dùng lại cảnh quay của video keo |
 
 ## Nhật ký việc
 | Ngày | Agent | Việc |
@@ -13,3 +14,4 @@
 | 23/11/2026 | dung-video | Thêm nhạc nền Daylight Robbery (Mixkit, miễn phí bản quyền) — beat hip-hop 117 BPM, tự giảm khi có giọng |
 | 23/11/2026 | dung-video | Đổi nhạc nền sang Happy Home (Mixkit, pop vui giọng trưởng 144 BPM) theo góp ý "nhạc rùng rợn" |
 | 23/11/2026 | dung-video | Chủ kênh chọn thử nhạc Marcus (Mixkit, funk giọng trưởng 108 BPM) |
+| 28/12/2026 | dung-video | Dựng video keo cuối năm (39,4s) theo reel mẫu chủ kênh gửi: bảng ô 5×5, 15 cảnh cắt theo nhịp nhạc Marcus 108 BPM; QA 0/389 khung che mặt |
