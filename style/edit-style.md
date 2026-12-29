@@ -9,6 +9,7 @@
 - **Không khung hình nào để đồ hoạ / phụ đề che mặt người**: chạy `python3 pipeline/faces.py work/<slug>/base.mp4 work/<slug>/faces.json`
   sau bước `seg`; trong `graphics.py` đặt danh sách cảnh có người thật (`PEOPLE`) và để code tự dời thẻ/phụ đề né vùng mặt
   (xem `projects/keo/graphics.py`). Kiểm tra lại bằng `pipeline/check_faces.py` trước khi giao.
+- **Không dùng lại cảnh quay của video vừa đăng gần đây**: đổi sang source khác, không lấy đoạn có chữ chèn sẵn.
 - Video quảng cáo sản phẩm: được sắp cảnh theo nội dung lời nói (không bắt buộc theo thứ tự quay); chèn ảnh sản phẩm
   tách nền từ chính cảnh quay (không dùng ảnh trên mạng có watermark/hotline của bên khác).
 
