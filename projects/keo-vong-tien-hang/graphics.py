@@ -9,14 +9,17 @@ def ff(fam, pkg, w, style="normal"):
 fonts = ff("Osw", "oswald", 700) + ff("Be", "be-vietnam-pro", 600) + ff("Be", "be-vietnam-pro", 700) + ff("Be", "be-vietnam-pro", 800) + ff("Fr", "fraunces", 600, "italic")
 C = 60 / 108
 TRAM = [  # x, y trên bản đồ, phách tới trạm, tên, chỗ hay kẹt, câu hỏi, icon
- (225, 1075, 10, "Nhập hàng", "Số lượng Tết", "Khách cần bao nhiêu hàng Tết?", "<path d='M8 20h32v22H8zM8 20l5-8h22l5 8M24 3v24M17 20l7 8 7-8'/>"),
+ (225, 1075, 10, "Nhập hàng", "Đặt nhà máy", "Đặt sản xuất trước cho kịp", "<path d='M8 20h32v22H8zM8 20l5-8h22l5 8M24 3v24M17 20l7 8 7-8'/>"),
  (540, 1075, 15, "Tồn kho", "Hạn cũ đi trước", "Hạn cũ đi trước, hạn mới đi sau", "<path d='M5 43V17L24 6l19 11v26M13 43V25h22v18M13 34h22M24 25v18'/>"),
- (855, 1075, 19, "Chốt đơn", "Màu chạy nhất", "Màu nào hay đi nhiều?", "<path d='M11 8h26v35H11zM18 5h12v7H18zM17 27l5 6 10-12'/>"),
- (740, 1435, 24, "Giao hàng", "Xe ách tắc", "Mùa Tết xe dễ ách tắc", "<path d='M3 11h26v23H3zM29 19h9l7 8v7H29z'/><circle cx=13 cy=36 r=4.5 /><circle cx=36 cy=36 r=4.5 />"),
+ (855, 1075, 19, "Chốt đơn", "Toàn đơn gấp", "Khách sỉ, khách thi công đơn gấp", "<path d='M11 8h26v35H11zM18 5h12v7H18zM17 27l5 6 10-12'/>"),
+ (740, 1435, 24, "Giao hàng", "Xe dễ kẹt", "Tết xe dễ kẹt", "<path d='M3 11h26v23H3zM29 19h9l7 8v7H29z'/><circle cx=13 cy=36 r=4.5 /><circle cx=36 cy=36 r=4.5 />"),
  (340, 1435, 28, "Công nợ", "Đối chiếu + quà", "Đối chiếu sổ, tặng quà tích lũy", "<circle cx=24 cy=24 r=20 /><path d='M29 11v20M24 15h10M17 37h15'/><circle cx=23 cy=25.5 r=5.7 />")]
-HOI = [(37, 46, 0, "Hỏi khách <b>cần bao nhiêu</b><br>để <b>nhập hàng Tết sớm</b>", "Mùa Tết, sản xuất và vận chuyển dễ ách tắc"),
-       (46, 55, 1, "<b>Hạn cũ đi trước</b><br>Hạn mới đi sau<br><b>Màu hay đi</b> thì trữ nhiều", "Soát kho trước khi nhập thêm"),
-       (55, 64, 4, "<b>Đối chiếu công nợ</b><br><b>Tặng quà tích lũy</b><br>cả năm cho khách", "Khép sổ đẹp với khách trước Tết")]
+HOI = [(37, 41, 0, "<b>Mã nào, màu nào</b> đi nhiều?<br><b>Hàng nào</b> đang thịnh hành?", "Xem xu hướng cuối năm để đặt hàng"),
+       (41, 46, 0, "<b>Đặt nhà máy</b><br>sản xuất trước cho kịp", "Xem xu hướng cuối năm để đặt hàng"),
+       (46, 50, 3, "<b>Tết xe dễ kẹt</b><br>Công trình dồn dập", "Càng sát Tết càng phải giao sớm"),
+       (50, 55, 3, "Khách sỉ, khách thi công<br><b>toàn đơn gấp</b>", "Càng sát Tết càng phải giao sớm"),
+       (55, 59, 4, "<b>Đối chiếu công nợ</b><br>rõ ràng với khách", "Khép sổ đẹp với khách trước Tết"),
+       (59, 64, 4, "<b>Tặng quà tích lũy</b><br>cả năm cho khách", "Khép sổ đẹp với khách trước Tết")]
 data = json.dumps(dict(C=C, T=TRAM, H=HOI), ensure_ascii=False)
 html = """<!doctype html><meta charset=utf-8><style>__F__
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Be;color:#fff;background:transparent}
@@ -51,7 +54,7 @@ html = """<!doctype html><meta charset=utf-8><style>__F__
 <div id=out><div class=a style="top:1100px;font:700 78px/1.3 Osw">DOANH NGHIỆP ANH CHỊ</div><div class=a style="top:1208px;font:700 122px/1.3 Osw"><span class=bar>KẸT Ở TRẠM MẤY?</span></div>
 <div class="a sb" style="top:1430px;font-size:46px;color:#fff">Bình luận số trạm, từ 1 tới 5 nha!</div></div>
 <script>const D=__D__,C=D.C,$=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},mx=(a,b,k)=>a+(b-a)*k;
-const pa=$('p1'),L=pa.getTotalLength(),RED=[0,1,4];
+const pa=$('p1'),L=pa.getTotalLength(),RED=[0,3,4];
 const mk=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;$('ns').append(d);return d};
 const N=D.T.map((t,i)=>{let b=0,bd=1e9;for(let l=0;l<L*.9;l+=2){const p=pa.getPointAtLength(l),d=Math.hypot(p.x-t[0],p.y-t[1]);if(d<bd){bd=d;b=l}}
  return{t,l:b,n:mk('n','<svg viewBox="0 0 48 48">'+t[6]+'</svg>'),s:mk('so',i+1),m:mk('nm',t[3]),g:mk('tg','<span>'+t[4]+'</span>')}});
@@ -59,7 +62,7 @@ for(const p of['p1','p2','p3'])if(p!='p3')$(p).style.strokeDasharray=L;
 window.setT=t=>{const b=t/C+1e-6,hook=b<5,out=b>=64,h=D.H.find(x=>b>=x[0]&&b<x[1]),z=!hook&&!out;
  $('hook').style.display=hook?'':'none';$('out').style.display=out?'':'none';$('g2').style.display=z?'none':'';$('g1').style.display=$('hd').style.display=$('map').style.display=z?'':'none';$('out').style.opacity=e((b-64)/.7);$('q').style.display=h?'':'none';if(!z)return;
  let T,s,b0,cur=-1;D.T.forEach((x,i)=>{if(b>=x[2])cur=i});
- if(h){T='TRẠM '+(h[2]+1)+': '+D.T[h[2]][3].toUpperCase();s=h[4];b0=h[0]}
+ if(h){T='TRẠM '+(h[2]+1)+': '+D.T[h[2]][3].toUpperCase();s=h[4];b0=D.H.find(x=>x[2]==h[2])[0]}
  else if(b>=32){T='KẸT 1 TRẠM, CẢ VÒNG CHẬM LẠI';s='Lo sớm 3 trạm này trước Tết';b0=32}
  else if(cur>=0){T='TRẠM '+(cur+1)+': '+D.T[cur][3].toUpperCase();s=D.T[cur][5];b0=D.T[cur][2]}
  else{T='MỘT VÒNG TIỀN RA, TIỀN VỀ';s='Doanh nghiệp thương mại sống nhờ vòng này';b0=5}
@@ -74,6 +77,6 @@ window.setT=t=>{const b=t/C+1e-6,hook=b<5,out=b>=64,h=D.H.find(x=>b>=x[0]&&b<x[1
    q=o.s.style;q.left=x+r*.5+'px';q.top=y-r-10+'px';q.opacity=pop;
    q=o.m.style;q.left=x-150+'px';q.top=y+mx(62,act?64:50,m)+'px';q.opacity=pop*dim;q.fontSize=mx(36,act?34:27,m)+'px';
    o.g.className='tg'+(red?' r':'');q=o.g.style;q.left=x-150+'px';q.top=y+108+'px';const k=e((b-o.t[2]-.6)/.5);q.opacity=k*(1-m);q.transform='scale('+(.7+.3*k)+')'});
- if(h){const k=e((b-h[0]-.2)/.7);$('q').style.opacity=k;$('q').style.transform='translateY('+(1-k)*60+'px)';$('qt').innerHTML=h[3]}
+ if(h){const k=e((b-h[0]-.05)/.45);$('q').style.opacity=k;$('q').style.transform='translateY('+(1-k)*60+'px)';$('qt').innerHTML=h[3]}
 };setT(0)</script>"""
 open(sys.argv[1], "w").write(html.replace("__F__", fonts).replace("__D__", data))

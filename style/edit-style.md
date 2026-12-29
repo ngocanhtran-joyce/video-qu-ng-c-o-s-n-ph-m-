@@ -44,3 +44,4 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Ưu tiên pop / funk / dance-pop **giọng trưởng** (kiểm tra bằng chroma key), 110–145 BPM, không lời. Bỏ intro nhẹ để beat chính vào từ 0s.
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
+- **Giọng đọc:** chủ kênh không ưng giọng máy (đã thử 4 giọng nữ miền Nam, 29/12/2026). Dùng giọng thật của chủ kênh, hoặc chữ + nhạc.
