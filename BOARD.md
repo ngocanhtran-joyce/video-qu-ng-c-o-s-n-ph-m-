@@ -4,7 +4,7 @@
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
-| keo-cuoi-nam | Keo hoá chất cuối năm — bảng 25 ô nỗi lo của chủ doanh nghiệp | Chờ chủ kênh duyệt bản 4 | projects/keo-cuoi-nam/script.md | Chữ + nhạc, không voice; cảnh từ thư mục 23.2.26, 2.3.26, 16.3.2026, 05.04.2026 |
+| keo-cuoi-nam | Keo hoá chất cuối năm — bảng 25 ô nỗi lo của chủ doanh nghiệp | Có bản 4 (8 thùng việc) và bản 5 (vòng tiền – hàng, projects/keo-vong-tien-hang); chờ chủ kênh chọn | projects/keo-cuoi-nam/script.md | Chữ + nhạc, không voice; cảnh từ thư mục 23.2.26, 2.3.26, 16.3.2026, 05.04.2026 |
 
 ## Nhật ký việc
 | Ngày | Agent | Việc |
@@ -18,3 +18,4 @@
 | 29/12/2026 | dung-video | Video keo cuối năm bản 2: thay toàn bộ 15 cảnh bằng source mới chủ kênh gửi (chữ, nội dung, nhạc giữ nguyên); QA 0/334 mặt bị che |
 | 29/12/2026 | dung-video | Video keo cuối năm bản 3: đổi sang ý "8 thùng việc" trên kệ kho cho khác video tham khảo, trang điểm cho chủ kênh; QA 0/335 mặt bị che |
 | 29/12/2026 | dung-video | Video keo cuối năm bản 4: cảnh kết đổi sang ảnh áo trắng váy đen trong kho, đoạn công nợ dùng ảnh soát sổ sách; không dùng cảnh đếm tiền; QA 0/336 mặt bị che |
+| 29/12/2026 | dung-video | Video keo cuối năm bản 5: ý mới "vòng tiền – hàng" 5 trạm, nhìn tổng thể cho chủ doanh nghiệp thương mại; QA 0/348 mặt bị che |
