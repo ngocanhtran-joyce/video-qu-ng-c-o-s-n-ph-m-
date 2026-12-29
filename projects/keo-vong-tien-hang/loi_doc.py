@@ -1,13 +1,16 @@
-"""Lời đọc theo từng đoạn: (phách bắt đầu, phách kết thúc, câu đọc). 1 phách = 60/108 giây."""
-LOI = [(0, 5, "Bán keo cả năm, tiền nằm ở đâu?"),
+"""Lời đọc khớp bản 9, chủ kênh tự thu: (phách bắt đầu, phách kết thúc, câu đọc). 1 phách = 60/108 giây."""
+LOI = [(0, 5, "Bán keo cả năm, mà tiền nằm ở đâu?"),
        (5, 10, "Làm thương mại là một vòng tiền ra, tiền về."),
-       (10, 15, "Nhập hàng: khách cần bao nhiêu hàng Tết?"),
+       (10, 15, "Nhập hàng: đặt nhà máy trước cho kịp."),
        (15, 19, "Tồn kho: hạn cũ đi trước."),
-       (19, 24, "Chốt đơn: màu nào hay đi nhiều?"),
+       (19, 24, "Chốt đơn: khách sỉ, khách thi công toàn đơn gấp."),
        (24, 28, "Giao hàng: Tết xe dễ kẹt."),
        (28, 32, "Công nợ: đối chiếu, tặng quà."),
        (32, 37, "Kẹt một trạm là cả vòng chậm lại."),
-       (37, 46, "Hỏi khách cần bao nhiêu để nhập sớm, vì Tết sản xuất, vận chuyển dễ ách tắc."),
-       (46, 55, "Hạn cũ đi trước, hạn mới đi sau. Màu nào hay đi thì trữ nhiều."),
-       (55, 64, "Công nợ thì đối chiếu rõ ràng, rồi tặng quà tích lũy cả năm cho khách."),
+       (37, 41, "Coi mã nào, màu nào đang đi nhiều,"),
+       (41, 46, "rồi đặt nhà máy sản xuất trước cho kịp."),
+       (46, 50, "Tết xe dễ kẹt, công trình dồn dập,"),
+       (50, 55, "đơn nào cũng gấp, nên lo giao sớm."),
+       (55, 59, "Công nợ thì đối chiếu rõ ràng,"),
+       (59, 64, "rồi tặng quà tích lũy cả năm cho khách."),
        (64, 71, "Anh chị đang kẹt ở trạm mấy? Bình luận cho em biết nha!")]
