@@ -25,5 +25,5 @@ Cảnh kết có hotline 0971 111 315.
 ## Bản 90s · 6 công trình · có voice (29/12/2026)
 - Tách công trình 02 cũ thành 2 công trình: 02 La Cerise Dalat Villas, 03 Nhà Ms.Trinh. Thứ tự sau đó: 04 Amy House, 05 Ốm Sữa, 06 Nha khoa.
 - Dựng: `render_90s_6_cong_trinh.py`, chữ: `texts.js`.
-- Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0, được dùng thương mại), giọng có sẵn "Adam" (nam miền Nam). Lời đọc + mốc giây: `voice_lines.json`, tạo bằng `voice_gen.py`.
+- Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0, được dùng thương mại), giọng có sẵn "Thái Sơn" (nam miền Nam, chủ kênh chọn 29/12; chạy: `voice_gen.py voice_lines.json <thư mục> "Thái Sơn"`). Lời đọc + mốc giây: `voice_lines.json`, tạo bằng `voice_gen.py`.
 - Nhạc nền tự hạ khi có lời (sidechaincompress).
