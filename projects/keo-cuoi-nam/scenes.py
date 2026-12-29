@@ -12,13 +12,13 @@ S = [(5, "office", 3.5, 1, 1.02, 1.12, 250, 940, 560),     # hook: ngồi làm v
      (4, "driver", 45.6, 1, 1.18, 1.28, 390, 800, 380),    #     bốc hàng cùng anh em
      (4, "carry", 6.35, 1, 1.08, 1.00, 490, 760, 540),      #     trên xe, trước bảng hiệu
      (5, "office", 6.6, 1, 1.00, 1.12, 240, 930, 350),     # B4: ngồi nghĩ
-     (4, "kho", 73.0, 1, 1.95, 1.75, 545, 1053, 390),      # A: ghi sổ đại lý / công nợ
+     (4, "soso", 0, 1, 1.00, 1.09, 728, 330, 330),         # A: ảnh soát sổ sách, giấy tờ
      (5, "office", 0.2, 1, 1.12, 1.02, 270, 915, 350),
      (4, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 390),      # B: kiểm tồn kho
      (5, "dgp", 12.3, 1, 1.45, 1.30, 640, 760, 350),       #    soát nhãn từng thùng
      (4, "driver", 0.1, .62, 1.20, 1.32, 580, 950, 390),   # C: lái xe giao hàng
      (5, "load67", 1.3, 1, 1.10, 1.00, 500, 520, 310),     #    xếp hàng lên xe
-     (7, "gluehand", 41.3, 1, 1.10, 1.25, 590, 940, 580)]  # kết: cười, giơ ngón cái
+     (7, "anhao", 0, 1, 1.00, 1.14, 540, 421, 421)]       # kết: ảnh áo trắng váy đen, cười
 BG = (32, 20, 11)  # BGR nền tối
 CW, CH = 1620, 2880
 cuts = [0]
@@ -26,12 +26,20 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
-NON = {1, 5, 8, 10}; BO = {12}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
+ANH = {"soso": (1584, 2102, 2700), "anhao": (1175, 2334, 1900)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
+NON = {1, 5, 10}; BO = {12}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
 SANG = {5: .85, 12: .74, 13: .76}  # cảnh tối: nâng sáng (gamma)
 
 def cut(i):
     _, f, ss, sp = S[i][:4]; n = F[i + 1] - F[i]; out = f"{sys.argv[2]}/{i+1:02d}_{f}_{ss}_{sp}.mp4"
     if os.path.exists(out): return out
+    if f in ANH:
+        import pillow_heif; from PIL import Image, ImageOps; pillow_heif.register_heif_opener()
+        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}.heic")).convert("RGB")
+        k = Image.new("RGB", (w, w * 16 // 9), BG[::-1]); k.paste(a, (-x, -y)); k.resize((CW, CH), Image.LANCZOS).save(out + ".png")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-r", "30", "-i", out + ".png", "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
+            "-frames:v", str(n), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", out + ".tmp.mp4"], check=True)
+        os.rename(out + ".tmp.mp4", out); return out
     src = f"{sys.argv[1]}/{f}.mov"
     tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer", "-of", "csv=p=0", src], capture_output=True, text=True).stdout
     hdr = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv," if "arib" in tr else ""
@@ -43,8 +51,10 @@ def cut(i):
 def render(i):
     z0, z1, fx, fy, ty = S[i][4:]; n = F[i + 1] - F[i]; g = cut(i); mk = f"{sys.argv[2]}_mk/{os.path.basename(g)}"  # bản đã trang điểm (pipeline/makeup.py)
     c = cv2.VideoCapture(mk if os.path.exists(mk) else g); lut = np.uint8(255 * (np.arange(256) / 255) ** SANG.get(i, 1) + .5); out = []; im = None; got = 0
+    anh = S[i][1] in ANH                                # ảnh tĩnh: dùng 1 khung giữa cho khỏi nhấp nháy
+    if anh: c.set(cv2.CAP_PROP_POS_FRAMES, n // 2); im = c.read()[1]; got = n
     for k in range(n):
-        ok, a = c.read()
+        ok, a = (False, None) if anh else c.read()
         if ok: im = cv2.LUT(a, lut); got += 1
         z = z0 + (z1 - z0) * (1 - (1 - k / n) ** 2)
         ox = min(0, max(1080 - 1080 * z, 540 - fx * z)); oy = min(0, ty - fy * z); q = z * 1080 / CW

@@ -11,6 +11,7 @@
   (xem `projects/keo/graphics.py`). Kiểm tra lại bằng `pipeline/check_faces.py` trước khi giao.
 - **Tham khảo kênh khác thì chỉ lấy ý**: tự đổi cấu trúc, câu chữ, hình minh hoạ và màu cho khác hẳn, đừng chỉ thay chữ vào khung của họ.
 - **Trang điểm cho chủ kênh khi chủ kênh yêu cầu** (`pipeline/makeup.py`): mịn và sáng da, má hồng, son, viền mắt, giữ tự nhiên; không đổi hình dáng mặt/người.
+- **Không dùng cảnh đếm tiền.**
 - **Không dùng lại cảnh quay của video vừa đăng gần đây**: đổi sang source khác, không lấy đoạn có chữ chèn sẵn.
 - Video quảng cáo sản phẩm: được sắp cảnh theo nội dung lời nói (không bắt buộc theo thứ tự quay); chèn ảnh sản phẩm
   tách nền từ chính cảnh quay (không dùng ảnh trên mạng có watermark/hotline của bên khác).
