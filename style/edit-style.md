@@ -20,7 +20,7 @@
 - **Cảnh theo thứ tự thời gian quay** (xem `creation_time` bằng ffprobe): chạy hết clip này rồi mới sang clip khác,
   **không cắt xen kẽ**, không quay lại clip cũ. Chỉ cắt ở ranh giới câu (lấy từ `transcript.json`); bỏ bớt phần đầu/cuối clip nếu dư.
 - Mỗi clip zoom chậm 7% suốt đoạn cho đỡ tĩnh.
-
+**Mặc định không làm đẹp mặt, không chỉnh dáng.** Chỉ trang điểm nhẹ khi chủ kênh yêu cầu (`pipeline/makeup.py`); vẫn không bóp mặt, không chỉnh dáng (đã thử, kết quả không đẹp).
 ## Màu
 **Không làm đẹp mặt / chỉnh dáng tự động** (đã thử, kết quả không đẹp). Chủ kênh tự chỉnh source trước khi up nếu cần.
 Toàn khung chỉ chỉnh nhẹ: brightness +0.015, saturation 1.06, contrast 1.03.
