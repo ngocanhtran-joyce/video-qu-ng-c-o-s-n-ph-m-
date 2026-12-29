@@ -1,0 +1,10 @@
+{
+  "title": "Người phụ nữ có tất cả — reel theo nhịp nhạc",
+  "source_folder": "16k_JfKlFoOHnq1zUzquo2UW6zXvPtcKx",
+  "voice": null,
+  "mau": "https://www.facebook.com/reel/2121887575101105/",
+  "music": {"name": "Marcus", "source": "Mixkit (Stock Music Free License)", "url": "https://assets.mixkit.co/music/850/850.mp3", "start": 40.519, "bpm": 108},
+  "font": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf",
+  "tach_nen": "https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx",
+  "src": "ảnh studio số file 05xx–07xx trong thư mục nguồn lưu thành src/<4 số cuối>.jpg; clip IMG_6733, IMG_6762 thành src/6733.mov, src/6762.mov"
+}

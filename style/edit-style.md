@@ -40,3 +40,9 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Ưu tiên pop / funk / dance-pop **giọng trưởng** (kiểm tra bằng chroma key), 110–145 BPM, không lời. Bỏ intro nhẹ để beat chính vào từ 0s.
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
+
+## Reel không voice, kiểu sang trọng (mẫu: `projects/nguoi-phu-nu/build.py`)
+- **Không phủ lớp đen lên hình** (chủ kênh chê "đen thui lui xấu quá"). Tách người khỏi nền: nền hạ xuống nâu ấm có quầng sáng, da / trang sức / áo trắng giữ sáng.
+- Cắt đúng phách nhạc: đầu 0,8s/cảnh, nhanh dần, chuỗi chớp 0,14s/cảnh, rồi giữ chân dung ~2s ở cuối.
+- Xen chân dung với cận chi tiết cắt từ ảnh studio (tay + vòng ngọc, nhẫn, khuy vàng, giày đính đá, ghế da). Không dùng cảnh kho hàng / sàn nhà.
+- Chữ trắng Be Vietnam Pro SemiBold 78–92px, căn giữa ngang ngực (y≈1270), bóng mềm, không che mặt.
