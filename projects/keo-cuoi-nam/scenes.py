@@ -26,6 +26,9 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
+NON = {1, 5, 8, 10}; BO = {12}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
+SANG = {5: .85, 12: .74, 13: .76}  # cảnh tối: nâng sáng (gamma)
+
 def cut(i):
     _, f, ss, sp = S[i][:4]; n = F[i + 1] - F[i]; out = f"{sys.argv[2]}/{i+1:02d}_{f}_{ss}_{sp}.mp4"
     if os.path.exists(out): return out
@@ -38,17 +41,22 @@ def cut(i):
     os.rename(out + ".tmp.mp4", out); return out
 
 def render(i):
-    z0, z1, fx, fy, ty = S[i][4:]; n = F[i + 1] - F[i]; c = cv2.VideoCapture(cut(i)); out = []; im = None; got = 0
+    z0, z1, fx, fy, ty = S[i][4:]; n = F[i + 1] - F[i]; g = cut(i); mk = f"{sys.argv[2]}_mk/{os.path.basename(g)}"  # bản đã trang điểm (pipeline/makeup.py)
+    c = cv2.VideoCapture(mk if os.path.exists(mk) else g); lut = np.uint8(255 * (np.arange(256) / 255) ** SANG.get(i, 1) + .5); out = []; im = None; got = 0
     for k in range(n):
         ok, a = c.read()
-        if ok: im = a; got += 1
+        if ok: im = cv2.LUT(a, lut); got += 1
         z = z0 + (z1 - z0) * (1 - (1 - k / n) ** 2)
         ox = min(0, max(1080 - 1080 * z, 540 - fx * z)); oy = min(0, ty - fy * z); q = z * 1080 / CW
         out.append(cv2.warpAffine(im, np.float32([[q, 0, ox], [0, q, oy]]), (1080, 1920), flags=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC, borderValue=BG).tobytes())
     print(f"cảnh {i+1:02d} {S[i][1]}: {got}/{n} khung", flush=True)
     return b"".join(out)
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[3] == "list":  # danh sách cảnh cho makeup.py
+    os.makedirs(sys.argv[2], exist_ok=True)
+    for i in range(len(S)):
+        if i not in BO: print(cut(i), S[i][6], S[i][7], *([1, "non"] if i in NON else []))
+elif __name__ == "__main__":
     os.makedirs(sys.argv[2], exist_ok=True)
     e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1080x1920", "-r", "30", "-i", "-",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", sys.argv[3]], stdin=subprocess.PIPE)

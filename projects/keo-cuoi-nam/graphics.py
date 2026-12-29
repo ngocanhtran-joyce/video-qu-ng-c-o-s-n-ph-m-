@@ -1,4 +1,4 @@
-"""Lớp đồ hoạ bảng ô 5x5.  python3 graphics.py <overlay.html>"""
+"""Lớp đồ hoạ "8 thùng việc" trên kệ kho.  python3 graphics.py <overlay.html>"""
 import glob, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 def ff(fam, pkg, w, style="normal"):
@@ -8,72 +8,58 @@ def ff(fam, pkg, w, style="normal"):
         for p in glob.glob(f"{ROOT}/.cache/fonts/_fontsource_{pkg}/package/files/{pkg}-{sub}-{w}-{style}.woff2"))
 fonts = ff("Osw", "oswald", 700) + ff("Be", "be-vietnam-pro", 600) + ff("Be", "be-vietnam-pro", 700) + ff("Be", "be-vietnam-pro", 800) + ff("Fr", "fraunces", 600, "italic")
 C = 60 / 108
-GRID = [["Nhà thầu", "Đại lý", "Chốt sổ cuối năm", "Nhà cung cấp", "Trước 23 tháng Chạp"],
-        ["Khách nợ cũ", "Công nợ", "Dòng tiền", "Giá nhập", "Công trình chạy Tết"],
-        ["Cửa hàng VLXD", "Tồn kho", "KEO<br>CUỐI NĂM", "Giao hàng", "Xe nghỉ Tết"],
-        ["Thợ nhôm kính", "Hạn sử dụng", "Khách sỉ", "Thưởng Tết", "Kho nghỉ Tết"],
-        ["Khách mới", "Đơn gấp", "Khách tỉnh xa", "Nhân viên", "Mở hàng đầu năm"]]
-inner = [(1,1),(1,2),(1,3),(2,3),(3,3),(3,2),(3,1),(2,1)]
-who = [(0,0),(0,1),(0,3),(1,0),(2,0),(3,0),(4,0),(4,2),(4,3)]
-when = [(0,2),(0,4),(1,4),(2,4),(3,4),(4,4),(4,1)]
-T0 = {(2,2): 5.8 * C}
-for i, c in enumerate(inner): T0[c] = (10.7 + i * .8) * C
-for i, c in enumerate(who): T0[c] = (20 + i * .6) * C
-for i, c in enumerate(when): T0[c] = (26 + i * .6) * C
-cells = [{"r": r, "c": c, "t": T0[(r, c)], "h": GRID[r][c]} for r in range(5) for c in range(5)]
-Hd = [  # t0, t1 (phách), nhãn, tiêu đề, dòng phụ
- (5,10,"BƯỚC 1","GHI CHỦ ĐỀ VÀO Ô GIỮA",""), (10,19,"BƯỚC 2","ĐIỀN 8 Ô SÁT BÊN","Chủ doanh nghiệp đang lo gì?"),
- (19,25.7,"BƯỚC 3","ĐIỀN TIẾP VÒNG NGOÀI","Việc đó liên quan tới ai?"), (25.7,32,"BƯỚC 3","ĐIỀN TIẾP VÒNG NGOÀI","Vướng khi nào, dịp nào?"),
- (32,37,"BƯỚC 4","KHOANH 2 Ô ĐANG KẸT NHẤT","= 1 việc cần làm ngay"),
- (37,46,"VÍ DỤ A","ĐẠI LÝ + CÔNG NỢ",""), (46,55,"VÍ DỤ B","TỒN KHO + HẠN SỬ DỤNG",""), (55,64,"VÍ DỤ C","GIAO HÀNG + XE NGHỈ TẾT","")]
-Ex = [(37,46,"A",(0,1),(1,1),"<b>Bán thêm đơn mới</b><br>hay <b>thu nợ cũ</b><br>trước Tết?"),
-      (46,55,"B",(2,1),(3,1),"Thùng keo nào<br><b>sắp hết hạn</b><br>cần đẩy trước?"),
-      (55,64,"C",(2,3),(2,4),"<b>Chốt đơn ngày nào</b><br>để keo tới công trình<br><b>kịp trước Tết?</b>")]
-data = json.dumps(dict(C=C, cells=cells, Hd=Hd, Ex=Ex), ensure_ascii=False)
+VIEC = ["Dòng tiền", "Công nợ", "Giá nhập", "Khách sỉ", "Tồn kho", "Thưởng Tết", "Giao hàng", "Nhân viên"]
+CHON = [(1, 20.5, "Nợ cũ chưa thu"), (4, 24.5, "Keo sắp hết hạn sử dụng"), (6, 28.5, "Xe sắp nghỉ Tết")]  # (thùng, phách, lý do)
+HOI = [(37, 46, "THU CÔNG NỢ", "Bán thêm đơn mới<br>hay <b>thu nợ cũ</b><br>trước Tết?"),
+       (46, 55, "SOÁT TỒN KHO", "Thùng keo nào<br><b>sắp hết hạn</b><br>cần đẩy trước?"),
+       (55, 64, "CHỐT GIAO HÀNG", "<b>Chốt đơn ngày nào</b><br>để keo tới công trình<br>kịp trước Tết?")]
+data = json.dumps(dict(C=C, V=VIEC, K=CHON, H=HOI), ensure_ascii=False)
 html = """<!doctype html><meta charset=utf-8><style>__F__
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Be;color:#fff;background:transparent}
 .a{position:absolute;left:0;width:1080px;text-align:center}
 #g1,#g2{position:absolute;inset:0}
 #g1{background:linear-gradient(transparent 670px,rgba(11,20,32,.78) 810px,rgba(11,20,32,.97) 960px,#0b1420 1080px)}
 #g2{background:linear-gradient(transparent 760px,rgba(11,20,32,.72) 1060px,rgba(11,20,32,.95) 1400px,#0b1420 1560px)}
-.pill{display:inline-block;background:#ffa51f;color:#0b1420;font-weight:800;font-size:32px;padding:5px 26px 7px;border-radius:40px}
-.tt{font:700 70px/1.3 Osw}.sb{font-weight:600;font-size:36px;color:#e6ebf2}
-.cell{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid rgba(255,255,255,.32);background:rgba(255,255,255,.07);font-weight:600;line-height:1.2}
-.mid{background:#ffa51f;color:#0b1420;font-weight:800;border-color:#ffa51f}
-#box{position:absolute;border:6px solid #fff;border-radius:18px}
-#bl{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffa51f;color:#0b1420;font-weight:800;font-size:32px;line-height:50px;text-align:center}
-.q{font-weight:700;font-size:66px;line-height:1.55}.q b{background:#ffa51f;color:#0b1420;font-weight:800;border-radius:12px;padding:0 18px 4px}
+.tt{font:700 74px/1.3 Osw}.sb{font-weight:700;font-size:40px;color:#9fd0ff}
+.bar{display:inline-block;background:#1769d6;border-radius:14px;padding:0 34px 10px}
+.ke{position:absolute;left:34px;width:1012px;height:20px;border-radius:5px;background:linear-gradient(#2fa65a,#1c7a3e)}
+.cot{position:absolute;top:975px;width:20px;height:625px;border-radius:5px;background:linear-gradient(90deg,#f08a24,#c96a10)}
+.th{position:absolute;border-radius:8px;background:linear-gradient(160deg,#d9a86c,#bd8748);box-shadow:inset 0 0 0 3px rgba(90,55,15,.35),0 8px 18px rgba(0,0,0,.35)}
+.th:before{content:'';position:absolute;left:43%;width:14%;top:0;height:27%;background:rgba(255,240,205,.6)}
+.nh{position:absolute;left:7%;right:7%;top:36%;bottom:13%;background:#fff;border-radius:7px;color:#0d2f66;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.15;font-size:34px}
+.so{position:absolute;border-radius:50%;background:#e5352b;color:#fff;font-weight:800;text-align:center;border:5px solid #fff}
+#q{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#to{left:90px;top:965px;width:900px;height:590px}#to .nh{top:21%;bottom:8%;left:5%;right:5%;font-size:66px;line-height:1.42;font-weight:700}#to:before{height:15%}
+#to b{color:#e5352b;font-weight:800}
 </style><div id=g1></div><div id=g2></div>
-<div id=hook><div class=a style="top:992px;font:italic 600 62px/1.2 Fr">Cuối năm, chủ doanh nghiệp</div>
-<div class=a style="top:1080px;font:700 158px/1.3 Osw;color:#ffb02e">KEO HOÁ CHẤT</div>
-<div class=a style="top:1305px;font:700 84px/1.3 Osw">ĐANG KẸT Ở ĐÂU?</div>
-<div class=a style="top:1430px;font-weight:700;font-size:40px">(Vẽ 1 bảng, gỡ rối trước Tết 2027)</div></div>
-<div id=hd><div class=a style="top:762px"><span class=pill id=pl></span></div><div class="a tt" id=tt style="top:820px"></div><div class="a sb" id=sb style="top:914px"></div></div>
-<div id=grid></div><div id=box></div><div id=bl></div>
-<div id=qq><div class="a sb" style="top:1040px">Việc cần trả lời ngay:</div><div class="a q" id=qt style="top:1110px"></div></div>
-<div id=out><div class=a style="top:1110px;font:700 74px/1.3 Osw">ANH CHỊ ĐANG KẸT</div><div class=a style="top:1205px;font:700 172px/1.3 Osw;color:#ffb02e">Ở Ô NÀO?</div>
-<div class=a style="top:1445px;font-weight:700;font-size:44px">Bình luận bên dưới nha!</div></div>
-<script>const D=__D__,C=D.C,$=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>1-Math.pow(1-cl(x),3);
-const X=50,Y=985,W=980,H=590;
-for(const c of D.cells){const d=document.createElement('div');d.className='cell'+(c.r==2&&c.c==2?' mid':'');d.innerHTML='<span>'+c.h+'</span>';$('grid').append(d);c.d=d}
-const rect=(r,c,k)=>{ // k=0: bảng 3x3 lớn, k=1: bảng 5x5
- const w3=W/3,h3=H/3,w5=W/5,h5=H/5,m=(a,b)=>a+(b-a)*k;return[X+m((c-1)*w3,c*w5),Y+m((r-1)*h3,r*h5),m(w3,w5),m(h3,h5)]};
-window.setT=t=>{const b=t/C+1e-6,hook=b<5,out=b>=64;
- $('hook').style.display=hook?'':'none';$('out').style.display=out?'':'none';$('g2').style.display=hook||out?'':'none';$('g1').style.display=hook||out?'none':'';
- $('out').style.opacity=e((b-64)/.7);
- const h=D.Hd.find(h=>b>=h[0]&&b<h[1]);$('hd').style.display=h?'':'none';
- if(h){$('pl').textContent=h[2];$('tt').textContent=h[3];$('sb').textContent=h[4];$('hd').style.opacity=h[0]==25.7?1:e((b-h[0])/.5)}
- const x=D.Ex.find(x=>b>=x[0]&&b<x[1]),q=x&&b>=x[0]+3.6;
- $('grid').style.display=!hook&&!out&&!q?'':'none';const k=e((b-19)/1);
- for(const c of D.cells){const[l,tp,w,hh]=rect(c.r,c.c,k),o=(c.r%4==0||c.c%4==0),s=c.d.style,m=c.r==2&&c.c==2;
-  s.left=l+'px';s.top=tp+'px';s.width=w+1+'px';s.height=hh+1+'px';s.fontSize=(m?58-25*k:46-17*k)+'px';s.padding=(m?0:8)+'px';
-  let op=o?k:1;const on=x&&[x[3],x[4]].some(p=>p[0]==c.r&&p[1]==c.c);if(x&&!on)op*=1-.75*e((b-x[0])/.5);s.opacity=op;
-  const a=e((t-c.t)/.22),sp=c.d.firstChild.style;sp.opacity=a;sp.transform='scale('+(.7+.3*a)+')';sp.display='inline-block';
-  if(m){s.background='rgba(255,165,31,'+a+')'}}
- const bx=x&&!q;$('box').style.display=$('bl').style.display=bx?'':'none';
- if(bx){const a=rect(...x[3],1),z=rect(...x[4],1),p=e((b-x[0]-.4)/.8),s=$('box').style;
-  s.left=a[0]-3+'px';s.top=a[1]-3+'px';s.width=z[0]+z[2]-a[0]+7+'px';s.height=z[1]+z[3]-a[1]+7+'px';s.clipPath='inset(-4px '+(100-100*p)+'% -4px -4px)';
-  $('bl').textContent=x[2];$('bl').style.left=a[0]-26+'px';$('bl').style.top=a[1]-26+'px';$('bl').style.opacity=p}
- $('qq').style.display=q?'':'none';if(q){$('qt').innerHTML=x[5];const a=e((b-x[0]-3.6)/.6);$('qq').style.opacity=a;$('qq').style.transform='translateY('+(1-a)*30+'px)'}
+<div id=hook><div class=a style="top:985px;font:700 74px/1.3 Osw">CUỐI NĂM LÀM</div>
+<div class=a style="top:1090px;font:700 142px/1.25 Osw"><span class=bar>KEO HOÁ CHẤT</span></div>
+<div class=a style="top:1300px;font:700 92px/1.3 Osw">GỠ VIỆC NÀO TRƯỚC?</div>
+<div class="a sb" style="top:1435px">8 thùng việc, chọn 3 thùng gỡ trước Tết 2027</div></div>
+<div id=hd><div class="a tt" id=tt style="top:775px"></div><div class="a sb" id=sb style="top:878px"></div></div>
+<div id=kho><div class=cot style="left:34px"></div><div class=cot style="left:1026px"></div><div class=ke style="top:1262px"></div><div class=ke style="top:1562px"></div></div>
+<div id=ths></div><div id=q><div class=th id=to><div class=nh><span id=qt></span></div></div></div>
+<div id=out><div class=a style="top:1100px;font:700 78px/1.3 Osw">ANH CHỊ GỠ</div><div class=a style="top:1205px;font:700 116px/1.3 Osw;white-space:nowrap"><span class=bar>THÙNG NÀO TRƯỚC?</span></div>
+<div class="a sb" style="top:1425px;font-size:46px;color:#fff">Bình luận số 1, 2 hay 3 nha!</div></div>
+<script>const D=__D__,C=D.C,$=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>1-Math.pow(1-cl(x),3),mx=(a,b,k)=>a+(b-a)*k;
+const BW=218,BH=232,T=D.V.map((v,i)=>{const d=document.createElement('div');d.className='th';d.innerHTML='<div class=nh>'+v+'</div>';$('ths').append(d);
+ const k=D.K.findIndex(x=>x[0]==i);let s=null;if(k>=0){s=document.createElement('div');s.className='so';s.textContent=k+1;$('ths').append(s)}
+ return{d,s,k,x:68+(i%4)*241.5,y:(i<4?1262:1562)-BH,t:5.9+i*1.5}});
+const TB=document.createElement('div');TB.className='so';$('q').append(TB);
+const HD=b=>b<19?['8 THÙNG VIỆC DỒN MỘT LÚC','Anh chị đang ôm mấy thùng?',5]:b<32?['THÙNG NÀO KHÔNG ĐỂ LÂU ĐƯỢC?',...(D.K.filter(k=>b>=k[1]).map(k=>[k[2],k[1]]).pop()||['',19])]:b<37?['GỠ 3 THÙNG NÀY TRƯỚC','Mỗi thùng, trả lời 1 câu',32]:null;
+window.setT=t=>{const b=t/C+1e-6,hook=b<5,out=b>=64,h=D.H.find(x=>b>=x[0]&&b<x[1]);
+ $('hook').style.display=hook?'':'none';$('out').style.display=out?'':'none';$('g2').style.display=hook||out?'':'none';$('g1').style.display=hook||out?'none':'';$('out').style.opacity=e((b-64)/.7);
+ const a=HD(b),z=!hook&&!out;$('hd').style.display=z?'':'none';
+ if(h){$('tt').textContent=h[2];$('tt').style.fontSize='';$('sb').textContent='Trả lời 1 câu này trước:';$('hd').style.opacity=e((b-h[0])/.5)}
+ else if(z){$('tt').textContent=a[0];$('tt').style.fontSize=a[0].length>26?'66px':'';$('sb').textContent=a[1];$('sb').style.opacity=e((b-a[2])/.4);$('hd').style.opacity=b<19?e((b-5)/.5):b<32?e((b-19)/.4):e((b-32)/.4)}
+ if(h)$('sb').style.opacity=1;
+ const g=z&&!h,m=e((b-32.2)/1.1);$('kho').style.display=$('ths').style.display=g?'':'none';$('kho').style.opacity=(b<19?e((b-5)/.6):1)*(1-m);
+ if(g)T.forEach((o,i)=>{const p=cl((b-o.t)/.7),dy=-150*(1-p)*(1-p)-(p>=1?14*Math.sin(cl((b-o.t-.7)/.45)*Math.PI):0);let x=o.x,y=o.y+dy,w=BW,hh=BH,op=cl(p*2.5),f=34;
+  if(o.k<0){op*=1-.62*e((b-20.5)/.8);op*=1-m;y+=60*m}
+  else{const X=50+o.k*335;x=mx(x,X,m);y=mx(y,1090,m);w=mx(BW,310,m);hh=mx(BH,330,m);f=34+13*m}
+  const s=o.d.style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=hh+'px';s.opacity=op;o.d.firstChild.style.fontSize=f+'px';
+  if(o.s){const q=e((b-D.K[o.k][1])/.4),r=mx(68,92,m),u=o.s.style;u.opacity=q;u.width=u.height=r+'px';u.fontSize=r*.56+'px';u.lineHeight=r-12+'px';u.left=x+w-r*.72+'px';u.top=y-r*.3+'px';u.transform='scale('+(1.9-.9*q)+')'}});
+ $('q').style.display=h?'':'none';if(h){const k=D.H.indexOf(h),q=e((b-h[0])/.8);$('q').style.opacity=cl(q*1.6);$('to').style.transform='translateY('+(1-q)*70+'px) scale('+(.9+.1*q)+')';
+  $('qt').innerHTML=h[3];$('qt').style.opacity=e((b-h[0]-.9)/.6);TB.textContent=k+1;TB.style.cssText='left:905px;top:915px;width:122px;height:122px;font-size:70px;line-height:108px;transform:scale('+(1.6-.6*e((b-h[0]-.3)/.5))+')'}
 };setT(0)</script>"""
 open(sys.argv[1], "w").write(html.replace("__F__", fonts).replace("__D__", data))
