@@ -36,10 +36,10 @@ html = """<!doctype html><meta charset=utf-8><style>__F__
 #box i{position:absolute;left:39px;top:0;width:14px;height:24px;background:rgba(255,240,205,.75)}#box b{position:absolute;left:9px;right:9px;top:30px;height:36px;background:#fff;border-radius:4px;color:#0d2f66;font-weight:800;font-size:25px;line-height:33px;text-align:center}
 #q{position:absolute;left:80px;top:1240px;width:920px;height:345px;background:#fff;border-radius:26px;border-top:16px solid #e5352b;display:flex;align-items:center;justify-content:center;text-align:center;color:#0d2f66;font-weight:700;font-size:62px;line-height:1.42}#q b{color:#e5352b;font-weight:800}
 </style><div id=g1></div><div id=g2></div>
-<div id=hook><div class=a style="top:985px;font:700 66px/1.3 Osw">CHỦ DOANH NGHIỆP THƯƠNG MẠI</div>
-<div class=a style="top:1085px;font:700 142px/1.25 Osw"><span class=bar>KEO HOÁ CHẤT</span></div>
-<div class=a style="top:1300px;font:700 88px/1.3 Osw">ĐANG KẸT Ở TRẠM NÀO?</div>
-<div class="a sb" style="top:1435px">Nhìn cả vòng tiền – hàng trước Tết 2027</div></div>
+<div id=hook><div class="a sb" style="top:990px;font-size:42px">Chủ doanh nghiệp thương mại keo hoá chất</div>
+<div class=a style="top:1050px;font:700 124px/1.3 Osw">BÁN KEO CẢ NĂM</div>
+<div class=a style="top:1218px;font:700 126px/1.28 Osw"><span class=bar>TIỀN NẰM Ở ĐÂU?</span></div>
+<div class="a sb" style="top:1425px;color:#fff;font-size:44px">Soi 5 trạm này trước Tết 2027</div></div>
 <div id=hd><div class="a tt" id=tt style="top:775px"></div><div class="a sb" id=sb style="top:878px"></div></div>
 <div id=map><svg id=sv width=1080 height=1920 fill=none><g id=rd>
 <path id=p1 d="M180 1075H900C1065 1075 1065 1435 900 1435H180C15 1435 15 1075 180 1075" stroke="#33527f" stroke-width=46 />
