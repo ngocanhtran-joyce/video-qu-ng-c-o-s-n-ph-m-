@@ -21,3 +21,9 @@ Cảnh kết có hotline 0971 111 315.
 Ảnh: thư mục thuyduong/ rustic/ amy/ omsua/ nhakhoa/ (đã loại 3 ảnh Amy lẫn trong file Thúy Đương).
 `python3 -I render_60s_5ct.py <ảnh> <txt> silent.mp4 cut.png scene.png 0.5108 tet.png office.png`
 Âm thanh: `python3 -I sfx.py sfx.wav 59.77 0.85:0 2.70:1 5.0:2 9.97:3 16.61:3 22.74:3 28.35:3 33.97:3 40.4:2 51.2:2`
+
+## Bản 90s · 6 công trình · có voice (29/12/2026)
+- Tách công trình 02 cũ thành 2 công trình: 02 La Cerise Dalat Villas, 03 Nhà Ms.Trinh. Thứ tự sau đó: 04 Amy House, 05 Ốm Sữa, 06 Nha khoa.
+- Dựng: `render_90s_6_cong_trinh.py`, chữ: `texts.js`.
+- Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0, được dùng thương mại), giọng có sẵn "Adam" (nam miền Nam). Lời đọc + mốc giây: `voice_lines.json`, tạo bằng `voice_gen.py`.
+- Nhạc nền tự hạ khi có lời (sidechaincompress).
