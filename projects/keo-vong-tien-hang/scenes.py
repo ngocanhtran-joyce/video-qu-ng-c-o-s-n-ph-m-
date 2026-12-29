@@ -10,14 +10,14 @@ S = [(5, "office", 3.5, 1, 1.02, 1.12, 250, 940, 560),     # hook: chủ doanh n
      (4, "kho", 105.7, 1, 1.15, 1.25, 625, 970, 390),      # trạm 2 tồn kho: ghi sổ, ngẩng lên cười
      (5, "office", 6.6, 1, 1.00, 1.12, 240, 930, 350),     # trạm 3 chốt đơn: văn phòng
      (4, "driver", 45.6, 1, 1.18, 1.28, 390, 800, 380),    # trạm 4 giao hàng: bốc hàng lên xe
-     (4, "clip", 86.0, 1, 1.85, 2.0, 119, 700, 380),       # trạm 5 thu tiền: ghi sổ
+     (4, "demtien", 0, 1, 1.00, 1.04, 589, 300, 300),      # trạm 5 công nợ: đếm tiền (chủ kênh cho dùng ở giữa)
      (5, "peli50", 0.0, 1, 1.45, 1.30, 640, 900, 400),     # kẹt 1 trạm: đội giao hàng
-     (4, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 390),      # soi trạm 2: kiểm tồn kho
-     (5, "dgp", 12.3, 1, 1.45, 1.30, 640, 760, 350),
-     (4, "driver", 0.1, .62, 1.20, 1.32, 580, 950, 390),   # soi trạm 4: xe tải, xếp hàng
+     (4, "peli52", 2.55, 1, 1.00, 1.04, 640, 870, 500),     # việc 1 nhập hàng: hàng về
      (5, "load67", 1.3, 1, 1.10, 1.00, 500, 520, 310),
-     (4, "soso", 0, 1, 1.00, 1.09, 728, 330, 330),         # soi trạm 5: soát sổ sách
-     (5, "office", 0.2, 1, 1.12, 1.02, 270, 915, 350),
+     (4, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 390),      # việc 2 tồn kho: soát thùng
+     (5, "dgp", 12.3, 1, 1.45, 1.30, 640, 760, 350),
+     (4, "soso", 0, 1, 1.00, 1.09, 728, 330, 330),         # việc 3 công nợ: đối chiếu sổ sách
+     (5, "clip", 86.0, 1, 1.85, 2.0, 119, 700, 380),
      (7, "anhao", 0, 1, 1.00, 1.14, 540, 421, 421)]        # kết: áo trắng váy đen
 BG = (32, 20, 11)  # BGR nền tối
 CW, CH = 1620, 2880
@@ -26,9 +26,9 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
-ANH = {"soso": (1584, 2102, 2700), "anhao": (1175, 2334, 1900)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
-NON = {1, 3, 5, 8}; BO = {9, 10}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
-SANG = {5: .85, 6: .92, 10: .74, 11: .76}  # cảnh tối: nâng sáng (gamma)
+ANH = {"demtien": (809, 2209, 3360), "soso": (1584, 2102, 2700), "anhao": (1175, 2334, 1900)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
+NON = {1, 3, 5, 10}; BO = {11}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
+SANG = {5: .85, 9: .76, 13: .92}  # cảnh tối: nâng sáng (gamma)
 
 def cut(i):
     _, f, ss, sp = S[i][:4]; n = F[i + 1] - F[i]; out = f"{sys.argv[2]}/{i+1:02d}_{f}_{ss}_{sp}.mp4"

@@ -5,26 +5,27 @@ Video chữ + nhạc, không voice, 39,4s. Ý riêng của xưởng (bản đồ
 **Hook:** Chủ doanh nghiệp thương mại KEO HOÁ CHẤT đang kẹt ở trạm nào? (Nhìn cả vòng tiền – hàng trước Tết 2027)
 
 **Trên màn hình:** Một vòng tiền ra, tiền về → thùng keo chạy qua 5 trạm:
-1. Nhập hàng: Giá cuối năm có đổi không?
-2. Tồn kho: Thùng nào sắp hết hạn?
-3. Chốt đơn: Đại lý lấy thêm hay chờ ra Tết?
-4. Giao hàng: Nhà xe nghỉ Tết ngày nào?
-5. Thu tiền: Nợ cũ thu tới đâu rồi?
+1. Nhập hàng: Khách cần bao nhiêu hàng Tết?
+2. Tồn kho: Hạn cũ đi trước, hạn mới đi sau
+3. Chốt đơn: Màu nào hay đi nhiều?
+4. Giao hàng: Mùa Tết xe dễ ách tắc
+5. Công nợ: Đối chiếu sổ, tặng quà tích lũy
 
-→ Kẹt 1 trạm, cả vòng chậm lại. Soi kỹ 3 trạm:
-- Tồn kho: Thùng keo nào sắp hết hạn cần đẩy trước?
-- Giao hàng: Chốt đơn ngày nào để keo tới công trình kịp trước Tết?
-- Thu tiền: Bán thêm đơn mới hay thu nợ cũ trước Tết?
+→ Kẹt 1 trạm, cả vòng chậm lại. Lo sớm 3 trạm:
+- Nhập hàng: Hỏi khách cần bao nhiêu để nhập hàng Tết sớm (mùa Tết, sản xuất và vận chuyển dễ ách tắc)
+- Tồn kho: Hạn cũ đi trước, hạn mới đi sau. Màu hay đi thì trữ nhiều
+- Công nợ: Đối chiếu công nợ, tặng quà tích lũy cả năm cho khách
 
 **Kết:** Doanh nghiệp anh chị kẹt ở trạm mấy? Bình luận số trạm, từ 1 tới 5 nha!
 
 ## Caption đăng
-Làm thương mại, tiền ra mua hàng, hàng đi bán, rồi tiền mới quay về.
-Kẹt 1 trạm là cả vòng chậm lại, mà cuối năm thì trạm nào cũng dễ kẹt 😵
-Nhập hàng – Tồn kho – Chốt đơn – Giao hàng – Thu tiền.
+Làm thương mại keo hoá chất, kẹt 1 trạm là cả vòng chậm lại. Trước Tết bên em lo sớm 3 việc:
+1️⃣ Hỏi khách cần bao nhiêu để nhập hàng sớm, vì mùa Tết sản xuất và vận chuyển dễ ách tắc
+2️⃣ Soát kho: hạn cũ đi trước, hạn mới đi sau, màu hay đi thì trữ nhiều
+3️⃣ Đối chiếu công nợ, tặng quà tích lũy cả năm cho khách 🎁
 Doanh nghiệp anh chị đang kẹt ở trạm mấy? Bình luận số cho em biết với nha 👇
 #keohoachat #keosilicone #PELI #chudoanhnghiep #thuongmai #vatlieuxaydung #tet2027
 
 ## Nguồn
-Không dùng số liệu. Tên trạm và chỗ hay kẹt là gợi ý chung của nghề thương mại, chờ chủ kênh sửa theo thực tế.
+Không dùng số liệu. Cách làm ở từng trạm do chủ kênh cung cấp (29/12/2026).
 Nhạc: Marcus (Mixkit Stock Music Free License).
