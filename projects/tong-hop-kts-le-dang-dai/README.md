@@ -37,3 +37,4 @@ Cảnh kết có hotline 0971 111 315.
 - Dựng: `render_90s_voice_chu_kenh.py` (ảnh KTS và clip là tham số 8, 9: ảnh jpg, clip raw RGB 646×646 30fps).
 - 30/12: xoá logo BNI Highland trong clip cuối (vá vùng góc phải trên x486–616, y78–160 của khung 646×646 bằng inpaint, từng khung hình). Dựng lại riêng cảnh cuối: `FROM=42 python3 render_90s_voice_chu_kenh.py ...` rồi nối từ khung 2391.
 - 30/12: 5s đầu thay ảnh KTS bằng clip quay màn hình chủ kênh gửi: lấy từ giây 1,6 (bỏ khung giới thiệu BNI), cắt 980×930 tại (62,470) của khung 1320×2868 để bỏ logo, băng tên, bảng tên ngực và giao diện điện thoại. Biến môi trường `HOOK=<raw rgb>` `TO=0` để dựng riêng cảnh đầu (153 khung) rồi nối.
+- 30/12 (bản chốt cảnh đầu): dùng đoạn KTS đeo vòng ngọc trong clip quay màn hình thứ 2, giây 19,8–25,1; cắt 900×1150 tại (420,380) để bỏ người ngồi bên cạnh, vá logo BNI (x612–900, y22–218 trong khung cắt). Dựng: `HOOK=hook.rgb HOOKH=1150 HOOKW=900 TO=0`.

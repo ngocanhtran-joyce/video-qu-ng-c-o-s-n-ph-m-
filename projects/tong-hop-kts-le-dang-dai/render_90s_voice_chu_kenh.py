@@ -52,7 +52,7 @@ PX, PY = 351, 1431  # đầu bút chạm bản vẽ
 CHIBI = np.asarray(Image.open(sys.argv[4]).convert("RGBA"))
 SCENE = np.asarray(Image.open(sys.argv[5]).convert("RGB"))
 EXTRA = {"TET": np.asarray(Image.open(sys.argv[7]).convert("RGB")), "PHOTO": np.asarray(Image.open(sys.argv[8]).convert("RGB"))}
-HOOKF = np.fromfile(os.environ["HOOK"], np.uint8).reshape(-1, 930, 980, 3) if os.environ.get("HOOK") else None
+HOOKF = np.fromfile(os.environ["HOOK"], np.uint8).reshape(-1, int(os.environ.get("HOOKH", 930)), int(os.environ.get("HOOKW", 980)), 3) if os.environ.get("HOOK") else None
 CLIPF = np.fromfile(sys.argv[9], np.uint8).reshape(-1, 646, 646, 3); EXTRA["CLIP"] = CLIPF[0]
 _ys, _xs = np.where(CHIBI[..., 3] > 10)
 CHIBI = CHIBI[_ys.min():_ys.max() + 1, _xs.min():_xs.max() + 1]
