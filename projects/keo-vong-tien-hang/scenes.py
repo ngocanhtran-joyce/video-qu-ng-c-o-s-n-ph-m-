@@ -4,7 +4,7 @@ import os, subprocess, sys, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 BEAT = 60 / 108
 # (số phách, nguồn, giây bắt đầu, tốc độ, zoom đầu, zoom cuối, mặt x, mặt y (hệ 1080x1920), y đích của mặt)
-S = [(5, "office", 3.5, 1, 1.02, 1.12, 250, 940, 560),     # hook: chủ doanh nghiệp làm việc với laptop
+S = [(5, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 480),      # hook: xếp thùng hàng
      (5, "kho", 10.3, 1, 1.75, 1.95, 500, 1020, 390),      # toàn cảnh: đi một vòng kho
      (5, "dgp", 1.5, 1, 1.60, 1.45, 440, 655, 370),        # trạm 1 nhập hàng: cầm phiếu kiểm hàng
      (4, "kho", 105.7, 1, 1.15, 1.25, 625, 970, 390),      # trạm 2 tồn kho: ghi sổ, ngẩng lên cười
@@ -12,7 +12,7 @@ S = [(5, "office", 3.5, 1, 1.02, 1.12, 250, 940, 560),     # hook: chủ doanh n
      (4, "driver", 45.6, 1, 1.18, 1.28, 390, 800, 380),    # trạm 4 giao hàng: bốc hàng lên xe
      (4, "demtien", 0, 1, 1.00, 1.04, 589, 300, 300),      # trạm 5 công nợ: đếm tiền (chủ kênh cho dùng ở giữa)
      (5, "peli50", 0.0, 1, 1.45, 1.30, 640, 900, 400),     # kẹt 1 trạm: đội giao hàng
-     (4, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 390),      # việc 1 nhập hàng: xem mã nào đi nhiều
+     (4, "office", 3.5, 1, 1.02, 1.12, 250, 940, 390),     # việc 1 nhập hàng: xem mã nào đi nhiều
      (5, "dgp", 12.3, 1, 1.45, 1.30, 640, 760, 350),
      (4, "peli52", 2.55, 1, 1.00, 1.04, 640, 870, 500),     # việc 2 giao hàng: đơn gấp
      (5, "load67", 1.3, 1, 1.10, 1.00, 500, 520, 310),
@@ -27,7 +27,7 @@ F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
 ANH = {"demtien": (809, 2209, 3360), "soso": (1584, 2102, 2700), "anhao": (1175, 2334, 1900)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
-NON = {1, 3, 5, 8}; BO = {9}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
+NON = {0, 1, 3, 5}; BO = {9}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
 SANG = {5: .85, 11: .76, 13: .92}  # cảnh tối: nâng sáng (gamma)
 
 def cut(i):

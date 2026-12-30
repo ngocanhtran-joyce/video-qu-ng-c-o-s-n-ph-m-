@@ -2,7 +2,7 @@
 
 Video chữ + nhạc, không voice, 39,4s. Ý riêng của xưởng (bản đồ 5 trạm), nhìn từ góc chủ doanh nghiệp thương mại.
 
-**Hook:** Chủ doanh nghiệp thương mại keo hoá chất: CÔNG TRÌNH DỒN DẬP, ĐƠN NÀO CŨNG GẤP (Soi 5 trạm này trước Tết 2027)
+**Hook (chủ kênh viết):** MỘT THÙNG HÀNG PHẢI CHẠY BAO XA MỚI THÀNH TIỀN?
 
 **Trên màn hình:** Một vòng tiền ra, tiền về → thùng keo chạy qua 5 trạm:
 1. Nhập hàng: Đặt sản xuất trước cho kịp
@@ -19,7 +19,7 @@ Video chữ + nhạc, không voice, 39,4s. Ý riêng của xưởng (bản đồ
 **Kết:** Doanh nghiệp anh chị kẹt ở trạm mấy? Bình luận số trạm, từ 1 tới 5 nha!
 
 ## Caption đăng
-Cuối năm công trình dồn dập, đơn nào cũng gấp! 🔥
+Một thùng hàng phải chạy bao xa mới thành tiền? 📦💰
 Làm thương mại, kẹt 1 trạm là cả vòng chậm lại. Cuối năm bên em lo sớm 3 việc:
 1️⃣ Xem mã nào, màu nào đi nhiều, hàng nào đang thịnh hành để đặt nhà máy sản xuất trước cho kịp
 2️⃣ Giao hàng sớm, vì Tết xe dễ kẹt, công trình dồn dập, khách sỉ với khách thi công toàn đơn gấp
