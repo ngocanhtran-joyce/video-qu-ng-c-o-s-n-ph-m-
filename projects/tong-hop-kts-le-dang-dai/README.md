@@ -27,3 +27,11 @@ Cảnh kết có hotline 0971 111 315.
 - Dựng: `render_90s_6_cong_trinh.py`, chữ: `texts.js`.
 - Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0, được dùng thương mại), giọng có sẵn "Thái Sơn" (nam miền Nam, chủ kênh chọn 29/12; chạy: `voice_gen.py voice_lines.json <thư mục> "Thái Sơn"`). Lời đọc + mốc giây: `voice_lines.json`, tạo bằng `voice_gen.py`.
 - Nhạc nền tự hạ khi có lời (sidechaincompress).
+
+## Bản voice chủ kênh + ảnh/clip KTS (30/12/2026)
+- Voice chủ kênh gửi (69,7s) được cắt theo câu tại chỗ lặng và đặt vào đầu từng phần (giây trong video):
+  hook 0,2 · 01 Thúy Đương 7,15 · 02 La Cerise 20,43 · 03 Ms.Trinh 37,29 · 04 Amy 46,99 · 05 Ốm Sữa 56,19 · 06 Nha khoa 62,32 · Tết 2027 68,96 · KTS + hotline 79,68. Tổng 91,4s.
+  Điểm cắt trong voice gốc: 4,895 · 15,035 · 25,54 · 32,635 · 39,195 · 44,44 · 48,635 · 59,165.
+- Đầu video: ảnh KTS (cắt bỏ logo/khung BNI), chữ Tổng kết công trình 2026 + tên KTS, rồi cảnh chibi vẽ, villa mọc lên.
+- Cuối video: clip KTS cầm micro (cắt bỏ giao diện ứng dụng, dùng 11s đầu, chạy chậm nhẹ cho đủ 11,75s) + KTS Lê Đăng Đại · KTGroup · Hotline.
+- Dựng: `render_90s_voice_chu_kenh.py` (ảnh KTS và clip là tham số 8, 9: ảnh jpg, clip raw RGB 646×646 30fps).
