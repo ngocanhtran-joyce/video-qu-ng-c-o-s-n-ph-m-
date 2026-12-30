@@ -191,7 +191,11 @@ ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "
                        "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                        "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
 t0 = 0.0; cache = {}
+FROM = int(os.environ.get("FROM", "0"))
 for si, (name, nb, (p0, p1), (z0, z1), kind) in enumerate(SHOTS):
+    if si < FROM:
+        t0 += nb * BEAT; continue
+    if si == FROM and FROM: print("start_frame", int(round(t0 * FPS)), flush=True)
     img = cache.setdefault(name, load(name)) if not isinstance(name, tuple) else load(name); dur = nb * BEAT
     nfr = int(round((t0 + dur) * FPS)) - int(round(t0 * FPS))
     for k in range(nfr):
