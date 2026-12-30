@@ -52,6 +52,7 @@ PX, PY = 351, 1431  # đầu bút chạm bản vẽ
 CHIBI = np.asarray(Image.open(sys.argv[4]).convert("RGBA"))
 SCENE = np.asarray(Image.open(sys.argv[5]).convert("RGB"))
 EXTRA = {"TET": np.asarray(Image.open(sys.argv[7]).convert("RGB")), "PHOTO": np.asarray(Image.open(sys.argv[8]).convert("RGB"))}
+HOOKF = np.fromfile(os.environ["HOOK"], np.uint8).reshape(-1, 930, 980, 3) if os.environ.get("HOOK") else None
 CLIPF = np.fromfile(sys.argv[9], np.uint8).reshape(-1, 646, 646, 3); EXTRA["CLIP"] = CLIPF[0]
 _ys, _xs = np.where(CHIBI[..., 3] > 10)
 CHIBI = CHIBI[_ys.min():_ys.max() + 1, _xs.min():_xs.max() + 1]
@@ -193,6 +194,7 @@ ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "
 t0 = 0.0; cache = {}
 FROM = int(os.environ.get("FROM", "0"))
 for si, (name, nb, (p0, p1), (z0, z1), kind) in enumerate(SHOTS):
+    if os.environ.get("TO") and si > int(os.environ["TO"]): break
     if si < FROM:
         t0 += nb * BEAT; continue
     if si == FROM and FROM: print("start_frame", int(round(t0 * FPS)), flush=True)
@@ -207,6 +209,14 @@ for si, (name, nb, (p0, p1), (z0, z1), kind) in enumerate(SHOTS):
             real = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR).astype(np.float32)
         elif kind == "grid":
             real = grid(img, t, si).astype(np.float32)
+        elif kind == "photo" and HOOKF is not None:
+            hf = HOOKF[min(len(HOOKF) - 1, k)]
+            sm = cv2.GaussianBlur(cv2.resize(hf, (W // 4, H // 4)), (0, 0), 9)
+            real = cv2.resize(sm, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) * 0.42
+            zz = 1 + 0.04 * u; fw = int(W * zz); fh = int(hf.shape[0] * fw / hf.shape[1])
+            fg = cv2.resize(hf, (fw, fh), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+            y0h = CY - fh // 2; x0h = (W - fw) // 2
+            xa = max(0, x0h); real[y0h:y0h + fh, xa:xa + min(W, fw)] = fg[:, xa - x0h:xa - x0h + min(W, fw)]
         elif kind == "clip":
             cf = CLIPF[min(len(CLIPF) - 1, int(u * (len(CLIPF) - 1)))]
             bgc = cv2.GaussianBlur(cv2.resize(cf, (W // 4, int(W // 4 * 1.0))), (0, 0), 8)

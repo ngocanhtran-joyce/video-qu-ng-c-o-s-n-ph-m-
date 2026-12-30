@@ -36,3 +36,4 @@ Cảnh kết có hotline 0971 111 315.
 - Cuối video: clip KTS cầm micro (cắt bỏ giao diện ứng dụng, dùng 11s đầu, chạy chậm nhẹ cho đủ 11,75s) + KTS Lê Đăng Đại · KTGroup · Hotline.
 - Dựng: `render_90s_voice_chu_kenh.py` (ảnh KTS và clip là tham số 8, 9: ảnh jpg, clip raw RGB 646×646 30fps).
 - 30/12: xoá logo BNI Highland trong clip cuối (vá vùng góc phải trên x486–616, y78–160 của khung 646×646 bằng inpaint, từng khung hình). Dựng lại riêng cảnh cuối: `FROM=42 python3 render_90s_voice_chu_kenh.py ...` rồi nối từ khung 2391.
+- 30/12: 5s đầu thay ảnh KTS bằng clip quay màn hình chủ kênh gửi: lấy từ giây 1,6 (bỏ khung giới thiệu BNI), cắt 980×930 tại (62,470) của khung 1320×2868 để bỏ logo, băng tên, bảng tên ngực và giao diện điện thoại. Biến môi trường `HOOK=<raw rgb>` `TO=0` để dựng riêng cảnh đầu (153 khung) rồi nối.
