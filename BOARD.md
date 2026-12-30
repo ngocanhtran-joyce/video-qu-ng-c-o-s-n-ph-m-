@@ -4,7 +4,7 @@
 | Video | Chủ đề | Trạng thái | Script | Ghi chú |
 |---|---|---|---|---|
 | keo | Quảng cáo keo silicone PELI P300 & P500 | Dựng video | projects/keo/script.md | Voice ghép từ thư mục "voice keo"; cảnh từ thư mục "9.11.26 KB1 ss peli" |
-| keo-cuoi-nam | Keo hoá chất cuối năm — bảng 25 ô nỗi lo của chủ doanh nghiệp | Có bản 4 (8 thùng việc) và bản 9 (vòng tiền – hàng, projects/keo-vong-tien-hang); chờ chủ kênh chọn | projects/keo-cuoi-nam/script.md | Chữ + nhạc, không voice; cảnh từ thư mục 23.2.26, 2.3.26, 16.3.2026, 05.04.2026 |
+| keo-cuoi-nam | Keo hoá chất cuối năm — bảng 25 ô nỗi lo của chủ doanh nghiệp | Có bản 4 (8 thùng việc) và bản 10 (vòng tiền – hàng, projects/keo-vong-tien-hang); chờ chủ kênh chọn | projects/keo-cuoi-nam/script.md | Chữ + nhạc, không voice; cảnh từ thư mục 23.2.26, 2.3.26, 16.3.2026, 05.04.2026 |
 
 ## Nhật ký việc
 | Ngày | Agent | Việc |
@@ -23,3 +23,4 @@
 | 29/12/2026 | dung-video | Vòng tiền – hàng bản 7: đổi hook thành "Bán keo cả năm, tiền nằm ở đâu?"; QA 0/354 mặt bị che |
 | 29/12/2026 | dung-video | Vòng tiền – hàng bản 8: lồng thử giọng nữ miền Nam (giọng máy "Mỹ Duyên"), nhạc tự hạ dưới giọng; −13.8 LUFS |
 | 29/12/2026 | dung-video | Vòng tiền – hàng bản 9: bỏ giọng máy, thêm ý mới của chủ kênh (mã/màu đi nhiều, đặt nhà máy trước, xe kẹt, đơn gấp); QA 0/354 mặt bị che |
+| 30/12/2026 | dung-video | Vòng tiền – hàng bản 10: ghép giọng đọc chủ kênh gửi, 15 câu khớp cảnh, nhạc hạ dưới giọng; −14.5 LUFS |
