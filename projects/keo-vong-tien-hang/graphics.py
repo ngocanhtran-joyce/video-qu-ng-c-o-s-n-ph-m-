@@ -40,8 +40,8 @@ html = """<!doctype html><meta charset=utf-8><style>__F__
 #q{position:absolute;left:80px;top:1240px;width:920px;height:345px;background:#fff;border-radius:26px;border-top:16px solid #e5352b;display:flex;align-items:center;justify-content:center;text-align:center;color:#0d2f66;font-weight:700;font-size:62px;line-height:1.42}#q b{color:#e5352b;font-weight:800}
 </style><div id=g1></div><div id=g2></div>
 <div id=hook><div class="a sb" style="top:990px;font-size:42px">Chủ doanh nghiệp thương mại keo hoá chất</div>
-<div class=a style="top:1050px;font:700 124px/1.3 Osw">BÁN KEO CẢ NĂM</div>
-<div class=a style="top:1218px;font:700 126px/1.28 Osw"><span class=bar>TIỀN NẰM Ở ĐÂU?</span></div>
+<div class=a style="top:1050px;font:700 102px/1.6 Osw">CÔNG TRÌNH DỒN DẬP</div>
+<div class=a style="top:1218px;font:700 108px/1.4 Osw"><span class=bar>ĐƠN NÀO CŨNG GẤP</span></div>
 <div class="a sb" style="top:1425px;color:#fff;font-size:44px">Soi 5 trạm này trước Tết 2027</div></div>
 <div id=hd><div class="a tt" id=tt style="top:775px"></div><div class="a sb" id=sb style="top:878px"></div></div>
 <div id=map><svg id=sv width=1080 height=1920 fill=none><g id=rd>

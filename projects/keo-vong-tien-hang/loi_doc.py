@@ -1,5 +1,5 @@
-"""Lời đọc khớp bản 9, chủ kênh tự thu: (phách bắt đầu, phách kết thúc, câu đọc). 1 phách = 60/108 giây."""
-LOI = [(0, 5, "Bán keo cả năm, mà tiền nằm ở đâu?"),
+"""Lời đọc khớp bản 11, chủ kênh tự thu: (phách bắt đầu, phách kết thúc, câu đọc). 1 phách = 60/108 giây."""
+LOI = [(0, 5, "Công trình dồn dập, đơn nào cũng gấp!"),
        (5, 10, "Làm thương mại là một vòng tiền ra, tiền về."),
        (10, 15, "Nhập hàng: đặt nhà máy trước cho kịp."),
        (15, 19, "Tồn kho: hạn cũ đi trước."),
@@ -9,8 +9,8 @@ LOI = [(0, 5, "Bán keo cả năm, mà tiền nằm ở đâu?"),
        (32, 37, "Kẹt một trạm là cả vòng chậm lại."),
        (37, 41, "Coi mã nào, màu nào đang đi nhiều,"),
        (41, 46, "rồi đặt nhà máy sản xuất trước cho kịp."),
-       (46, 50, "Tết xe dễ kẹt, công trình dồn dập,"),
-       (50, 55, "đơn nào cũng gấp, nên lo giao sớm."),
+       (46, 50, "Tết xe dễ kẹt,"),
+       (50, 55, "nên lo giao sớm."),
        (55, 59, "Công nợ thì đối chiếu rõ ràng,"),
        (59, 64, "rồi tặng quà tích lũy cả năm cho khách."),
        (64, 71, "Anh chị đang kẹt ở trạm mấy? Bình luận cho em biết nha!")]
