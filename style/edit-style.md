@@ -46,3 +46,4 @@ Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cu�
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
 - **Giọng đọc:** chủ kênh không ưng 4 giọng máy nữ miền Nam mình thử (29/12/2026). Ngày 30/12/2026 chủ kênh tự gửi file giọng "Diễm Vy" (ElevenLabs). Dùng file giọng chủ kênh gửi, không tự chọn giọng máy.
 - **Hook:** chủ kênh thích kiểu tự tin, có hình ảnh cụ thể, nói chung cho chủ doanh nghiệp, không nhắc chữ "keo". Câu chủ kênh tự viết và chọn: "Một thùng hàng phải chạy bao xa mới thành tiền?" (30/12/2026). Cảnh mở đầu phải khớp hình với câu hook.
+- **Cảnh mở đầu:** phải sáng, thấy rõ mặt chủ kênh nhìn máy hoặc cười ngay khung đầu tiên. Không dùng cảnh kho bừa bộn, mặt nhỏ hay quay nghiêng (chủ kênh chê, 30/12/2026).

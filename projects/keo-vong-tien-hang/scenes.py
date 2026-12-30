@@ -4,7 +4,7 @@ import os, subprocess, sys, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 BEAT = 60 / 108
 # (số phách, nguồn, giây bắt đầu, tốc độ, zoom đầu, zoom cuối, mặt x, mặt y (hệ 1080x1920), y đích của mặt)
-S = [(5, "stock", 2.2, 1, 1.40, 1.55, 680, 950, 480),      # hook: xếp thùng hàng
+S = [(5, "carry", 1.7, 1, 1.00, 1.04, 400, 930, 390),      # hook: ôm thùng hàng đi tới, cười, đưa lên xe
      (5, "kho", 10.3, 1, 1.75, 1.95, 500, 1020, 390),      # toàn cảnh: đi một vòng kho
      (5, "dgp", 1.5, 1, 1.60, 1.45, 440, 655, 370),        # trạm 1 nhập hàng: cầm phiếu kiểm hàng
      (4, "kho", 105.7, 1, 1.15, 1.25, 625, 970, 390),      # trạm 2 tồn kho: ghi sổ, ngẩng lên cười
@@ -27,7 +27,7 @@ F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
 ANH = {"demtien": (809, 2209, 3360), "soso": (1584, 2102, 2700), "anhao": (1175, 2334, 1900)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
-NON = {0, 1, 3, 5}; BO = {9}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
+NON = {1, 3, 5}; BO = {9}  # cảnh đội nón; cảnh mặt khuất, không trang điểm
 SANG = {5: .85, 11: .76, 13: .92}  # cảnh tối: nâng sáng (gamma)
 
 def cut(i):

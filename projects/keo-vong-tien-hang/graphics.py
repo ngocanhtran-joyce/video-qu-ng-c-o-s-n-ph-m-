@@ -39,10 +39,11 @@ html = """<!doctype html><meta charset=utf-8><style>__F__
 .box i{position:absolute;left:39px;top:0;width:14px;height:24px;background:rgba(255,240,205,.75)}.box b{position:absolute;left:7px;right:7px;top:30px;height:36px;background:#fff;border-radius:4px;color:#0d2f66;font-weight:800;font-size:22px;line-height:34px;text-align:center}
 #q{position:absolute;left:80px;top:1240px;width:920px;height:345px;background:#fff;border-radius:26px;border-top:16px solid #e5352b;display:flex;align-items:center;justify-content:center;text-align:center;color:#0d2f66;font-weight:700;font-size:62px;line-height:1.42}#q b{color:#e5352b;font-weight:800}
 </style><div id=g1></div><div id=g2></div>
-<div id=hook><div class="a sb" style="top:965px;font-size:42px">Chủ doanh nghiệp thương mại</div>
-<div class=a style="top:1015px;font:700 108px/1.4 Osw">MỘT THÙNG HÀNG</div>
-<div class=a style="top:1160px;font:700 108px/1.4 Osw">PHẢI CHẠY BAO XA</div>
-<div class=a style="top:1318px;font:700 112px/1.36 Osw"><span class=bar>MỚI THÀNH TIỀN?</span></div>
+<div id=hook><div class="a" style="top:0;height:1920px;background:linear-gradient(transparent 860px,rgba(8,24,54,.8) 1090px,rgba(8,24,54,.96) 1300px,#081836 1480px)"></div>
+<div class="a sb" style="top:1062px;font-size:40px">Chủ doanh nghiệp thương mại</div>
+<div class=a style="top:1108px;font:700 100px/1.4 Osw">MỘT THÙNG HÀNG</div>
+<div class=a style="top:1234px;font:700 100px/1.4 Osw">PHẢI CHẠY BAO XA</div>
+<div class=a style="top:1376px;font:700 106px/1.34 Osw"><span class=bar>MỚI THÀNH TIỀN?</span></div>
 <svg width=1080 height=1920 style="position:absolute;inset:0" fill=none><path d="M110 1640H930" stroke="#33527f" stroke-width=40 stroke-linecap=round /><path d="M110 1640H880" stroke="#fff" stroke-opacity=.75 stroke-width=4 stroke-dasharray="20 18"/></svg>
 <div class=n id=hd2 style="left:870px;top:1580px;width:120px;height:120px"><svg viewBox="0 0 48 48">__DONG__</svg></div><div class=box id=hb style="top:1548px"><i></i><b>HÀNG</b></div></div>
 <div id=hd><div class="a tt" id=tt style="top:775px"></div><div class="a sb" id=sb style="top:878px"></div></div>
@@ -62,7 +63,7 @@ const N=D.T.map((t,i)=>{let b=0,bd=1e9;for(let l=0;l<L*.9;l+=2){const p=pa.getPo
  return{t,l:b,n:mk('n','<svg viewBox="0 0 48 48">'+t[6]+'</svg>'),s:mk('so',i+1),m:mk('nm',t[3]),g:mk('tg','<span>'+t[4]+'</span>')}});
 for(const p of['p1','p2','p3'])if(p!='p3')$(p).style.strokeDasharray=L;
 window.setT=t=>{const b=t/C+1e-6,hook=b<5,out=b>=64,h=D.H.find(x=>b>=x[0]&&b<x[1]),z=!hook&&!out;
- $('hook').style.display=hook?'':'none';$('out').style.display=out?'':'none';$('g2').style.display=z?'none':'';$('g1').style.display=$('hd').style.display=$('map').style.display=z?'':'none';$('out').style.opacity=e((b-64)/.7);$('q').style.display=h?'':'none';if(hook){const k=io((b-.3)/3.7),w=1+.18*e((b-3.9)/.4);$('hb').style.left=80+k*690+'px';$('hb').style.transform='translateY('+(-7*Math.abs(Math.sin(b*Math.PI*2))*(k<1&&k>0?1:0))+'px)';$('hd2').style.transform='scale('+w+')'}if(!z)return;
+ $('hook').style.display=hook?'':'none';$('out').style.display=out?'':'none';$('g2').style.display=out?'':'none';$('g1').style.display=$('hd').style.display=$('map').style.display=z?'':'none';$('out').style.opacity=e((b-64)/.7);$('q').style.display=h?'':'none';if(hook){const k=io((b-.3)/3.7),w=1+.18*e((b-3.9)/.4);$('hb').style.left=80+k*690+'px';$('hb').style.transform='translateY('+(-7*Math.abs(Math.sin(b*Math.PI*2))*(k<1&&k>0?1:0))+'px)';$('hd2').style.transform='scale('+w+')'}if(!z)return;
  let T,s,b0,cur=-1;D.T.forEach((x,i)=>{if(b>=x[2])cur=i});
  if(h){T='TRẠM '+(h[2]+1)+': '+D.T[h[2]][3].toUpperCase();s=h[4];b0=D.H.find(x=>x[2]==h[2])[0]}
  else if(b>=32){T='KẸT 1 TRẠM, CẢ VÒNG CHẬM LẠI';s='Lo sớm 3 trạm này trước Tết';b0=32}
