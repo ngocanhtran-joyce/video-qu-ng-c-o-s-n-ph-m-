@@ -2,7 +2,7 @@
 
 Đội agent sản xuất video ngắn dọc 9:16. **Mọi thông tin riêng của xưởng nằm trong `studio.json`** (tên xưởng, lĩnh vực, chủ kênh, kênh mẫu, ngôn ngữ, id thư mục Drive, link bản đồ). Đọc file đó trước mọi việc. Nói chuyện với chủ kênh bằng ngôn ngữ trong `studio.json` (`language`).
 
-Nếu `studio.json` chưa có hoặc còn trống: làm theo `KHOI-TAO.md` trước.
+Nếu `studio.json` chưa có hoặc còn trống: làm theo `KHOI-TAO.md` trước (trừ việc lẻ của `cong-cu-video`).
 
 ## Quy trình
 
@@ -33,6 +33,9 @@ Công cụ Google Drive chỉ **tạo** file/thư mục và **đọc** nội dun
 | `viet-script` | Rút gọn video mẫu thành script theo style xưởng, kiểm tra nguồn | Doc script của đợt |
 | `dung-video` | Script đã sửa + voice + video quay → video final: cảnh theo thứ tự quay, đồ hoạ, phụ đề | `work/<slug>/final.mp4` |
 | `qa-video` | Kiểm tra trước khi giao | Kết quả vào nhật ký |
+| `cong-cu-video` | Việc lẻ trên 1 video có sẵn (không cần script / voice riêng): xem nhanh, cắt lặng, cắt clip, dọc 9:16, phụ đề, ghép, nhạc nền, bản đăng + ảnh bìa | `work/cong-cu/<tên video>/` |
+
+`cong-cu-video` không phải một công đoạn: không cần `studio.json`, không cập nhật bản đồ 3D hay `BOARD.md`.
 
 Mỗi khi một bước xong, cập nhật:
 1. **Bản đồ 3D** (`studio.json` → `ban_do_url`) bằng tool `ArtifactData`:

@@ -55,6 +55,22 @@ Giữ nguyên ô "Allow package managers" (để cài thư viện từ pypi và 
 | "Video 03 đã up" | Tải voice + cảnh quay, dựng, kiểm tra, giao video final kèm caption. |
 | "Đồ hoạ to hơn", "phụ đề chậm hơn"… | Sửa đúng bước liên quan và ghi vào file style để lần sau tự làm đúng. |
 
+### Việc lẻ trên một video có sẵn
+Đính kèm video trong chat, hoặc gửi link Drive (đã chia sẻ "Anyone with the link"; nên dùng cách này với file lớn), rồi nói:
+
+| Bạn nói | Claude làm |
+|---|---|
+| "Xem giúp video này" | Tóm tắt theo mốc thời gian, chỉ ra đoạn hay nhất để cắt clip. |
+| "Cắt khoảng lặng" | Bỏ chỗ im lặng > 0,7 giây, liệt kê các đoạn đã cắt. |
+| "Cắt clip 00:15–00:52, 02:10–02:58" | `clip-01`, `clip-02`… chính xác từng khung hình. |
+| "Chuyển sang dọc" | Dọc 1080×1920, nền mờ. Gửi 10 giây xem thử trước. |
+| "Làm phụ đề" | Gửi `.srt` cho bạn sửa chính tả, xong mới gắn. Kiểu chữ: `vàng`, `trắng`, `công trình`, `vlog`, hoặc tả tone bạn thích. |
+| "Ghép các clip này" | Cùng khung hình, cùng âm lượng, chuyển cảnh mờ. |
+| "Thêm nhạc nền" | Nhạc tự nhỏ khi có người nói. |
+| "Xuất bản đăng" | Bản đăng Reels/TikTok, 12 khung chọn ảnh bìa, 3 câu hook. |
+
+Có thể gộp: "Cắt khoảng lặng, chuyển dọc, làm phụ đề kiểu công trình, thêm nhạc rồi xuất bản đăng."
+
 **Quay cảnh:** quay dọc, đủ sáng, nhiều cảnh làm việc / sinh hoạt hợp chủ đề. Cảnh đang nói vào mic sẽ không khớp miệng với voice thu riêng. Claude ghép cảnh **theo đúng thứ tự quay**, không cắt xen kẽ.
 
 ## Bước 7 (tuỳ chọn) — Tự up video final lên Drive
@@ -91,7 +107,7 @@ KHOI-TAO.md          câu lệnh khởi tạo + các bước Claude làm khi kh�
 CLAUDE.md            quy tắc chung cho đội agent
 studio.example.json  mẫu cấu hình xưởng (Claude điền thành studio.json)
 style/               giọng văn script, kiểu dựng video
-.claude/skills/      4 agent: nghien-cuu, viet-script, dung-video, qa-video
+.claude/skills/      4 agent: nghien-cuu, viet-script, dung-video, qa-video + bộ công cụ lẻ cong-cu-video
 pipeline/            code dựng video: tải Drive, nhận dạng voice, cắt cảnh, đồ hoạ, phụ đề, ghép final, up Drive
 docs/ban-do-3d.html  bản đồ 3D tiến độ
 projects/_mau/       ví dụ file đồ hoạ của 1 video
