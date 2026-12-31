@@ -8,7 +8,7 @@ Concept: Từ nét vẽ đầu tiên đến chiếc chìa khoá phòng cuối c�
 - Nhạc: Mixkit #543 "A New Life" (từ giây 15). Hiệu ứng âm thanh tự tạo: `sfx_cdt.py`.
 
 ## Mốc voice (giây): 0,3 · 4,9 · 7,4 · 13,2 · 19,0 · 25,2 · 28,6 · 37,2 · 42,4 · 48,3 · 55,5 (tổng 61s)
-Bản nháp dùng giọng máy tạm; bản chốt thay bằng giọng ElevenLabs "Minh Trí" chủ kênh tạo từ `voice_lines.json`.
+Bản final dùng giọng ElevenLabs "Minh Trí" của chủ kênh (51s), cắt theo câu tại chỗ lặng và đặt vào các mốc trên (câu 7 dời sang 29,2s). Câu 11 kết thúc ở 60,6s.
 
 ## Dựng
 1. Cắt đoạn video nguồn ra `seg/*.rgb` (1080×1920, 30fps).
