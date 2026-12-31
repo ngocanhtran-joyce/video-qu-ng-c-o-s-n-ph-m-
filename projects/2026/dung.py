@@ -1,13 +1,14 @@
 """Video nhìn lại 2026 — Lương Thuận BMA. Dựng theo nhịp nhạc.
-usage: python3 projects/2026/dung.py [--tieng = chỉ làm lại tiếng]   (đọc work/2026/{fb,src,img,mus}, ra work/2026/final.mp4)"""
+usage: python3 projects/2026/dung.py [--tieng = chỉ làm lại tiếng] [--nhacB = bản nhạc B, ra final_B.mp4]   (đọc work/2026/{fb,src,img,mus}, ra work/2026/final.mp4)"""
 import subprocess, sys, math, os, glob
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); W = f"{R}/work/2026"
-B = 60 / 130          # 1 nhịp (130 BPM — nhạc remix dồn dập như các reel của anh Thuận)
-GM = 3               # chỉnh âm lượng nhạc (dB) để cả video ra khoảng -14 LUFS
-M0 = 9.27             # vào thẳng đoạn drop; nhạc lắng ở giây 55–64 = khúc sân khấu + câu nói, drop lại = Về đích
+B = 60 / 140          # 1 nhịp (140 BPM)
+# nhạc: (file, giây bắt đầu, co giãn về 140 BPM, chỉnh dB). Bắt đầu sao cho đoạn bùng lên rơi đúng chương "Về đích"
+NHAC = {"A": ("801", 27.85, 1, -2.5), "B": ("508", 22.52, 140 / 138.98, -5.5)}
+BAN = "B" if "--nhacB" in sys.argv else "A"; MF, M0, MT, GM = NHAC[BAN]
 FPS, VW, VH = 30, 1080, 1920
 F = f"{R}/.cache/fonts/ttf/"
 GOLD, WHITE = (255, 205, 84), (255, 255, 255)
@@ -41,8 +42,8 @@ S = [
  ("src/IMG_3114", 0.3, 3, dict(cap="Sân bóng rổ & pickleball")), ("fb/d6_santhethao", 2.2, 2, {}), ("fb/d6_santhethao", 17.85, 3, {}),
  # Sân khấu
  ("fb/s1_showcase", 36.9, 4, dict(wide=1, tit=("SHOWCASE THÁNG 9", "Đứng trên sân khấu"))),
- ("fb/s1_showcase", 439.5, 4, dict(cx=.41)), ("img/portrait.jpg", 0, 4, dict(cy=.42, z=1.05)),
- ("fb/m1_2312", 5.80, 8, dict(voice=1, z=1.85, cx=.476, cy=.338)),
+ ("fb/s1_showcase", 439.5, 4, dict(cx=.41)), ("img/portrait.jpg", 0, 3, dict(cy=.42, z=1.05)),
+ ("fb/m1_2312", 5.80, 9, dict(voice=1, z=1.85, cx=.476, cy=.338)),
  # Về đích
  ("fb/e1_rap", 8.2, 4, dict(tit=("THÁNG 12", "Về đích"))), ("fb/e1_rap", 15.4, 4, {}),
  ("src/Video_277264", 1.0, 4, dict(cap="Xuất kho cuối năm")), ("fb/e2_selfie", 8.6, 2, {}),
@@ -179,10 +180,10 @@ def main():
     vin = ["-i", f"{W}/final.mp4"] if au else ["-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{VW}x{VH}", "-r", "30", "-i", "-"]
     out = f"{W}/final_moi.mp4"
     e = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *vin,
-        "-ss", str(M0), "-i", f"{W}/mus/250.mp3", "-ss", "5.80", "-t", str(vlen), "-i", find("fb/m1_2312"), "-filter_complex",
+        "-ss", str(M0), "-i", f"{W}/mus/{MF}.mp3", "-ss", "5.80", "-t", str(vlen), "-i", find("fb/m1_2312"), "-filter_complex",
         ("" if au else f"[0:v]eq=saturation=1.05:contrast=1.02,format=yuv420p[v];") +
         f"[2:a]highpass=f=90,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-13:TP=-1.5,aresample=48000,afade=t=out:st={vlen-.12}:d=0.12,adelay={int(vo*1000)}|{int(vo*1000)},apad=whole_dur={DUR}[vc];"
-        f"[1:a]aresample=48000,lowshelf=f=75:g=-4,highshelf=f=2500:g=2,volume={GM}dB,volume='1-0.86*clip((t-{vo-.25})/0.25,0,1)*clip(({vo+vlen+.2}-t)/0.3,0,1)':eval=frame,afade=t=in:d=0.04,afade=t=out:st={DUR-2.4}:d=2.4[m];"
+        f"[1:a]aresample=48000,atempo={MT},volume={GM}dB,volume='1-0.86*clip((t-{vo-.25})/0.25,0,1)*clip(({vo+vlen+.2}-t)/0.3,0,1)':eval=frame,afade=t=in:d=0.04,afade=t=out:st={DUR-2.4}:d=2.4[m];"
         f"[m][vc]amix=inputs=2:normalize=0,aresample=192000,alimiter=limit=0.76:level=0:attack=2:release=60,aresample=48000[a]",
         "-map", "0:v" if au else "[v]", "-map", "[a]", "-t", str(DUR), *(["-c:v", "copy"] if au else ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "7M", "-bufsize", "14M", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]),
         "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
@@ -194,5 +195,5 @@ def main():
             for f in fut[k].result(): e.stdin.write(f.tobytes())
             fut[k] = None
     e.stdin.close(); c = e.wait(); print("ffmpeg", c)
-    if c == 0: os.replace(out, f"{W}/final.mp4")
+    if c == 0: os.replace(out, f"{W}/final{'_B' if BAN == 'B' else ''}.mp4")
 if __name__ == "__main__": main()

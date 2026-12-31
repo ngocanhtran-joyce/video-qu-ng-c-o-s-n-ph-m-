@@ -53,5 +53,5 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
 
-**Riêng video của anh Thuận (Lương Thuận BMA)**: nhạc theo phong cách reel anh hay dựng trên Facebook — remix / dance dồn dập 120–132 BPM, trống đều từng phách, bass dày, cắt cảnh theo phách.
+**Riêng video của anh Thuận (Lương Thuận BMA)**: nhạc theo phong cách reel anh hay dựng trên Facebook — remix / dance dồn dập ~140 BPM, có giai điệu, cắt cảnh theo phách. Bản chỉ có trống + bass 130 BPM (Mixkit 250) bị chê dở, chậm.
 Không để lộ logo BNI trong khung (logo góc, dải chân trang, huy hiệu ve áo): phóng vào người hoặc vá.
