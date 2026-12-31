@@ -1,5 +1,5 @@
 # From Vision to Reality – KTS Lê Đăng Đại (60s, cinematic documentary)
-Concept: Từ nét vẽ đầu tiên đến chiếc chìa khoá phòng cuối cùng. Khách sạn 50 phòng tại Đà Lạt (nguồn: thư mục Drive chủ kênh gửi 31/12/2026).
+Concept: Từ nét vẽ đầu tiên đến chiếc chìa khoá phòng cuối cùng. Khách sạn 40 phòng tại Đà Lạt (nguồn: thư mục Drive chủ kênh gửi 31/12/2026).
 
 ## Nguồn
 - 18 ảnh p01–p18 (p01–p08 thi công, p09–p18 hoàn thiện), 2 video điện thoại (đào móng, hố cọc), 3 video flycam DJI_0117/0118/0121.
