@@ -11,7 +11,7 @@ S = [(4, "a80", 3.0, .5, 1.00, 1.05, 330, 760, 760),      # hook: nhìn thẳng,
      (3, "t178", 0.5, 1, 1.00, 1.10, 250, 900, 880),
      # kinh doanh
      (3, "sign", 8.6, 1, 1.00, 1.08, 420, 600, 640), (3, "a142", 15.5, .8, 1.30, 1.42, 600, 1000, 960),
-     (3, "a180", 52.4, .8, 1.75, 1.62, 218, 830, 880), (3, "truck65", 20.7, .8, 1.25, 1.12, 486, 907, 900),
+     (3, "phatbieu", 0, 1, 1.00, 1.09, 490, 740, 740), (3, "truck65", 20.7, .8, 1.25, 1.12, 486, 907, 900),
      (4, "kho", 98.5, .8, 1.12, 1.24, 530, 960, 900),
      # học
      (4, "t214", 9.0, .9, 1.00, 1.06, 540, 960, 960), (4, "office", 2.0, .8, 1.00, 1.08, 250, 890, 860),
@@ -30,8 +30,8 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
-ANH = {"chao27": (1100, 1900, 2000)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
-NON = {21, 22}; BO = {1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20}  # cảnh đội nón; cảnh không trang điểm
+ANH = {"chao27": (1100, 1900, 2000), "phatbieu": (0, 0, 1620)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
+NON = {21, 22}; BO = {1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20}  # cảnh đội nón; cảnh không trang điểm
 CHUONG = {1, 6, 11, 16, 21}  # đầu mỗi phần: hoà cảnh 12 khung
 SANG = {5: .72}  # cảnh tối: nâng sáng (gamma)
 
@@ -40,7 +40,7 @@ def cut(i):
     if os.path.exists(out): return out
     if f in ANH:
         import pillow_heif; from PIL import Image, ImageOps; pillow_heif.register_heif_opener()
-        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}.heic")).convert("RGB")
+        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}." + ("heic" if f == "chao27" else "jpg"))).convert("RGB")
         k = Image.new("RGB", (w, w * 16 // 9), BG[::-1]); k.paste(a, (-x, -y)); k.resize((CW, CH), Image.LANCZOS).save(out + ".png")
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-r", "30", "-i", out + ".png", "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
             "-frames:v", str(n), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", out + ".tmp.mp4"], check=True)

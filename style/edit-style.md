@@ -48,3 +48,4 @@ Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra đ�
 - **Hook:** chủ kênh thích kiểu tự tin, có hình ảnh cụ thể, nói chung cho chủ doanh nghiệp, không nhắc chữ "keo". Câu chủ kênh tự viết và chọn: "Một thùng hàng phải chạy bao xa mới thành tiền?" (30/12/2026). Cảnh mở đầu phải khớp hình với câu hook.
 - **Cảnh mở đầu:** phải sáng, thấy rõ mặt chủ kênh nhìn máy hoặc cười ngay khung đầu tiên. Không dùng cảnh kho bừa bộn, mặt nhỏ hay quay nghiêng (chủ kênh chê, 30/12/2026).
 - **Video kể chuyện cá nhân (31/12/2026):** chủ kênh muốn hướng điện ảnh, có chiều sâu, có khí chất riêng, không kể khổ, không dựa vào thành tựu của chồng (hạn chế cảnh chồng là nhân vật chính). Loại video này được dùng cảnh đời thường cùng ba con trai. Hợp đồng, màn hình laptop lộ chữ thì làm mờ.
+- **Logo BNI:** chủ kênh dặn xoá khỏi hình khi dùng cảnh BNI (31/12/2026).

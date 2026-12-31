@@ -27,3 +27,4 @@
 | 30/12/2026 | dung-video | Vòng tiền – hàng bản 12: hook chủ kênh viết "Một thùng hàng phải chạy bao xa mới thành tiền?", cảnh đầu xếp thùng hàng; chờ giọng câu hook; QA 0/354 mặt bị che |
 | 30/12/2026 | dung-video | Vòng tiền – hàng bản 13: đổi cảnh mở đầu sang cảnh ôm thùng hàng ngoài nắng, đưa lên xe; chờ giọng câu hook; QA 0/341 mặt bị che |
 | 31/12/2026 | dung-video | Nhìn lại 2026 (60s): "một năm, nhiều vai trò, vẫn là mình" theo concept chủ kênh viết, 23 cảnh, không lời đọc, làm mờ chữ hợp đồng; −15,0 LUFS, chữ không đè mặt; chờ chủ kênh góp ý và chốt nhạc |
+| 31/12/2026 | dung-video | Nhìn lại 2026 bản 2: giây 20 thay bằng cảnh chủ kênh cầm micro phát biểu (đã xoá logo BNI); chờ mở quyền thư mục Drive để dùng video gốc, chờ file nhạc |
