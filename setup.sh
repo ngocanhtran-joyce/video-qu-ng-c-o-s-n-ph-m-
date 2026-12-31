@@ -6,7 +6,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 # Nhận dạng giọng nói (Whisper) chạy bằng Python hệ thống
-python3 -m pip install -q faster-whisper
+python3 -m pip install -q faster-whisper fonttools brotli opencv-python-headless
 
 # Font hỗ trợ tiếng Việt cho đồ hoạ
 F="$ROOT/.cache/fonts"; mkdir -p "$F"
@@ -15,6 +15,9 @@ for p in @fontsource/fraunces @fontsource/dancing-script @fontsource/patrick-han
   [ -d "$d" ] && continue
   mkdir -p "$d" && (cd "$d" && t=$(npm pack -q "$p" 2>/dev/null | tail -1) && tar xzf "$t" && rm "$t")
 done
+
+# Bản .ttf cho phụ đề gắn bằng ffmpeg (pipeline/cong_cu.py)
+python3 "$ROOT/pipeline/font_ttf.py" "$F"
 
 command -v ffmpeg >/dev/null || { echo "Thiếu ffmpeg"; exit 1; }
 node -e "require('playwright')" || { echo "Thiếu playwright"; exit 1; }

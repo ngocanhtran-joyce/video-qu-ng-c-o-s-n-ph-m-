@@ -32,6 +32,18 @@ Toàn khung chỉ chỉnh nhẹ: brightness +0.015, saturation 1.06, contrast 1.
 - Đặt đồ hoạ ở vùng **y 90–650** (trên đầu người), không che mặt. Xuất hiện đúng từ khoá (lấy mốc từ word timestamps).
 - **Phụ đề**: Fraunces italic 58px, 1–3 chữ/cụm, góc trái y≈1240, ẩn trong lúc hook.
 
+## Phụ đề khi dùng `cong-cu-video` (video lẻ: buôn bán vật liệu xây dựng, vlog)
+**Chủ kênh chọn kiểu theo tone từng video, không cố định một kiểu.** Hỏi kiểu trước khi gắn (nếu chưa nói); mặc định `vang`.
+| Kiểu | Trông thế nào | Hợp với |
+|---|---|---|
+| `vang` | chữ vàng, viền đen | mặc định, mọi video |
+| `trang` | chữ trắng, viền đen | giới thiệu sản phẩm gọn gàng |
+| `cong-trinh` | chữ trắng đậm trên nền cam | công trình, báo giá, khuyến mãi |
+| `vlog` | chữ viết tay màu kem | vlog, đời thường |
+
+Đổi riêng từng thứ: `--mau`, `--vien`, `--font`, `--co`, `--day-vien`, `--day` (cách đáy %).
+Kiểu nào chủ kênh chỉnh xong và muốn dùng lại thì thêm vào `KIEU` trong `pipeline/cong_cu.py` và bảng này.
+
 ## Âm thanh
 Voice: highpass 80Hz → khử ồn → compressor → loudnorm −15 LUFS.
 **Nhạc nền**: chủ kênh để Claude tự chọn theo xu hướng. Chỉ dùng nhạc miễn phí bản quyền được phép dùng quảng cáo
