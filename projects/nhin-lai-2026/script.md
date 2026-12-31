@@ -4,7 +4,7 @@ Concept và câu kết: chủ kênh viết (31/12/2026). Hướng: điện ảnh
 
 | Giây | Hình | Chữ |
 |---|---|---|
-| 0–3 | Nhìn thẳng, ở sân bay | Nếu phải dùng một từ để gọi tên 2026? · Trưởng thành. |
+| 0–3 | Chân dung bên cây xanh, ánh đèn vàng (ảnh IMG_3474) | Nếu phải dùng một từ để gọi tên 2026? · Trưởng thành. |
 | 3–15 | Khung thép, đi công trường, mái nhà, xem hồ sơ, toà nhà lúc chập tối | Một năm, nhiều vai trò. · Khi là người quản lý dự án. |
 | 15–27 | Bảng hiệu, kho, phát biểu, bốc hàng, ghi sổ | Khi là người kinh doanh keo sơn. |
 | 27–40 | Bàn họp, làm việc cùng laptop, ghi chép, nhìn ra cửa sổ | Khi là người đi học. |
