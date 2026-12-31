@@ -4,7 +4,7 @@ import os, subprocess, sys, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 BEAT = 60 / 80
 # (số phách, nguồn, giây bắt đầu, tốc độ, zoom đầu, zoom cuối, mặt x, mặt y (hệ 1080x1920), y đích của mặt)
-S = [(4, "a80", 3.0, .5, 1.00, 1.05, 330, 760, 760),      # hook: nhìn thẳng, sáng mặt
+S = [(4, "chandung", 0, 1, 1.00, 1.14, 556, 600, 620),      # hook: chân dung, ánh vàng
      # công trường
      (4, "t53", 0.0, .6, 1.00, 1.08, 540, 900, 900), (3, "t176", 1.0, .7, 1.30, 1.42, 340, 1270, 1000),
      (3, "t215", 24.6, .9, 1.00, 1.08, 540, 1000, 1000), (3, "t209", 51.0, 1, 1.00, 1.07, 220, 640, 660),
@@ -30,7 +30,7 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
-ANH = {"chao27": (1100, 1900, 2000), "phatbieu": (0, 0, 1620)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
+ANH = {"chao27": (1100, 1900, 2000), "phatbieu": (0, 0, 1620), "chandung": (1400, 1330, 1300)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
 NON = {21, 22}; BO = {1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20}  # cảnh đội nón; cảnh không trang điểm
 CHUONG = {1, 6, 11, 16, 21}  # đầu mỗi phần: hoà cảnh 12 khung
 SANG = {5: .72}  # cảnh tối: nâng sáng (gamma)
@@ -40,7 +40,7 @@ def cut(i):
     if os.path.exists(out): return out
     if f in ANH:
         import pillow_heif; from PIL import Image, ImageOps; pillow_heif.register_heif_opener()
-        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}." + ("heic" if f == "chao27" else "jpg"))).convert("RGB")
+        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}." + ("jpg" if f == "phatbieu" else "heic"))).convert("RGB")
         k = Image.new("RGB", (w, w * 16 // 9), BG[::-1]); k.paste(a, (-x, -y)); k.resize((CW, CH), Image.LANCZOS).save(out + ".png")
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-r", "30", "-i", out + ".png", "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
             "-frames:v", str(n), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", out + ".tmp.mp4"], check=True)
