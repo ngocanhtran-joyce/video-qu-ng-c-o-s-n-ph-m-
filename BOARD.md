@@ -31,3 +31,4 @@
 | 31/12/2026 | dung-video | Nhìn lại 2026: đổi cảnh mở đầu sang ảnh chân dung IMG_3474 (chủ kênh chê cảnh cũ xấu) |
 | 31/12/2026 | dung-video | Nhìn lại 2026 bản 3: video micro gốc (xoá logo), cảnh công trình có nắng, hai cảnh studio cho đoạn kết; đã giao, chờ góp ý |
 | 31/12/2026 | dung-video | Nhìn lại 2026 bản 4: câu kết đổi thành "Cảm ơn 2026. Chào 2027!" theo góp ý |
+| 31/12/2026 | dung-video | Nhìn lại 2026 bản 5 (60 giây): hook "Recap 2026 của Ngọc Anh" do chủ kênh chốt |

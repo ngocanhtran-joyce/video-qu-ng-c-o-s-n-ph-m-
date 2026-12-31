@@ -9,7 +9,7 @@ def ff(fam, pkg, w, style="normal"):
 fonts = ff("Be", "be-vietnam-pro", 600) + ff("Fr", "fraunces", 600, "italic")
 C = 60 / 80
 # phách bắt đầu, phách kết thúc, dòng nhỏ, dòng lớn, cỡ chữ lớn, y
-CHU = [(.3, 1.9, "", "Nếu phải dùng một từ<br>để gọi tên 2026?", 76, 1290), (2, 4.1, "", "Trưởng thành.", 136, 1280),
+CHU = [(-.35, 4.1, "", "Recap 2026<br><span style='font-size:.72em'>của Ngọc Anh</span>", 156, 1230),
        (4.6, 8, "", "Một năm,<br>nhiều vai trò.", 100, 1290),
        (8.4, 15.6, "Công trường · bản vẽ · hồ sơ", "Khi là người<br>quản lý dự án.", 92, 1290),
        (20.6, 29, "Kho hàng · đơn hàng · đối tác", "Khi là người<br>kinh doanh keo sơn.", 92, 1290),
@@ -23,7 +23,7 @@ html = """<!doctype html><meta charset=utf-8><style>__F__
 .s{font:600 43px/1.4 Be;color:#f0cf8e;margin-bottom:22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 #g{position:absolute;inset:0;background:linear-gradient(transparent 900px,rgba(12,14,20,.55) 1300px,rgba(12,14,20,.82) 1700px)}</style><div id=g></div>__H__
 <script>const D=__D__,C=__C__,u=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
-window.setT=t=>{const b=t/C;let m=0;D.forEach((d,i)=>{const n=i<2?.35:.9,o=u((b-d[0])/n)*(1-u((b-d[1]+(i<2?.25:.8))/(i<2?.25:.8))),x=document.getElementById('c'+i).style;x.opacity=o;x.transform='translateY('+(1-u((b-d[0])/n))*18+'px)';m=Math.max(m,o)});
+window.setT=t=>{const b=t/C;let m=0;D.forEach((d,i)=>{const n=i<1?.35:.9,o=u((b-d[0])/n)*(1-u((b-d[1]+(i<1?.25:.8))/(i<1?.25:.8))),x=document.getElementById('c'+i).style;x.opacity=o;x.transform='translateY('+(1-u((b-d[0])/n))*18+'px)';m=Math.max(m,o)});
  if(b<4||b>=72.4)m=1;document.getElementById('g').style.opacity=m};setT(0)</script>"""
 H = "".join(f"<div class=c id=c{i} style='top:{y}px'>" + (f"<div class=s>{s}</div>" if s else "") + f"<div class=b style='font-size:{z}px'>{b}</div></div>" for i, (_, _, s, b, z, y) in enumerate(CHU))
 open(sys.argv[1], "w").write(html.replace("__F__", fonts).replace("__H__", H).replace("__D__", json.dumps([c[:2] for c in CHU])).replace("__C__", str(C)))

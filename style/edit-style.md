@@ -50,3 +50,4 @@ Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra đ�
 - **Video kể chuyện cá nhân (31/12/2026):** chủ kênh muốn hướng điện ảnh, có chiều sâu, có khí chất riêng, không kể khổ, không dựa vào thành tựu của chồng (hạn chế cảnh chồng là nhân vật chính). Loại video này được dùng cảnh đời thường cùng ba con trai. Hợp đồng, màn hình laptop lộ chữ thì làm mờ.
 - **Logo BNI:** chủ kênh dặn xoá khỏi hình khi dùng cảnh BNI (31/12/2026).
 - **Câu kết:** ngắn, chốt gọn (vd "Cảm ơn 2026. Chào 2027!"), không thêm vế triết lý (góp ý 31/12/2026).
+- **Hook video cá nhân:** nói thẳng, ngắn, như tiêu đề (chủ kênh chốt "Recap 2026 của Ngọc Anh"); không thích câu hỏi triết lý hay hỏi rồi tự trả lời.
