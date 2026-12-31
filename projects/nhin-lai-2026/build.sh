@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/../.."; P=projects/nhin-lai-2026; W=work/nhin-lai-2026; mkdir -p $W/frames $W/cut_mk
 [ -e $W/src ] || mkdir -p $W/src
 while IFS=$'\t' read -r n id; do [ -s $W/src/$n ] || bash pipeline/drive_fetch.sh $id $W/src/$n; done < $P/sources.tsv
-[ -s $W/src/phatbieu.jpg ] || python3 $P/phat_bieu.py $W/src/phatbieu_goc.jpg $W/src/phatbieu.jpg  # thư mục Drive riêng tư: tải ảnh gốc bằng kết nối Drive
+[ -s $W/src/phatbieu.mov ] || python3 $P/phat_bieu.py $W/src/phatbieu_goc.mov $W/src/phatbieu.mov
 [ -s $W/m.mp3 ] || curl -sSL --fail -o $W/m.mp3 https://assets.mixkit.co/music/837/837.mp3
 if [ -z "$BO_QUA_HINH" ]; then
   python3 $P/graphics.py $W/o.html

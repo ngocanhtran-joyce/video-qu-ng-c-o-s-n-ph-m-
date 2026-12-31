@@ -6,12 +6,12 @@ BEAT = 60 / 80
 # (số phách, nguồn, giây bắt đầu, tốc độ, zoom đầu, zoom cuối, mặt x, mặt y (hệ 1080x1920), y đích của mặt)
 S = [(4, "chandung", 0, 1, 1.00, 1.14, 556, 600, 620),      # hook: chân dung, ánh vàng
      # công trường
-     (4, "t53", 0.0, .6, 1.00, 1.08, 540, 900, 900), (3, "t176", 1.0, .7, 1.30, 1.42, 340, 1270, 1000),
+     (4, "t53", 0.0, .6, 1.00, 1.08, 540, 900, 900), (3, "nang", 4.1, .7, 1.00, 1.10, 396, 870, 860),
      (3, "t215", 24.6, .9, 1.00, 1.08, 540, 1000, 1000), (3, "t209", 51.0, 1, 1.00, 1.07, 220, 640, 660),
      (3, "t178", 0.5, 1, 1.00, 1.10, 250, 900, 880),
      # kinh doanh
      (3, "sign", 8.6, 1, 1.00, 1.08, 420, 600, 640), (3, "a142", 15.5, .8, 1.30, 1.42, 600, 1000, 960),
-     (3, "phatbieu", 0, 1, 1.00, 1.09, 490, 740, 740), (3, "truck65", 20.7, .8, 1.25, 1.12, 486, 907, 900),
+     (3, "phatbieu", 0.25, .8, 1.05, 1.11, 560, 560, 600), (3, "truck65", 20.7, .8, 1.25, 1.12, 486, 907, 900),
      (4, "kho", 98.5, .8, 1.12, 1.24, 530, 960, 900),
      # học
      (4, "t214", 9.0, .9, 1.00, 1.06, 540, 960, 960), (4, "office", 2.0, .8, 1.00, 1.08, 250, 890, 860),
@@ -22,7 +22,7 @@ S = [(4, "chandung", 0, 1, 1.00, 1.14, 556, 600, 620),      # hook: chân dung, 
      (2, "a69", 6.0, .7, 1.25, 1.32, 480, 950, 900), (2, "a71", 6.6, .7, 1.00, 1.05, 540, 640, 660),
      (3, "a64", 1.2, .7, 1.00, 1.05, 540, 700, 700),
      # chân dung
-     (6, "kho", 107.35, .42, 1.20, 1.36, 625, 985, 830), (8, "chao27", 0, 1, 1.00, 1.12, 540, 640, 640)]
+     (6, "suy74", 2.0, .8, 1.00, 1.08, 620, 700, 690), (8, "ghe94", 0.0, .7, 1.00, 1.10, 563, 546, 560)]
 BG = (32, 20, 11)  # BGR nền tối
 CW, CH = 1620, 2880
 cuts = [0]
@@ -30,17 +30,17 @@ for s in S: cuts.append(cuts[-1] + s[0])
 F = [round(c * BEAT * 30) for c in cuts]
 TOTAL = F[-1]
 
-ANH = {"chao27": (1100, 1900, 2000), "phatbieu": (0, 0, 1620), "chandung": (1400, 1330, 1300)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
-NON = {21, 22}; BO = {1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20}  # cảnh đội nón; cảnh không trang điểm
+ANH = {"chandung": (1400, 1330, 1300)}  # ảnh tĩnh: khung cắt 9:16 (x, y, rộng) trên ảnh gốc
+NON = set(); BO = {1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22}  # cảnh đội nón; cảnh không trang điểm
 CHUONG = {1, 6, 11, 16, 21}  # đầu mỗi phần: hoà cảnh 12 khung
-SANG = {5: .72}  # cảnh tối: nâng sáng (gamma)
+SANG = {2: .82, 5: .72}  # cảnh tối: nâng sáng (gamma)
 
 def cut(i):
     _, f, ss, sp = S[i][:4]; n = F[i + 1] - F[i]; out = f"{sys.argv[2]}/{i+1:02d}_{f}_{ss}_{sp}.mp4"
     if os.path.exists(out): return out
     if f in ANH:
         import pillow_heif; from PIL import Image, ImageOps; pillow_heif.register_heif_opener()
-        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}." + ("jpg" if f == "phatbieu" else "heic"))).convert("RGB")
+        x, y, w = ANH[f]; a = ImageOps.exif_transpose(Image.open(f"{sys.argv[1]}/{f}.heic")).convert("RGB")
         k = Image.new("RGB", (w, w * 16 // 9), BG[::-1]); k.paste(a, (-x, -y)); k.resize((CW, CH), Image.LANCZOS).save(out + ".png")
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-r", "30", "-i", out + ".png", "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
             "-frames:v", str(n), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", out + ".tmp.mp4"], check=True)

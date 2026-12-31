@@ -29,3 +29,4 @@
 | 31/12/2026 | dung-video | Nhìn lại 2026 (60s): "một năm, nhiều vai trò, vẫn là mình" theo concept chủ kênh viết, 23 cảnh, không lời đọc, làm mờ chữ hợp đồng; −15,0 LUFS, chữ không đè mặt; chờ chủ kênh góp ý và chốt nhạc |
 | 31/12/2026 | dung-video | Nhìn lại 2026 bản 2: giây 20 thay bằng cảnh chủ kênh cầm micro phát biểu (đã xoá logo BNI); chờ mở quyền thư mục Drive để dùng video gốc, chờ file nhạc |
 | 31/12/2026 | dung-video | Nhìn lại 2026: đổi cảnh mở đầu sang ảnh chân dung IMG_3474 (chủ kênh chê cảnh cũ xấu) |
+| 31/12/2026 | dung-video | Nhìn lại 2026 bản 3: video micro gốc (xoá logo), cảnh công trình có nắng, hai cảnh studio cho đoạn kết; đã giao, chờ góp ý |
