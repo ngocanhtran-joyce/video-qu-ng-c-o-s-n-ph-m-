@@ -16,7 +16,7 @@ CHU = [(.3, 1.9, "", "Nếu phải dùng một từ<br>để gọi tên 2026?", 
        (36.6, 45, "Mỗi ngày thêm một chút tri thức", "Khi là<br>người đi học.", 92, 1290),
        (54.6, 62.9, "", "Và luôn là mẹ<br>của ba con trai.", 92, 1330),
        (66.5, 71.8, "", "2026, mình có thêm<br>nhiều trải nghiệm, nhiều trách nhiệm<br>và nhiều điều phải học.", 54, 1330),
-       (72.4, 81, "", "2027, vẫn là Ngọc Anh,<br>nhưng với nhiều tri thức hơn.", 68, 1290), (75.5, 81, "", "Chào 2027!", 104, 1530)]
+       (72.4, 81, "", "Cảm ơn 2026.", 112, 1290), (75.5, 81, "", "Chào 2027!", 136, 1460)]
 html = """<!doctype html><meta charset=utf-8><style>__F__
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;color:#fdf6e7;background:transparent;text-align:center}
 .c{position:absolute;left:0;width:1080px}.b{font:italic 600 90px/1.28 Fr;text-shadow:0 2px 24px rgba(0,0,0,.55)}
