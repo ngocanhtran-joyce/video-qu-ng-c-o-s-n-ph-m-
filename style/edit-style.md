@@ -52,3 +52,6 @@ Chủ kênh muốn nhạc **vui, sôi động, tươi sáng** — KHÔNG dùng b
 Ưu tiên pop / funk / dance-pop **giọng trưởng** (kiểm tra bằng chroma key), 110–145 BPM, không lời. Bỏ intro nhẹ để beat chính vào từ 0s.
 Nhạc −24 LUFS, sidechain theo voice (threshold 0.03, ratio 5), fade out cuối; tổng −13/−14 LUFS.
 Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra được đầy đủ.
+
+**Riêng video của anh Thuận (Lương Thuận BMA)**: nhạc theo phong cách reel anh hay dựng trên Facebook — remix / dance dồn dập 120–132 BPM, trống đều từng phách, bass dày, cắt cảnh theo phách.
+Không để lộ logo BNI trong khung (logo góc, dải chân trang, huy hiệu ve áo): phóng vào người hoặc vá.

@@ -1,0 +1,13 @@
+{
+  "title": "Lương Thuận BMA — Nhìn lại 2026",
+  "source_folder": "1QG_xoc5Ghs6Bszjzd4Ow-ECAex4jobrB",
+  "dung": "python3 projects/2026/dung.py (danh sách cảnh S ở đầu file)",
+  "nguon": {
+    "work/2026/fb": "reel công khai chủ kênh gửi link (tải bằng yt-dlp), tên file theo thứ tự trong brief",
+    "work/2026/src": "file gốc trong thư mục Drive; CHỈ dùng clip quay năm 2026 (thư mục có lẫn clip 2024–2025, xem creationdate)",
+    "work/2026/img": "ảnh chủ kênh gửi trong chat: portrait (cầm mic), tan1, tan2 (Tiệc Tân niên 2026)"
+  },
+  "voice": "1 câu thật của anh Thuận, clip 23/12 (5.80–9.35s)",
+  "music": {"source": "Mixkit (Stock Music Free License)", "url": "https://assets.mixkit.co/music/250/250.mp3", "start": 9.27, "bpm": 130},
+  "chua_co": "các ảnh Facebook (cần đăng nhập): cây tùng 21/2, đồi xanh 10/12, lửng mật 26/12, 6 ảnh tân niên trong brief"
+}
