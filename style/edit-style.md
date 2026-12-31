@@ -55,3 +55,4 @@ Kiểm tra lại bằng Whisper trên bản mix: lời nói phải nhận ra đ�
 
 **Riêng video của anh Thuận (Lương Thuận BMA)**: nhạc theo phong cách reel anh hay dựng trên Facebook — remix / dance dồn dập ~140 BPM, có giai điệu, cắt cảnh theo phách. Bản chỉ có trống + bass 130 BPM (Mixkit 250) bị chê dở, chậm.
 Không để lộ logo BNI trong khung (logo góc, dải chân trang, huy hiệu ve áo): phóng vào người hoặc vá.
+Cảnh mở đầu (3 giây đầu) phải là cảnh CHƯA đăng: lấy từ source gốc, không lấy từ reel đã lên Facebook.

@@ -5,9 +5,9 @@
   "nguon": {
     "work/2026/fb": "reel công khai chủ kênh gửi link (tải bằng yt-dlp), tên file theo thứ tự trong brief",
     "work/2026/src": "file gốc trong thư mục Drive; CHỈ dùng clip quay năm 2026 (thư mục có lẫn clip 2024–2025, xem creationdate)",
-    "work/2026/img": "ảnh chủ kênh gửi trong chat: portrait (cầm mic), tan1, tan2 (Tiệc Tân niên 2026)"
+    "work/2026/img": "ảnh chủ kênh gửi trong chat: portrait (cầm mic), tan1, tan2 (Tiệc Tân niên 2026); k1–k3 từ zip 31/12, xử lý bằng anh.py"
   },
   "voice": "1 câu thật của anh Thuận, clip 23/12 (5.80–9.35s)",
-  "music": {"source": "Mixkit (Stock Music Free License)", "url": "https://assets.mixkit.co/music/801/801.mp3", "start": 27.85, "bpm": 140, "ban_B": "music/508/508.mp3"},
+  "music": {"source": "Mixkit (Stock Music Free License)", "url": "https://assets.mixkit.co/music/801/801.mp3", "start": 24.42, "bpm": 140, "ban_B": "music/508/508.mp3"},
   "chua_co": "các ảnh Facebook (cần đăng nhập): cây tùng 21/2, đồi xanh 10/12, lửng mật 26/12, 6 ảnh tân niên trong brief"
 }

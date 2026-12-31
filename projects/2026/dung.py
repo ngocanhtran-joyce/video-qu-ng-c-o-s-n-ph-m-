@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); W = f"{R}/work/2026"
 B = 60 / 140          # 1 nhịp (140 BPM)
 # nhạc: (file, giây bắt đầu, co giãn về 140 BPM, chỉnh dB). Bắt đầu sao cho đoạn bùng lên rơi đúng chương "Về đích"
-NHAC = {"A": ("801", 27.85, 1, -2.5), "B": ("508", 22.52, 140 / 138.98, -5.5)}
+NHAC = {"A": ("801", 24.42, 1, -2.5), "B": ("508", 19.07, 140 / 138.98, -5.5)}
 BAN = "B" if "--nhacB" in sys.argv else "A"; MF, M0, MT, GM = NHAC[BAN]
 FPS, VW, VH = 30, 1080, 1920
 F = f"{R}/.cache/fonts/ttf/"
@@ -15,7 +15,7 @@ GOLD, WHITE = (255, 205, 84), (255, 255, 255)
 
 # (file, bắt đầu, số nhịp, tuỳ chọn)  z = phóng, cx/cy = tâm khung, cx2 = lia tới, tit = tiêu đề chương, cap = chú thích
 S = [
- ("fb/e2_selfie", 0.05, 4, dict(hook=1)), ("img/portrait.jpg", 0, 4, dict(cy=.42, hook=1)),
+ ("src/IMG_4016", 0.45, 4, dict(hook=1, z=1.3, cy=.42)), ("img/portrait.jpg", 0, 4, dict(cy=.42, hook=1)),
  ("fb/c4_namsan", 4.4, 1, {}), ("src/IMG_1212", 12.2, 1, {}), ("fb/d4_nhaxuong", 33.3, 1, {}),
  ("src/IMG_2185", 3.2, 1, {}), ("src/IMG_3114", 0.5, 2, {}), ("src/IMG_3541", 9.0, 2, {}),
  # Tháng 1
@@ -25,9 +25,9 @@ S = [
  ("fb/a2_banhchung", 12.2, 4, dict(tit=("THÁNG 2", "Tết & khởi động năm"))), ("fb/a2_banhchung", 22.95, 2, {}),
  ("fb/a1_28tet", 6.88, 3, {}), ("fb/a3_thantai", 1.45, 4, {}), ("fb/a3_thantai", 20.0, 3, {}),
  # Đối tác  (các clip m*: phóng vào người để khung không dính logo / dải chân trang BNI)
- ("img/tan1.jpg", 0, 4, dict(cx=.36, cx2=.62, tit=("THÁNG 3", "Gặp gỡ đối tác"))),
- ("img/tan2.jpg", 0, 4, dict(cx=.27, cx2=.70)),
- ("fb/m4_0707", 78.3, 2, dict(z=1.85, cx=.483, cy=.338)), ("fb/m3_0211", 9.5, 2, dict(z=1.85, cx=.476, cy=.338, pin=(724, 1512))), ("src/1K354B6RK", 1, 4, dict(z=1.25, cy=.55, cap="Đội ngũ Lương Thuận BMA")),
+ ("img/tan1.jpg", 0, 4, dict(cx=.36, cx2=.62, tit=("KẾT NỐI", "Gặp gỡ đối tác"))),
+ ("img/k1.jpg", 0, 4, dict(cx=.40, cx2=.64)), ("img/k2.jpg", 0, 3, {}), ("img/tan2.jpg", 0, 3, dict(cx=.27, cx2=.70)),
+ ("fb/m3_0211", 9.5, 3, dict(z=1.85, cx=.476, cy=.338, pin=(724, 1512))), ("src/1K354B6RK", 1, 3, dict(z=1.25, cy=.55, cap="Đội ngũ Lương Thuận BMA")),
  # Mùa công trình
  ("fb/c1_chayxe", 22.0, 4, dict(z=1.05, cy=.56, tit=("THÁNG 3 – 5", "Vào mùa công trình"))),
  ("fb/c1_chayxe", 3.2, 4, {}), ("fb/c2_epoxyxanhla", 23.6, 3, {}),
@@ -42,7 +42,7 @@ S = [
  ("src/IMG_3114", 0.3, 3, dict(cap="Sân bóng rổ & pickleball")), ("fb/d6_santhethao", 2.2, 2, {}), ("fb/d6_santhethao", 17.85, 3, {}),
  # Sân khấu
  ("fb/s1_showcase", 36.9, 4, dict(wide=1, tit=("SHOWCASE THÁNG 9", "Đứng trên sân khấu"))),
- ("fb/s1_showcase", 439.5, 4, dict(cx=.41)), ("img/portrait.jpg", 0, 3, dict(cy=.42, z=1.05)),
+ ("fb/s1_showcase", 439.5, 4, dict(cx=.41)), ("img/k3.jpg", 0, 4, dict(cx=.415, cx2=.43, cap="Nhà tài trợ Kim Cương")), ("img/portrait.jpg", 0, 3, dict(cy=.42, z=1.05)),
  ("fb/m1_2312", 5.80, 9, dict(voice=1, z=1.85, cx=.476, cy=.338)),
  # Về đích
  ("fb/e1_rap", 8.2, 4, dict(tit=("THÁNG 12", "Về đích"))), ("fb/e1_rap", 15.4, 4, {}),
